@@ -1,0 +1,592 @@
+{
+ "sources": {
+  "load": "https://docs.pytorch.org/docs/2.15/generated/torch.load.html",
+  "ce": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html",
+  "bce": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.BCEWithLogitsLoss.html",
+  "data": "https://docs.pytorch.org/docs/2.15/data.html",
+  "autograd": "https://docs.pytorch.org/docs/2.15/notes/autograd.html",
+  "views": "https://docs.pytorch.org/docs/2.15/tensor_view.html",
+  "broadcast": "https://docs.pytorch.org/docs/2.15/notes/broadcasting.html",
+  "dtypes": "https://docs.pytorch.org/docs/2.15/tensor_attributes.html",
+  "tensor": "https://docs.pytorch.org/docs/2.15/tensors.html",
+  "fromnumpy": "https://docs.pytorch.org/docs/2.15/generated/torch.from_numpy.html",
+  "reshape": "https://docs.pytorch.org/docs/2.15/generated/torch.reshape.html",
+  "matmulprec": "https://docs.pytorch.org/docs/2.15/generated/torch.set_float32_matmul_precision.html",
+  "amp": "https://docs.pytorch.org/docs/2.15/amp.html",
+  "checkpoint": "https://docs.pytorch.org/docs/2.15/checkpoint.html",
+  "ddp": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.parallel.DistributedDataParallel.html",
+  "torchrun": "https://docs.pytorch.org/docs/2.15/elastic/run.html",
+  "module": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Module.html",
+  "clip": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.utils.clip_grad_norm_.html",
+  "zerograd": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.Optimizer.zero_grad.html",
+  "export": "https://docs.pytorch.org/docs/2.15/user_guide/torch_compiler/export.html",
+  "compile": "https://docs.pytorch.org/docs/2.15/generated/torch.compile.html",
+  "sdpa": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html",
+  "inference_mode": "https://docs.pytorch.org/docs/2.15/generated/torch.autograd.grad_mode.inference_mode.html",
+  "backward": "https://docs.pytorch.org/docs/2.15/generated/torch.Tensor.backward.html",
+  "fsdp": "https://docs.pytorch.org/docs/2.15/distributed.fsdp.fully_shard.html",
+  "tvmodels": "https://docs.pytorch.org/vision/stable/models.html",
+  "resnet": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html",
+  "rmsnorm": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.RMSNorm.html",
+  "hf_gen": "https://huggingface.co/docs/transformers/llm_tutorial",
+  "hf_chat": "https://huggingface.co/docs/transformers/chat_templating",
+  "datasets_stream": "https://huggingface.co/docs/datasets/stream",
+  "peft_lora": "https://huggingface.co/docs/peft/developer_guides/lora",
+  "peft_ref": "https://huggingface.co/docs/peft/package_reference/lora",
+  "trl_sft": "https://huggingface.co/docs/trl/sft_trainer",
+  "bnb": "https://huggingface.co/docs/transformers/quantization/bitsandbytes",
+  "safetensors": "https://huggingface.co/docs/safetensors/index",
+  "vllm_args": "https://docs.vllm.ai/en/latest/configuration/engine_args/",
+  "vllm_lora": "https://docs.vllm.ai/en/latest/features/lora/",
+  "vllm_paged": "https://docs.vllm.ai/en/latest/design/paged_attention/",
+  "vllm_metrics": "https://docs.vllm.ai/en/latest/design/metrics/",
+  "defaultdtype": "https://docs.pytorch.org/docs/2.15/generated/torch.get_default_dtype.html",
+  "ddp_notes": "https://docs.pytorch.org/docs/2.15/notes/ddp.html",
+  "cuda_sem": "https://docs.pytorch.org/docs/2.15/notes/cuda.html",
+  "seed": "https://docs.pytorch.org/docs/2.15/notes/randomness.html",
+  "hf_loss": "https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/loss/loss_utils.py"
+ },
+ "facts": [
+  {
+   "claim": "float default dtype is float32",
+   "source": "defaultdtype",
+   "quote": "initial default for floating point is torch.float32",
+   "in": [
+    "The initial default for floating point is `torch.float32`"
+   ]
+  },
+  {
+   "claim": "broadcasting rule",
+   "source": "broadcast",
+   "quote": "starting at the trailing dimension, the dimension sizes must either be equal, one of them is 1, or one of them does not exist",
+   "in": [
+    "Each pair of sizes must be equal, or one of them is 1, or one of them does not exist"
+   ]
+  },
+  {
+   "claim": "from_numpy shares memory",
+   "source": "fromnumpy",
+   "quote": "The returned tensor and ndarray share the same memory",
+   "in": [
+    "`torch.from_numpy` shares memory with the ndarray"
+   ]
+  },
+  {
+   "claim": "reshape: view when possible, else copy",
+   "source": "reshape",
+   "quote": "When possible, the returned tensor will be a view of input . Otherwise, it will be a copy",
+   "in": [
+    "`reshape` copies when it has to",
+    "returns a view"
+   ]
+  },
+  {
+   "claim": "advanced indexing returns a copy",
+   "source": "views",
+   "quote": "basic indexing returns views, while advanced indexing returns a copy",
+   "in": [
+    "Boolean-mask indexing is advanced indexing, which returns a copy",
+    "Advanced indexing returns a copy"
+   ]
+  },
+  {
+   "claim": "assignment through indexing is in-place",
+   "source": "views",
+   "quote": "Assignment via either basic or advanced indexing is in-place",
+   "in": [
+    "Assigning through either (`x[mask] = 0`) is still in-place"
+   ]
+  },
+  {
+   "claim": "contiguous returns self or a copy",
+   "source": "views",
+   "quote": "contiguous() returns itself if input tensor is already contiguous, otherwise it returns a new contiguous tensor by copying data",
+   "in": [
+    "`contiguous()` returns the tensor itself if it is already contiguous, otherwise a contiguous copy"
+   ]
+  },
+  {
+   "claim": "backward accumulates into leaves",
+   "source": "backward",
+   "quote": "This function accumulates gradients in the leaves",
+   "in": [
+    "`backward()` accumulates into `.grad`"
+   ]
+  },
+  {
+   "claim": "graph freed after backward by default",
+   "source": "backward",
+   "quote": "If False , the graph used to compute the grads will be freed",
+   "in": [
+    "by default the graph is freed after `backward()`"
+   ]
+  },
+  {
+   "claim": "zero_grad set_to_none default True",
+   "source": "zerograd",
+   "quote": "Instead of setting to zero, set the grads to None. Default: True",
+   "in": [
+    "`set_to_none` defaults to True",
+    "Its `set_to_none` argument defaults to `True`"
+   ]
+  },
+  {
+   "claim": "inference_mode tensors can't be used in autograd later",
+   "source": "inference_mode",
+   "quote": "tensors created in this mode cannot be used in computations",
+   "in": [
+    "inference_mode tensors can't be used in computations recorded by autograd later",
+    "`inference_mode` tensors can't be used in computations recorded by autograd later"
+   ]
+  },
+  {
+   "claim": "eval is train(False)",
+   "source": "module",
+   "quote": "This is equivalent with self.train(False)",
+   "in": [
+    "`eval()` is the same as `train(False)`",
+    "`eval()` is `train(False)`"
+   ]
+  },
+  {
+   "claim": "buffers persistent by default",
+   "source": "module",
+   "quote": "default, are persistent and will be saved alongside parameters",
+   "in": [
+    "saved in `state_dict` by default",
+    "are persistent (saved) by default"
+   ]
+  },
+  {
+   "claim": "non-persistent buffers not in state_dict",
+   "source": "module",
+   "quote": "only difference between a persistent buffer and a non-persistent buffer is that the latter will not be a part of this module's state_dict",
+   "in": [
+    "`persistent=False` keeps one out of `state_dict`"
+   ]
+  },
+  {
+   "claim": "DataLoader num_workers default 0 = main process",
+   "source": "data",
+   "quote": "0 means that the data will be loaded in the main process. (default: 0 )",
+   "in": [
+    "`num_workers` defaults to 0, which means the data is loaded in the main process"
+   ]
+  },
+  {
+   "claim": "DataLoader defaults batch_size 1, shuffle False",
+   "source": "data",
+   "quote": "batch_size ( int , optional ) – how many samples per batch to load (default: 1 ). shuffle ( bool , optional ) – set to True to have the data reshuffled at every epoch (default: False )",
+   "in": [
+    "| `batch_size` | 1 |",
+    "| `shuffle` | False |"
+   ]
+  },
+  {
+   "claim": "pin_memory, drop_last, persistent_workers default False",
+   "source": "data",
+   "quote": "num_workers = 0 , collate_fn = None , pin_memory = False , drop_last = False",
+   "in": [
+    "| `pin_memory` | False |",
+    "| `drop_last` | False |",
+    "`drop_last` (default False)"
+   ]
+  },
+  {
+   "claim": "persistent_workers default False",
+   "source": "data",
+   "quote": "maintain the workers Dataset instances alive. (default: False )",
+   "in": [
+    "| `persistent_workers` | False |"
+   ]
+  },
+  {
+   "claim": "sampler excludes shuffle",
+   "source": "data",
+   "quote": "If specified, shuffle must not be specified",
+   "in": [
+    "the docs say that if a sampler is specified, shuffle must not be"
+   ]
+  },
+  {
+   "claim": "generator drives sampler and worker seeds",
+   "source": "data",
+   "quote": "this RNG will be used by RandomSampler to generate random indexes and multiprocessing to generate base_seed for workers",
+   "in": [
+    "The loader's `generator` drives the RandomSampler and the workers' base seed"
+   ]
+  },
+  {
+   "claim": "random_split accepts fractions",
+   "source": "data",
+   "quote": "If a list of fractions that sum up to 1 is given",
+   "in": [
+    "`random_split(ds, [0.9, 0.1])`"
+   ]
+  },
+  {
+   "claim": "set_epoch needed for shuffling across epochs",
+   "source": "data",
+   "quote": "calling the set_epoch() method at the beginning of each epoch before creating the DataLoader iterator is necessary to make shuffling work properly across multiple epochs. Otherwise, the same ordering will be always used",
+   "in": [
+    "Without set_epoch, the epoch stays the same, so the same order is used every time",
+    "Without it, every epoch uses the same order"
+   ]
+  },
+  {
+   "claim": "CE ignore_index default -100",
+   "source": "ce",
+   "quote": "ignore_index = -100 , reduce = None",
+   "in": [
+    "`ignore_index` defaults to -100",
+    "Its `ignore_index` defaults to"
+   ]
+  },
+  {
+   "claim": "CE expects unnormalized logits",
+   "source": "ce",
+   "quote": "The input is expected to contain the unnormalized logits for each class",
+   "in": [
+    "CrossEntropyLoss expects unnormalized logits and applies log-softmax itself"
+   ]
+  },
+  {
+   "claim": "CE accepts class probabilities as targets",
+   "source": "ce",
+   "quote": "Probabilities for each class",
+   "in": [
+    "Float targets are read as class probabilities of shape `(B, C)`"
+   ]
+  },
+  {
+   "claim": "BCEWithLogits more stable",
+   "source": "bce",
+   "quote": "This version is more numerically stable than using a plain Sigmoid",
+   "in": [
+    "combining sigmoid and BCE in one class is more numerically stable",
+    "which is **more numerically stable** than"
+   ]
+  },
+  {
+   "claim": "clip_grad_norm_ returns total norm",
+   "source": "clip",
+   "quote": "Total norm of the parameter gradients (viewed as a single vector)",
+   "in": [
+    "It returns the total norm of all gradients (viewed as one vector)"
+   ]
+  },
+  {
+   "claim": "torch.load weights_only default True",
+   "source": "load",
+   "quote": "weights_only = True , mmap = None",
+   "in": [
+    "`torch.load` defaults to `weights_only=True`"
+   ]
+  },
+  {
+   "claim": "ResNet18 DEFAULT = IMAGENET1K_V1",
+   "source": "resnet",
+   "quote": "ResNet18_Weights.DEFAULT is equivalent to ResNet18_Weights.IMAGENET1K_V1",
+   "in": [
+    "for ResNet18 it's equivalent to `IMAGENET1K_V1`"
+   ]
+  },
+  {
+   "claim": "matmul precision default highest; high = TF32",
+   "source": "matmulprec",
+   "quote": "can be set to “highest” (default), “high”, or “medium”",
+   "in": [
+    "\"highest\" is the default (full float32)",
+    "default is `\"highest\"` (full fp32)"
+   ]
+  },
+  {
+   "claim": "bf16 uses only autocast (no GradScaler)",
+   "source": "amp",
+   "quote": "datatype of torch.bfloat16 only uses torch.autocast",
+   "in": [
+    "no scaling is needed"
+   ]
+  },
+  {
+   "claim": "CUDA ops are asynchronous",
+   "source": "cuda_sem",
+   "quote": "By default, GPU operations are asynchronous",
+   "in": [
+    "GPU calls are asynchronous"
+   ]
+  },
+  {
+   "claim": "CUDA_LAUNCH_BLOCKING for GPU errors",
+   "source": "cuda_sem",
+   "quote": "CUDA_LAUNCH_BLOCKING=1 . This can be handy when an error occurs on the GPU",
+   "in": [
+    "or with `CUDA_LAUNCH_BLOCKING=1`, for the real one"
+   ]
+  },
+  {
+   "claim": "compile reduce-overhead uses CUDA graphs",
+   "source": "compile",
+   "quote": "reduce-overhead” is a mode that reduces the overhead of python with CUDA graphs",
+   "in": [
+    "\"reduce-overhead\" uses CUDA graphs"
+   ]
+  },
+  {
+   "claim": "compile max-autotune",
+   "source": "compile",
+   "quote": "max-autotune” is a mode that leverages Triton or template based matrix multiplications",
+   "in": [
+    "`\"max-autotune\"` also searches for the fastest kernels"
+   ]
+  },
+  {
+   "claim": "checkpoint: pass use_reentrant explicitly, False recommended",
+   "source": "checkpoint",
+   "quote": "The use_reentrant parameter should be passed explicitly. In a future release, we will raise an exception if use_reentrant is not passed",
+   "in": [
+    "PyTorch recommends `False`, and plans to raise an error when it's omitted",
+    "The docs say use_reentrant should be passed explicitly and recommend `use_reentrant=False`"
+   ]
+  },
+  {
+   "claim": "checkpoint: use_reentrant=False recommended",
+   "source": "checkpoint",
+   "quote": "It is recommended that you use use_reentrant=False",
+   "in": [
+    "recommend `use_reentrant=False`"
+   ]
+  },
+  {
+   "claim": "torchrun env vars",
+   "source": "torchrun",
+   "quote": "RANK - The rank of the worker within a worker group. WORLD_SIZE - The total number of workers in a worker group. LOCAL_RANK - The rank of the worker within a local worker group",
+   "in": [
+    "`LOCAL_RANK`: rank within this machine",
+    "`WORLD_SIZE`: total number of workers"
+   ]
+  },
+  {
+   "claim": "DDP no_sync disables gradient sync",
+   "source": "ddp",
+   "quote": "Context manager to disable gradient synchronizations across DDP processes",
+   "in": [
+    "no_sync skips that during the non-final micro-steps"
+   ]
+  },
+  {
+   "claim": "find_unused_parameters marks unused params ready",
+   "source": "ddp",
+   "quote": "Parameters that don’t receive gradients as part of this graph are preemptively marked as being ready to be reduced",
+   "in": [
+    "this option marks them ready"
+   ]
+  },
+  {
+   "claim": "FSDP reshard_after_forward=False keeps params after forward",
+   "source": "fsdp",
+   "quote": "If False , then this keeps the unsharded parameters in memory after forward and avoids the all-gather in backward",
+   "in": [
+    "Keeping the full parameters after forward means only gradients and optimizer state stay sharded"
+   ]
+  },
+  {
+   "claim": "RMSNorm",
+   "source": "rmsnorm",
+   "quote": "Applies Root Mean Square Layer Normalization",
+   "in": [
+    "RMSNorm normalizes by the root mean square of the activations"
+   ]
+  },
+  {
+   "claim": "HF: left padding for generation",
+   "source": "hf_gen",
+   "quote": "LLMs aren’t trained to continue generation from padding tokens, which means the padding_side() parameter needs to be set to the left",
+   "in": [
+    "because LLMs aren't trained to continue from padding tokens",
+    "LLMs aren't trained to continue from padding tokens"
+   ]
+  },
+  {
+   "claim": "add_generation_prompt adds assistant header",
+   "source": "hf_chat",
+   "quote": "When add_generation_prompt=True , <|im_start|>assistant is added at the end to indicate the start of an assistant message",
+   "in": [
+    "It adds the assistant-turn header"
+   ]
+  },
+  {
+   "claim": "without generation prompt model may continue user message",
+   "source": "hf_chat",
+   "quote": "the model may get confused and do something strange, like continuing the user’s message instead of replying to it",
+   "in": [
+    "Without it the model may continue the user's message instead of replying"
+   ]
+  },
+  {
+   "claim": "HF causal LM loss shifts labels",
+   "source": "hf_loss",
+   "quote": "if shift_labels is None: # Shift so that tokens",
+   "in": [
+    "HF causal LM models shift labels inside the loss"
+   ]
+  },
+  {
+   "claim": "HF loss ignore_index -100",
+   "source": "hf_loss",
+   "quote": "ignore_index: int = -100",
+   "in": [
+    "Positions labelled `-100` are ignored"
+   ]
+  },
+  {
+   "claim": "streaming returns IterableDataset",
+   "source": "datasets_stream",
+   "quote": "Loading a dataset in streaming mode creates a new dataset type instance (instead of the classic Dataset object), known as an IterableDataset",
+   "in": [
+    "`load_dataset(..., streaming=True)` returns an `IterableDataset`"
+   ]
+  },
+  {
+   "claim": "streaming: no random access",
+   "source": "datasets_stream",
+   "quote": "You shouldn’t use a IterableDataset for jobs that require random access to examples",
+   "in": [
+    "No random access."
+   ]
+  },
+  {
+   "claim": "LoRA init: A random, B zeros, identity",
+   "source": "peft_lora",
+   "quote": "Kaiming-uniform for weight A and zeros for weight B resulting in an identity transform",
+   "in": [
+    "PEFT initializes A randomly and B with zeros"
+   ]
+  },
+  {
+   "claim": "LoRA scaling alpha/r",
+   "source": "peft_lora",
+   "quote": "The scalar is given by lora_alpha/r in the original implementation",
+   "in": [
+    "The scaling is lora_alpha / r",
+    "**Scaling** is `lora_alpha / r`"
+   ]
+  },
+  {
+   "claim": "PEFT defaults r=8, lora_alpha=8",
+   "source": "peft_lora",
+   "quote": "r : int = 8 ... lora_alpha : int = 8",
+   "in": [
+    "PEFT's defaults are `r=8`, `lora_alpha=8`"
+   ]
+  },
+  {
+   "claim": "PEFT default targets q and v",
+   "source": "peft_lora",
+   "quote": "The default LoRA settings in PEFT add trainable weights to the query and value layers of each attention block",
+   "in": [
+    "PEFT's default targets the attention query and value layers",
+    "PEFT's defaults target the attention query and value projections only"
+   ]
+  },
+  {
+   "claim": "all-linear targets every linear layer",
+   "source": "peft_lora",
+   "quote": "To apply LoRA to all the linear layers, like in QLoRA, set target_modules=\"all-linear\"",
+   "in": [
+    "\"all-linear\" adapts all linear layers"
+   ]
+  },
+  {
+   "claim": "merge_and_unload not in place",
+   "source": "peft_lora",
+   "quote": "merge_and_unload() is not an in-place operation",
+   "in": [
+    "`merge_and_unload()` returns the merged model (it's not in-place)",
+    "It returns the merged model; it's not in-place."
+   ]
+  },
+  {
+   "claim": "NF4 from QLoRA paper, normal weights",
+   "source": "bnb",
+   "quote": "NF4 is a 4-bit data type from the QLoRA paper, adapted for weights initialized from a normal distribution",
+   "in": [
+    "is the 4-bit data type from the QLoRA paper, built for normally distributed weights"
+   ]
+  },
+  {
+   "claim": "TRL packing",
+   "source": "trl_sft",
+   "quote": "To enable packing, simply pass packing=True to the SFTConfig constructor",
+   "in": [
+    "packing=True fills each training sequence with multiple examples"
+   ]
+  },
+  {
+   "claim": "TRL completion-only loss default",
+   "source": "trl_sft",
+   "quote": "By default, the trainer computes the loss on the completion tokens only, ignoring the prompt tokens",
+   "in": [
+    "the trainer computes loss on the completion only by default"
+   ]
+  },
+  {
+   "claim": "TRL assistant_only_loss",
+   "source": "trl_sft",
+   "quote": "set assistant_only_loss=True in the SFTConfig . This setting ensures that loss is computed only on the assistant responses",
+   "in": [
+    "`assistant_only_loss=True` trains only on assistant turns"
+   ]
+  },
+  {
+   "claim": "safetensors: no pickle, zero-copy",
+   "source": "safetensors",
+   "quote": "storing tensors safely (as opposed to pickle) and that is still fast (zero-copy)",
+   "in": [
+    "Safetensors avoids pickle entirely and supports zero-copy"
+   ]
+  },
+  {
+   "claim": "export dynamic_shapes",
+   "source": "export",
+   "quote": "torch.export.export() through the dynamic_shapes argument",
+   "in": [
+    "unless you mark it dynamic with `dynamic_shapes`"
+   ]
+  },
+  {
+   "claim": "vLLM gpu-memory-utilization is per instance",
+   "source": "vllm_args",
+   "quote": "The fraction of GPU memory to be used for the model executor ... This is a per-instance limit",
+   "in": [
+    "It's a per-instance memory budget",
+    "the fraction of GPU memory the vLLM instance may use"
+   ],
+   "section": "--gpu-memory-utilization , --device-memory-utilization"
+  },
+  {
+   "claim": "vLLM --lora-modules name=path",
+   "source": "vllm_lora",
+   "quote": "--lora-modules {name}={path}",
+   "in": [
+    "--lora-modules json-extractor=outputs/11/lora_adapter"
+   ]
+  },
+  {
+   "claim": "vLLM Prometheus /metrics",
+   "source": "vllm_metrics",
+   "quote": "exposed via a Prometheus-compatible /metrics endpoint",
+   "in": [
+    "vLLM serves Prometheus metrics at `/metrics`"
+   ]
+  },
+  {
+   "claim": "vLLM TTFT metric name",
+   "source": "vllm_metrics",
+   "quote": "vllm:time_to_first_token_seconds",
+   "in": [
+    "vllm:time_to_first_token_seconds"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"        # Mondays: download the official sources again
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v7
+        with: { node-version: "22" }
+      - name: Facts against the saved sources
+        run: python3 tools/check_facts.py .
+      - name: Facts against freshly downloaded sources (scheduled and manual runs)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 tools/check_facts.py . --fetch
+      - name: Build and validate
+        run: |
+          python3 tools/build.py . --template tools/template.html
+          git diff --exit-code index.html || (echo "index.html is out of date: run build.py and commit it" && exit 1)
+      - name: Drive the app
+        run: |
+          npm install --prefix /tmp/t jsdom marked@12.0.2 --silent
+          NODE_PATH=/tmp/t/node_modules node tools/smoke_test.js .

@@ -1,0 +1,2555 @@
+{
+ "title": "PyTorch sprint trainer",
+ "description": "A study trainer for the PyTorch Starter pocket course: short illustrated lessons from tensors to LLM fine-tuning and serving, 10-question sprints with explanations, spaced review, cheat sheets and a timed mixed exam.",
+ "storage_key": "pytorch-sprint-trainer-v1",
+ "exam": {
+  "questions": 30,
+  "minutes": 40,
+  "pass_target": 80,
+  "pass_note": "This is a self-check, not an official certification: 80% is the bar we suggest before calling a topic area solid.",
+  "weights_note": "Domain weights follow the chapters of PyTorch Starter, not any certifier."
+ },
+ "domains": {
+  "found": {
+   "name": "Foundations",
+   "weight": 30
+  },
+  "train": {
+   "name": "Training",
+   "weight": 30
+  },
+  "llm": {
+   "name": "Transformers & LLMs",
+   "weight": 20
+  },
+  "scale": {
+   "name": "Scale & deploy",
+   "weight": 20
+  }
+ },
+ "topics": {
+  "tensors": {
+   "name": "Tensors & shapes",
+   "domain": "found"
+  },
+  "autograd": {
+   "name": "Autograd",
+   "domain": "found"
+  },
+  "modules": {
+   "name": "nn.Module",
+   "domain": "found"
+  },
+  "data": {
+   "name": "Data loading",
+   "domain": "found"
+  },
+  "loop": {
+   "name": "Training loop",
+   "domain": "train"
+  },
+  "vision": {
+   "name": "Vision & transfer learning",
+   "domain": "train"
+  },
+  "perf": {
+   "name": "Performance & memory",
+   "domain": "train"
+  },
+  "debug": {
+   "name": "Debugging",
+   "domain": "train"
+  },
+  "transformers": {
+   "name": "Transformers from scratch",
+   "domain": "llm"
+  },
+  "hf": {
+   "name": "Hugging Face",
+   "domain": "llm"
+  },
+  "finetune": {
+   "name": "LLM fine-tuning",
+   "domain": "llm"
+  },
+  "distributed": {
+   "name": "Distributed training",
+   "domain": "scale"
+  },
+  "deploy": {
+   "name": "Saving, export & quantization",
+   "domain": "scale"
+  },
+  "serving": {
+   "name": "LLM serving",
+   "domain": "scale"
+  }
+ },
+ "sheets": {
+  "tensors": [
+   "Check <code>x.shape, x.dtype, x.device</code> first: most bugs are a mismatch in one of them.",
+   "Floats default to <code>float32</code>; class labels must be <code>int64</code>.",
+   "<code>x.to(device)</code> returns a new tensor: assign it. Create new tensors with <code>device=x.device</code>.",
+   "Broadcasting aligns from the right: sizes equal, 1, or missing. <code>(B,1)</code> vs <code>(B,)</code> → <code>(B,B)</code>.",
+   "Slices, <code>view</code>, <code>transpose</code>, <code>permute</code> are views (shared memory); <code>x[mask]</code> is a copy; <code>.clone()</code> copies.",
+   "<code>cat</code> joins on an existing dim, <code>stack</code> adds one; <code>view</code> is never a transpose."
+  ],
+  "autograd": [
+   "<code>backward()</code> accumulates into <code>.grad</code> of leaves: <code>zero_grad()</code> every step (<code>set_to_none=True</code> by default).",
+   "<code>backward()</code> needs a scalar; the graph is freed after it.",
+   "<code>no_grad</code> / <code>inference_mode</code> for eval; <code>detach()</code> cuts one tensor out of the graph.",
+   "In-place edits of tensors saved for backward → <code>modified by an inplace operation</code>.",
+   "Carried state (RNN hidden, running loss) → <code>.detach()</code> / <code>.item()</code>."
+  ],
+  "modules": [
+   "Layers in a plain <code>list</code>/<code>dict</code> are not registered: use <code>nn.ModuleList</code>/<code>nn.ModuleDict</code>.",
+   "Buffers: no grad, move with <code>.to()</code>, saved in <code>state_dict</code> unless <code>persistent=False</code>.",
+   "<code>eval()</code> switches Dropout/BatchNorm, not gradients: pair it with <code>inference_mode()</code>.",
+   "<code>module.to(device)</code> is in place; <code>tensor.to(device)</code> is not.",
+   "Save <code>state_dict()</code>, not the pickled model. Freeze with <code>requires_grad_(False)</code>."
+  ],
+  "data": [
+   "Map-style: <code>__len__</code> + <code>__getitem__</code>. Iterable-style: <code>__iter__</code>, shard per worker with <code>get_worker_info()</code>.",
+   "Defaults: <code>batch_size=1</code>, <code>shuffle=False</code>, <code>num_workers=0</code>, <code>pin_memory=False</code>, <code>drop_last=False</code>.",
+   "GPU training: <code>num_workers=4..8</code>, <code>pin_memory=True</code> + <code>.to(device, non_blocking=True)</code>.",
+   "<code>collate_fn</code> to pad variable-length samples. A sampler excludes <code>shuffle</code>.",
+   "Workers are processes: picklable dataset, <code>if __name__ == \"__main__\":</code>, <code>generator=</code> for reproducible order."
+  ],
+  "loop": [
+   "forward → <code>zero_grad</code> → <code>backward</code> → clip → <code>opt.step()</code> → <code>sched.step()</code>.",
+   "Multi-class: logits + <code>CrossEntropyLoss</code> + int64 <code>(B,)</code>. Multi-label: <code>BCEWithLogitsLoss</code> + float 0/1.",
+   "No softmax before <code>CrossEntropyLoss</code>; <code>ignore_index</code> defaults to <code>-100</code>.",
+   "AdamW (lr 1e-3…3e-4, wd 0.01–0.1) + warmup/cosine. <code>OneCycleLR</code> steps per batch.",
+   "Resume = model + optimizer + scheduler + epoch. <code>torch.load(map_location=…)</code>, <code>weights_only=True</code> by default.",
+   "Overfit one batch; initial loss ≈ <code>ln(C)</code> (2.30 for 10 classes)."
+  ],
+  "vision": [
+   "Batches are <code>(B, C, H, W)</code>; normalize per channel with the weights' statistics.",
+   "Augment training data only; validation gets resize + normalize.",
+   "Transfer: <code>resnet18(weights=ResNet18_Weights.DEFAULT)</code>, <code>model.fc = nn.Linear(512, C)</code>, <code>weights.transforms()</code>.",
+   "Freeze + train head (little data) or fine-tune all with a smaller LR.",
+   "Frozen BatchNorm still updates running stats in <code>train()</code>: put it in <code>eval()</code>."
+  ],
+  "perf": [
+   "GPU is async: <code>torch.cuda.synchronize()</code> and warm up before timing.",
+   "TF32: <code>set_float32_matmul_precision(\"high\")</code> (default <code>\"highest\"</code>). bf16 autocast needs no GradScaler; fp16 does.",
+   "<code>torch.compile</code>: slow first call, recompiles on new shapes, <code>TORCH_LOGS=graph_breaks</code>, <code>\"reduce-overhead\"</code> = CUDA graphs.",
+   "Hidden syncs: <code>.item()</code>, <code>.cpu()</code>, <code>print(t)</code>, <code>if</code> on a CUDA tensor.",
+   "OOM ladder: accumulation → bf16 → activation checkpointing (<code>use_reentrant=False</code>) → smaller model/LoRA → sharding.",
+   "Peak memory: <code>torch.cuda.max_memory_allocated()</code>; nvidia-smi shows reserved memory."
+  ],
+  "debug": [
+   "<code>mat1 and mat2 shapes</code>: wrong <code>in_features</code>. <code>same device</code>: something left on CPU.",
+   "<code>device-side assert</code>: index out of range → rerun on CPU or <code>CUDA_LAUNCH_BLOCKING=1</code>.",
+   "NaN: lower LR, clip, bf16, <code>set_detect_anomaly(True)</code>.",
+   "Silent: <code>(B,1)</code> vs <code>(B,)</code>, softmax before CE, <code>softmax(dim=0)</code>, view-as-transpose, leakage.",
+   "Habits: overfit one batch, check <code>ln(C)</code>, print shapes, look at the batch, change one thing at a time."
+  ],
+  "transformers": [
+   "Attention = <code>softmax(QKᵀ/√d)·V</code>; causal mask: token t sees ≤ t; use <code>F.scaled_dot_product_attention</code>.",
+   "Pre-norm block: <code>x += Attn(LN(x)); x += MLP(LN(x))</code>.",
+   "Targets = inputs shifted by one; flatten to <code>(N, V)</code> for <code>cross_entropy</code>.",
+   "Llama-style: RMSNorm, RoPE on q/k, SwiGLU, GQA (smaller KV cache).",
+   "KV bytes = <code>2 · layers · kv_heads · head_dim · tokens · bytes</code>; prefill fills it, decode appends."
+  ],
+  "hf": [
+   "<code>from_pretrained(name, dtype=torch.bfloat16, device_map=\"auto\")</code>.",
+   "Left padding for batched generation; <code>attention_mask</code>: 1 real, 0 pad.",
+   "<code>labels=input_ids</code>: the model shifts them; <code>-100</code> is ignored.",
+   "<code>apply_chat_template(msgs, add_generation_prompt=True)</code> for every chat model.",
+   "<code>datasets</code>: Arrow, memory-mapped; <code>streaming=True</code> → IterableDataset.",
+   "<code>HF_HOME</code> moves the cache, <code>HF_HUB_OFFLINE=1</code> for offline, <code>hf auth login</code> for gated models."
+  ],
+  "finetune": [
+   "Full FT ≈ 16 bytes/param (bf16 + AdamW). LoRA trains ~0.1–1%; QLoRA adds a 4-bit NF4 base.",
+   "LoRA update <code>(α/r)·B·A</code>, B starts at 0; PEFT defaults <code>r=8, lora_alpha=8</code>; recipe <code>r=16, α=32</code>, <code>\"all-linear\"</code>.",
+   "Mask the prompt with <code>-100</code>; keep the EOS in the labels (pad = EOS trap).",
+   "LoRA LR 1e-4…2e-4, 1–3 epochs, bf16; <code>packing=True</code> for short examples.",
+   "QLoRA → merge into a bf16 base, not the 4-bit one. <code>merge_and_unload()</code> returns the merged model.",
+   "Evaluate by generating on held-out data, plus a regression check."
+  ],
+  "distributed": [
+   "DDP = full copy per GPU, all-reduce grads. FSDP = shard params/grads/optimizer state.",
+   "<code>torchrun --nproc_per_node=N</code>: N processes with <code>RANK</code>, <code>LOCAL_RANK</code>, <code>WORLD_SIZE</code>.",
+   "<code>DistributedSampler</code> + <code>sampler.set_epoch(e)</code> every epoch.",
+   "Rank 0 saves <code>model.module.state_dict()</code>; every rank joins every collective.",
+   "Accumulation: <code>with model.no_sync():</code> on non-final micro-steps. Effective batch = per-GPU × world × accum."
+  ],
+  "deploy": [
+   "Own code: <code>state_dict</code>. Sharing: safetensors. No Python class: <code>torch.export</code> → <code>.pt2</code>. Other runtimes: ONNX.",
+   "<code>torch.load</code> uses <code>weights_only=True</code> by default; <code>False</code> only for trusted files.",
+   "Export: <code>dynamic_shapes</code> for variable dims, <code>torch.cond</code> for data-dependent branches, compare with eager.",
+   "bf16 2×, int8 4×, int4 ~8× smaller than fp32; <code>torchao</code> is the current library.",
+   "Serving: load once at startup, <code>eval()</code> + <code>inference_mode()</code>, batch under load."
+  ],
+  "serving": [
+   "Prefill: compute-bound, sets TTFT. Decode: bandwidth-bound, sets TPOT.",
+   "Batch-1 tok/s ≤ bandwidth / weight bytes (8B bf16 on 1 TB/s ≈ 60 tok/s).",
+   "KV cache grows with batch × context and caps concurrency.",
+   "Engines: continuous batching, PagedAttention, prefix caching, chunked prefill, speculative decoding.",
+   "vLLM: OpenAI API, <code>--lora-modules name=path</code>, <code>--max-model-len</code>, <code>/metrics</code>; track p99 TTFT/TPOT."
+  ]
+ },
+ "footer_html": "All questions are original, written from the <a href=\"https://github.com/pilillo/pytorch-sprint-trainer\">PyTorch Starter</a> chapters and checked against the official PyTorch, Hugging Face and vLLM docs. Not affiliated with PyTorch, the Linux Foundation, Hugging Face or vLLM.",
+ "questions": [
+  [
+   "tensors",
+   "What is the shape of `c`?```a = torch.randn(8, 3, 32, 32)\nb = torch.randn(3, 1, 1)\nc = a + b```",
+   [
+    "(8, 3, 32, 32)",
+    "(3, 1, 1)",
+    "(8, 3, 1, 1)",
+    "It raises a shape error"
+   ],
+   "Broadcasting aligns shapes from the trailing dimension: 1 stretches to 32, 3 matches 3, and the missing leading dim stretches to 8. That's how per-channel normalization works; no error is raised."
+  ],
+  [
+   "tensors",
+   "`pred` has shape `(64, 1)` and `target` has shape `(64,)`. What does `((pred - target) ** 2).mean()` compute?",
+   [
+    "A mean over a (64, 64) grid of all prediction–target pairs",
+    "The mean squared error over the 64 pairs, as intended",
+    "Nothing: it raises an error because the two shapes differ",
+    "The mean squared error over the first column of pred only"
+   ],
+   "`(64, 1)` and `(64,)` broadcast to `(64, 64)`, comparing each prediction with every target. No error is raised, and the loss plateaus high. Fix it with `pred.squeeze(-1)`."
+  ],
+  [
+   "tensors",
+   "Which call raises a broadcasting error?",
+   [
+    "torch.randn(4, 3) + torch.randn(4)",
+    "torch.randn(4, 3) + torch.randn(3)",
+    "torch.randn(4, 1) + torch.randn(3)",
+    "torch.randn(2, 4, 3) + torch.randn(4, 1)"
+   ],
+   "Trailing dims are compared first: 3 vs 4 are neither equal nor 1, so it fails. `(4, 1) + (3,)` works and gives `(4, 3)`; `(2,4,3) + (4,1)` gives `(2,4,3)`."
+  ],
+  [
+   "tensors",
+   "What does `torch.tensor([0.5, 1.5]).dtype` return in a fresh Python session?",
+   [
+    "torch.float32",
+    "torch.float64",
+    "torch.float16",
+    "torch.bfloat16"
+   ],
+   "The initial default for floating point is `torch.float32`. NumPy defaults to float64, which is why arrays converted with `torch.from_numpy` often come out as float64."
+  ],
+  [
+   "tensors",
+   "A training script fails with `expected scalar type Long but found Float` inside `F.cross_entropy(logits, y)`, where `y` has shape `(B,)`. What's the fix?",
+   [
+    "Convert the class ids with `y = y.long()`",
+    "Convert the logits with `logits.long()`",
+    "Apply softmax to the logits first",
+    "Convert `y` with `y.float()` and add a dim"
+   ],
+   "Class-index targets must be int64 (long). The logits stay float; softmax isn't needed because cross_entropy applies log-softmax itself."
+  ],
+  [
+   "tensors",
+   "On a machine with a GPU, what does this print?```x = torch.ones(3)\nx.to(\"cuda\")\nprint(x.device)```",
+   [
+    "cpu",
+    "cuda:0",
+    "It raises an error",
+    "meta"
+   ],
+   "For tensors, `.to()` returns a new tensor and leaves the original alone. The result was discarded, so `x` is still on the CPU. Write `x = x.to(\"cuda\")`."
+  ],
+  [
+   "tensors",
+   "Inside `forward`, `mask = torch.ones(T, T).tril()` is used with a CUDA input, and the run fails with `Expected all tensors to be on the same device`. What is the best fix?",
+   [
+    "Create the mask on x.device, or register it as a buffer",
+    "Move the input x to the CPU before applying the mask",
+    "Call model.to(\"cuda\") again before every forward call",
+    "Wrap the mask creation in torch.no_grad() so it moves"
+   ],
+   "A new tensor is created on the CPU by default. Creating it on `x.device`, or registering it as a buffer so `model.to()` moves it, fixes the mismatch. Moving the model again doesn't move a tensor created inside forward."
+  ],
+  [
+   "tensors",
+   "`x` has shape `(2, 3)`. What does `x.unsqueeze(1).shape` return?",
+   [
+    "(2, 1, 3)",
+    "(1, 2, 3)",
+    "(2, 3, 1)",
+    "(2, 3)"
+   ],
+   "`unsqueeze(d)` inserts a size-1 dim at position d. At 1 it goes between the 2 and the 3. `unsqueeze(0)` would give `(1, 2, 3)`."
+  ],
+  [
+   "tensors",
+   "`a` and `b` both have shape `(3, 4)`. What are the shapes of `torch.cat([a, b], 0)` and `torch.stack([a, b], 0)`?",
+   [
+    "(6, 4) and (2, 3, 4)",
+    "(2, 3, 4) and (6, 4)",
+    "(6, 4) and (6, 4)",
+    "(3, 8) and (2, 3, 4)"
+   ],
+   "`cat` joins along an existing dim (3 + 3 = 6); `stack` creates a new dim of size 2. Joining on dim 1 with `cat` would give `(3, 8)`."
+  ],
+  [
+   "tensors",
+   "What does this print after editing a slice?```x = torch.zeros(4)\ny = x[1:3]\ny += 1\nprint(x)```",
+   [
+    "tensor([0., 1., 1., 0.])",
+    "tensor([0., 0., 0., 0.])",
+    "tensor([1., 1., 1., 1.])",
+    "tensor([1., 1., 0., 0.])"
+   ],
+   "Basic slicing returns a view that shares memory with `x`, so the in-place add shows up in `x`. Use `.clone()` for an independent copy."
+  ],
+  [
+   "tensors",
+   "What does this print after editing a masked selection?```x = torch.zeros(4)\ny = x[x == 0]\ny += 1\nprint(x)```",
+   [
+    "tensor([0., 0., 0., 0.])",
+    "tensor([1., 1., 1., 1.])",
+    "tensor([0., 1., 1., 0.])",
+    "It raises an in-place error"
+   ],
+   "Boolean-mask indexing is advanced indexing, which returns a copy. Changing `y` leaves `x` alone. (Assigning through a mask, `x[mask] = 1`, would be in-place.)"
+  ],
+  [
+   "tensors",
+   "`h` has shape `(B, T, C)` and you need `(B, C, T)` for a `Conv1d`. Which call is correct?",
+   [
+    "h.transpose(1, 2)",
+    "h.view(B, C, T)",
+    "h.reshape(B, C, T)",
+    "h.flatten(1).view(B, C, T)"
+   ],
+   "`view`/`reshape` keep the elements in memory order and only reinterpret the shape, so they scramble the values; the shape looks right and no error is raised. Swapping dims needs `transpose` or `permute`."
+  ],
+  [
+   "tensors",
+   "After `t = x.transpose(0, 1)`, `t.view(-1)` raises an error. Which two calls produce the flattened tensor? (Choose two)",
+   [
+    "t.reshape(-1)",
+    "t.contiguous().view(-1)",
+    "t.view(-1, 1)",
+    "t.detach().view(-1)",
+    "t.squeeze().view(-1)"
+   ],
+   "`view` never copies, so it needs compatible strides. `reshape` copies when it has to, and `contiguous()` makes a contiguous copy first. `detach` and `squeeze` return views with the same strides problem.",
+   2
+  ],
+  [
+   "tensors",
+   "`a = np.zeros(3); t = torch.from_numpy(a); a[0] = 5`. What is `t[0]`?",
+   [
+    "5.0, because the tensor and the array share memory",
+    "0.0, because from_numpy copies the data",
+    "5.0, but only after calling `t.sync_()`",
+    "An error: the array was modified after conversion"
+   ],
+   "`torch.from_numpy` shares memory with the ndarray: changes to either are visible in both. `torch.tensor(a)` would copy."
+  ],
+  [
+   "tensors",
+   "`logits` has shape `(B, C)` and `idx` holds one class id per row, shape `(B, 1)`. Which call returns each row's logit for its class, shape `(B, 1)`?",
+   [
+    "logits.gather(1, idx)",
+    "logits.gather(0, idx)",
+    "logits[:, idx]",
+    "torch.where(idx, logits, 0)"
+   ],
+   "`gather(1, idx)` picks, for each row, the column named in `idx`. `logits[:, idx]` is advanced indexing that pairs every row with every index, giving `(B, B, 1)`."
+  ],
+  [
+   "tensors",
+   "Which einsum computes a batched matrix product of `a (B, N, K)` and `b (B, K, M)`?",
+   [
+    "torch.einsum(\"bnk,bkm->bnm\", a, b)",
+    "torch.einsum(\"bnk,bmk->bnm\", a, b)",
+    "torch.einsum(\"bnk,bkm->bkm\", a, b)",
+    "torch.einsum(\"bnk,bkm->nm\", a, b)"
+   ],
+   "The shared index k is summed because it's missing from the output; b and the outer indices n, m stay. `bmk` would need b transposed; dropping b from the output sums over the batch."
+  ],
+  [
+   "autograd",
+   "What is `w.grad` after this code?```w = torch.tensor(2.0, requires_grad=True)\nfor _ in range(3):\n    (w * 3).backward()```",
+   [
+    "tensor(9.)",
+    "tensor(3.)",
+    "tensor(6.)",
+    "None"
+   ],
+   "`backward()` accumulates into `.grad`: 3 + 3 + 3 = 9. That's why the training loop calls `optimizer.zero_grad()` every step."
+  ],
+  [
+   "autograd",
+   "A training loop has no `optimizer.zero_grad()` call. What happens?",
+   [
+    "Each step applies the sum of all gradients so far",
+    "PyTorch zeroes the gradients after optimizer.step()",
+    "The second backward call raises a RuntimeError",
+    "Gradients are overwritten on each backward call"
+   ],
+   "`backward()` adds to `.grad`. Without zeroing, every step applies the running sum of gradients. Neither `step()` nor `backward()` clears them."
+  ],
+  [
+   "autograd",
+   "`out = model(x)` has shape `(B, 10)` and you call `out.backward()`. What happens?",
+   [
+    "An error: grad can be implicitly created only for scalar outputs",
+    "Gradients are computed for the mean of `out`",
+    "Gradients are computed for each of the 10 outputs separately",
+    "Nothing: the call is ignored for non-scalar tensors"
+   ],
+   "`backward()` needs a scalar, or an explicit `gradient=` argument. Reduce first (`out.sum()`, a loss) and then call backward."
+  ],
+  [
+   "autograd",
+   "An RNN is trained on chunks of a long sequence, carrying the hidden state `h` from one chunk to the next. The second `loss.backward()` fails with `Trying to backward through the graph a second time`. What is the fix?",
+   [
+    "Carry `h = h.detach()` into the next chunk",
+    "Pass `retain_graph=True` to every backward call",
+    "Call `optimizer.zero_grad()` before the forward pass",
+    "Wrap the forward pass in `torch.no_grad()`"
+   ],
+   "`h` still points into the previous chunk's graph, which was freed. Detaching cuts that link. `retain_graph=True` hides the error, but backpropagates through ever-longer history and keeps it all in memory."
+  ],
+  [
+   "autograd",
+   "Which statement about `torch.inference_mode()` compared to `torch.no_grad()` is correct?",
+   [
+    "It's faster, but its tensors can't be used later in autograd",
+    "It's slower, but its tensors can be used freely in training",
+    "It also switches Dropout and BatchNorm to eval behaviour",
+    "It works only on CUDA tensors, while no_grad works anywhere"
+   ],
+   "inference_mode also skips view tracking and version counter bumps, which makes it faster and stricter. Neither context manager changes Dropout/BatchNorm: that's `model.eval()`."
+  ],
+  [
+   "autograd",
+   "After `loss.backward()`, `h.grad` is `None` for the hidden activation `h = layer1(x)`. Why?",
+   [
+    "Only leaf tensors keep .grad unless retain_grad() is called",
+    "backward() failed silently because h was stored in float32",
+    "The gradient was reset by optimizer.step() after backward",
+    "h doesn't require grad because layer1 is an nn.Module"
+   ],
+   "Gradients are only stored in leaves (parameters and tensors you created). Intermediate tensors need `.retain_grad()`. `step()` doesn't zero gradients."
+  ],
+  [
+   "autograd",
+   "This fails in backward with `...modified by an inplace operation`. Which change fixes it?```y = torch.sigmoid(x)\ny += 1\nloss = y.sum()```",
+   [
+    "Write `y = y + 1`",
+    "Call `y.retain_grad()` first",
+    "Use `torch.no_grad()` around `y += 1`",
+    "Replace `y.sum()` with `y.mean()`"
+   ],
+   "Sigmoid saves its output for the backward pass; `+=` overwrites it in place. An out-of-place add creates a new tensor and keeps the saved one intact. no_grad around it would hide the add from autograd without solving the problem."
+  ],
+  [
+   "autograd",
+   "You log `total_loss += loss` every step for an epoch. GPU memory grows each step until OOM. Why?",
+   [
+    "Each loss keeps its graph alive; use loss.item()",
+    "Python floats leak GPU memory when added together",
+    "The optimizer stores a copy of every loss it sees",
+    "Autograd caches gradients until zero_grad is called"
+   ],
+   "`total_loss` becomes a tensor that depends on every step's graph, so none of them can be freed. `loss.item()` (or `loss.detach()`) stores just the value."
+  ],
+  [
+   "autograd",
+   "What does `x.detach()` return?",
+   [
+    "A tensor sharing x's data, cut out of the graph",
+    "A copy of x in new memory that still tracks grads",
+    "x moved to the CPU and converted to a NumPy array",
+    "A tensor with requires_grad=True and a fresh .grad"
+   ],
+   "detach returns a view of the same data with no autograd history: used for logging, targets and stop-gradients. It doesn't copy memory; `.clone()` does."
+  ],
+  [
+   "autograd",
+   "Which call computes the gradient of `y` with respect to `x` without writing into `x.grad`?",
+   [
+    "torch.autograd.grad(y, x)",
+    "y.backward(inputs=[x])",
+    "x.retain_grad(); y.backward()",
+    "torch.func.vmap(y, x)"
+   ],
+   "`torch.autograd.grad` returns the gradients instead of accumulating them into `.grad`. `backward(inputs=...)` still accumulates into `.grad` of the given tensors."
+  ],
+  [
+   "autograd",
+   "Why can you write a model whose `forward` uses a Python `if` on a config flag, or a loop of variable length, and still get correct gradients?",
+   [
+    "The graph is rebuilt from the ops run on each forward",
+    "PyTorch compiles both branches of every if ahead of time",
+    "Autograd ignores control flow and differentiates the source",
+    "Control flow only works inside torch.no_grad() blocks"
+   ],
+   "Autograd records the operations that actually ran, on every forward. Python control flow just decides which operations get recorded."
+  ],
+  [
+   "autograd",
+   "`optimizer.zero_grad()` is called with no arguments in PyTorch 2.x. What happens to each parameter's `.grad`?",
+   [
+    "It is set to None",
+    "It is filled with zeros in place",
+    "It is left unchanged until step()",
+    "It is detached but keeps its values"
+   ],
+   "`set_to_none` defaults to True: grads become None instead of zero tensors, which saves memory and a memset. Code that reads `.grad` right after zero_grad must handle None."
+  ],
+  [
+   "autograd",
+   "All model parameters have `requires_grad=False` after a freezing step, and `loss.backward()` raises `element 0 of tensors does not require grad`. Which two situations cause this same error? (Choose two)",
+   [
+    "The forward pass ran inside `torch.no_grad()`",
+    "The forward pass ran inside `torch.inference_mode()`",
+    "The model was in `model.eval()` mode",
+    "The loss used `reduction='sum'`",
+    "The batch was on a different GPU from the model"
+   ],
+   "The error means nothing in the loss's history requires grad: frozen params, or a forward under no_grad/inference_mode. `eval()` doesn't affect gradient tracking; a device mismatch gives a different error.",
+   2
+  ],
+  [
+   "modules",
+   "This model trains, but its loss barely moves and `sum(p.numel() for p in model.parameters())` is tiny. Why?```class Net(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.layers = [nn.Linear(64, 64) for _ in range(4)]\n        self.head = nn.Linear(64, 10)```",
+   [
+    "The list isn't registered; use nn.ModuleList",
+    "Stacked Linear layers need bias=False in a list",
+    "super().__init__() must come after the layers",
+    "The head must be created before the list"
+   ],
+   "Only attributes that are modules, parameters, ModuleList or ModuleDict are registered. The list's layers are invisible to `parameters()`, `.to()` and `state_dict()`."
+  ],
+  [
+   "modules",
+   "Which two things does a buffer registered with `register_buffer(\"mask\", m)` do by default? (Choose two)",
+   [
+    "It moves with `model.to(device)`",
+    "It is saved in `state_dict()`",
+    "It is returned by `model.parameters()`",
+    "It receives gradients during backward",
+    "It is excluded from `state_dict()` to keep checkpoints small"
+   ],
+   "Buffers are state without gradients: they move with the module and are persistent (saved) by default. `persistent=False` would keep one out of `state_dict`. They're not parameters.",
+   2
+  ],
+  [
+   "modules",
+   "Validation accuracy swings a lot between identical runs over the same data, while training is normal. The eval code is `with torch.no_grad(): preds = model(x)`. What is missing?",
+   [
+    "model.eval()",
+    "torch.inference_mode() instead of no_grad()",
+    "model.requires_grad_(False) before the loop",
+    "optimizer.zero_grad() before the eval loop"
+   ],
+   "no_grad only stops gradient tracking. Dropout is still active and BatchNorm still uses batch statistics until `model.eval()` is called."
+  ],
+  [
+   "modules",
+   "Which statement about `model.eval()` is correct?",
+   [
+    "It switches Dropout/BatchNorm behaviour; gradients still flow",
+    "It disables gradient tracking for every parameter in the model",
+    "It freezes the parameters so the optimizer can't update them",
+    "It is the same as wrapping each forward in torch.no_grad()"
+   ],
+   "`eval()` is `train(False)`: it only changes modules whose behaviour differs between modes. Combine it with `torch.inference_mode()` for evaluation."
+  ],
+  [
+   "modules",
+   "What does this print on a GPU machine?```model = nn.Linear(4, 2)\nmodel.to(\"cuda\")\nprint(next(model.parameters()).device)```",
+   [
+    "cuda:0",
+    "cpu",
+    "It raises an error because the result wasn't assigned",
+    "meta"
+   ],
+   "`Module.to()` moves the parameters in place (and returns the module too). Tensors are different: `t.to()` returns a new tensor."
+  ],
+  [
+   "modules",
+   "Why call `model(x)` rather than `model.forward(x)`?",
+   [
+    "Calling the module runs registered hooks around forward",
+    "`forward` can't be called directly; it raises an error",
+    "`model(x)` automatically moves `x` to the model's device",
+    "`model(x)` disables gradient tracking at inference"
+   ],
+   "`__call__` wraps `forward` with the hook machinery (forward pre-hooks and hooks used by many libraries). It doesn't move data or change grad mode."
+  ],
+  [
+   "modules",
+   "You want to fine-tune only the head of a pretrained model. Which setup is right?",
+   [
+    "Freeze the backbone (requires_grad_(False)); optimize only the head",
+    "Call model.backbone.eval() and give every parameter to the optimizer",
+    "Run the backbone under torch.no_grad() and give all params to AdamW",
+    "Delete the backbone's .grad tensors after each backward() call"
+   ],
+   "Freezing means `requires_grad=False` (no gradients computed) and an optimizer that only holds trainable params. `eval()` alone changes Dropout/BN behaviour but the weights still train."
+  ],
+  [
+   "modules",
+   "What is the recommended way to save a model's weights for later use in your own code?",
+   [
+    "torch.save(model.state_dict(), \"m.pt\")",
+    "torch.save(model, \"m.pt\")",
+    "pickle.dump(model.parameters(), f)",
+    "torch.save(list(model.modules()), \"m.pt\")"
+   ],
+   "A state_dict is a mapping of name → tensor that loads into any instance of the class. Pickling the whole model ties the file to the exact code and import paths, and needs `weights_only=False` to load."
+  ],
+  [
+   "modules",
+   "A causal mask is stored with `register_buffer(\"mask\", m, persistent=False)`. What changes compared to the default?",
+   [
+    "It still moves with .to() but isn't in state_dict()",
+    "It now receives gradients and is updated in training",
+    "It stays on the CPU when the model moves to the GPU",
+    "It is now included in model.parameters() for the optimizer"
+   ],
+   "Non-persistent buffers are part of the module's state (they move with it) but not of `state_dict`. Useful for things you can rebuild, like masks."
+  ],
+  [
+   "modules",
+   "You want to re-initialize every `nn.Linear` in a model with a custom function. Which call is idiomatic?",
+   [
+    "model.apply(init_fn), with an isinstance check inside",
+    "model.parameters().apply(init_fn) on every tensor",
+    "init_fn(model.state_dict()) and then load it back",
+    "for p in model.buffers(): init_fn(p), once per layer"
+   ],
+   "`Module.apply(fn)` calls fn on every submodule recursively. Inside, check the module type and initialize its weight and bias."
+  ],
+  [
+   "modules",
+   "Which pair is a stateless function and the layer that holds weights for the same operation?",
+   [
+    "F.linear and nn.Linear",
+    "F.relu and nn.Linear",
+    "nn.functional.Linear and nn.Linear",
+    "F.cross_entropy and nn.Linear"
+   ],
+   "`torch.nn.functional` has the stateless versions (`F.linear` takes the weight as an argument); `nn.Linear` creates and stores the weight and bias."
+  ],
+  [
+   "modules",
+   "A model's `__init__` stores sub-blocks in a dict: `self.heads = {\"a\": nn.Linear(8, 2), \"b\": nn.Linear(8, 3)}`. After `torch.save(model.state_dict())` and reload, the heads predict like random. Why?",
+   [
+    "A plain dict isn't registered; use nn.ModuleDict",
+    "Dict keys must be integers for state_dict to save",
+    "State dicts never include heads; save them apart",
+    "The heads need persistent=True to be saved at all"
+   ],
+   "Same issue as a plain list: the layers aren't submodules, so they're missing from `state_dict()`, `parameters()` and `.to()`. `nn.ModuleDict` registers them."
+  ],
+  [
+   "data",
+   "A DataLoader is created with only `dataset` and `batch_size=64`. Where is the data loaded?",
+   [
+    "In the main process",
+    "In 4 worker processes",
+    "In one worker per CPU core",
+    "On the GPU, if one is present"
+   ],
+   "`num_workers` defaults to 0, which means the data is loaded in the main process. For GPU training you usually raise it to 4–8."
+  ],
+  [
+   "data",
+   "An `IterableDataset` reads one big file line by line. With `num_workers=4`, each sample appears 4 times per epoch. What is the fix?",
+   [
+    "Shard by worker with get_worker_info() in __iter__",
+    "Set shuffle=True on the DataLoader to mix workers",
+    "Set persistent_workers=True so workers are reused",
+    "Set drop_last=True to drop the duplicated samples"
+   ],
+   "Each worker gets its own copy of an iterable dataset and runs `__iter__` independently. Without sharding by worker id, all of them yield the same stream."
+  ],
+  [
+   "data",
+   "Text samples have different lengths and the DataLoader fails with `stack expects each tensor to be equal size`. What do you change?",
+   [
+    "Pass a collate_fn that pads each batch",
+    "Set drop_last=True on the DataLoader",
+    "Set batch_size=None and keep the rest",
+    "Set pin_memory=True so tensors can grow"
+   ],
+   "The default collate stacks tensors, which needs equal sizes. A custom `collate_fn` pads (and can return lengths or an attention mask)."
+  ],
+  [
+   "data",
+   "A loader uses `sampler=WeightedRandomSampler(weights, len(ds))` and `shuffle=True`. What happens?",
+   [
+    "An error: `shuffle` must not be set when a sampler is given",
+    "The sampler's order is shuffled again each epoch",
+    "The weights are ignored and plain shuffling is used",
+    "Each batch is drawn once with weights and once shuffled"
+   ],
+   "A sampler defines the order; the docs say that if a sampler is specified, shuffle must not be. The weighted sampler already randomizes."
+  ],
+  [
+   "data",
+   "Which two settings make host-to-GPU copies faster? (Choose two)",
+   [
+    "`pin_memory=True` on the DataLoader",
+    "`.to(device, non_blocking=True)` on each batch",
+    "`drop_last=True` on the DataLoader",
+    "`persistent_workers=True` on the DataLoader",
+    "`shuffle=False` on the DataLoader"
+   ],
+   "Pinned (page-locked) host memory allows asynchronous copies, and `non_blocking=True` lets the copy overlap with compute. `persistent_workers` saves worker start-up time between epochs, not copy time.",
+   2
+  ],
+  [
+   "data",
+   "A script with `num_workers=4` works on Linux but on macOS crashes at start-up, re-running the top-level training code in every worker. What is missing?",
+   [
+    "An if __name__ == \"__main__\": guard",
+    "pin_memory=False for the macOS build",
+    "persistent_workers=True so workers start once",
+    "A worker_init_fn that sets each worker's seed"
+   ],
+   "On macOS (and Windows) workers start with spawn, which re-imports the main module. Without the guard, the training code runs again in each worker."
+  ],
+  [
+   "data",
+   "Training batches always have 64 samples except the last one, which has 17, and a BatchNorm layer fails on it. Which setting fixes it?",
+   [
+    "`drop_last=True`",
+    "`shuffle=True`",
+    "`persistent_workers=True`",
+    "`num_workers=0`"
+   ],
+   "`drop_last` (default False) drops the final incomplete batch. Very small or size-1 batches upset BatchNorm and `torch.compile`'s fixed shapes."
+  ],
+  [
+   "data",
+   "You need the training order to be reproducible across runs. What do you pass to the DataLoader?",
+   [
+    "generator=torch.Generator().manual_seed(0)",
+    "worker_init_fn=None, so workers share one seed",
+    "shuffle=False on the training loader",
+    "persistent_workers=True, so seeds are kept"
+   ],
+   "The loader's `generator` drives the RandomSampler and the workers' base seed. `shuffle=False` would be reproducible but trains on a fixed order every epoch, which hurts."
+  ],
+  [
+   "data",
+   "A dataset class holds an open database connection created in `__init__`, and the loader with `num_workers=4` fails with a pickling error. Why?",
+   [
+    "The dataset is pickled for each worker, and the connection can't be",
+    "Datasets used with workers must subclass IterableDataset instead",
+    "Database reads are not allowed inside __getitem__ with workers",
+    "The DataLoader needs pin_memory=True when reading from a database"
+   ],
+   "Workers are separate processes, so the dataset is serialized to them. Open the connection lazily inside the worker (on first `__getitem__`) instead."
+  ],
+  [
+   "data",
+   "GPU utilization in `nvidia-smi` sits around 30%, and step time barely changes when you halve the model size. What is the most likely bottleneck?",
+   [
+    "Data loading: raise num_workers or cache decoded data",
+    "The GPU is too slow: switch to a bigger, newer GPU",
+    "The model is too small: add layers to fill the GPU",
+    "The optimizer: switch from AdamW to SGD with momentum"
+   ],
+   "If shrinking the model doesn't speed up the step, the GPU is waiting for something else: usually the loader (or hidden syncs)."
+  ],
+  [
+   "data",
+   "Which split of data into a validation set is safest against leakage for a sales forecast built from daily records?",
+   [
+    "Hold out the most recent weeks as validation",
+    "`random_split` of all days into 90/10",
+    "Shuffle the rows, then take every tenth row for validation",
+    "Use the training days again with augmentation"
+   ],
+   "A random split of time series puts future days in training, which makes validation look better than it will be in production. Split by time (or by group)."
+  ],
+  [
+   "data",
+   "Where should random augmentation of images happen in a standard pipeline?",
+   [
+    "In the training dataset's transform, in the workers",
+    "In both the validation and the training transforms",
+    "After the loss, applied to the model's predictions",
+    "Once before training, saved to disk as a fixed copy"
+   ],
+   "CPU work like decode and augment belongs in the dataset, where workers parallelize it. Validation gets deterministic resize and normalize only; augmenting once on disk loses the randomness per epoch."
+  ],
+  [
+   "data",
+   "Which two are required for a map-style Dataset? (Choose two)",
+   [
+    "`__len__`",
+    "`__getitem__`",
+    "`__iter__`",
+    "`collate_fn`",
+    "`get_worker_info`"
+   ],
+   "Map-style datasets answer 'give me sample i' (`__getitem__`) and know their size (`__len__`). `__iter__` defines iterable-style datasets; `collate_fn` belongs to the loader.",
+   2
+  ],
+  [
+   "loop",
+   "A 10-class classifier ends with `nn.Softmax(dim=-1)` and is trained with `nn.CrossEntropyLoss`. No error is raised. What happens?",
+   [
+    "Training is slower and worse: the loss gets probabilities",
+    "Training is identical: softmax is only applied once inside",
+    "The loss turns negative after a few hundred steps",
+    "The loss raises a dtype error on the first backward"
+   ],
+   "CrossEntropyLoss expects unnormalized logits and applies log-softmax itself. Feeding it probabilities squashes the gradients: the loss gets stuck. Return raw logits."
+  ],
+  [
+   "loop",
+   "Which output layer, loss and target format fit a multi-label task (each image can have several of 20 tags)?",
+   [
+    "Linear(d, 20), BCEWithLogitsLoss, float 0/1 targets of shape (B, 20)",
+    "Linear(d, 20), CrossEntropyLoss, int64 targets of shape (B,)",
+    "Linear(d, 20) + Sigmoid, CrossEntropyLoss, float targets of shape (B, 20)",
+    "Linear(d, 1), MSELoss, int64 targets of shape (B,)"
+   ],
+   "Multi-label means 20 independent yes/no decisions: one logit per tag with BCEWithLogitsLoss and float targets. CrossEntropyLoss assumes exactly one class per sample."
+  ],
+  [
+   "loop",
+   "Why is `BCEWithLogitsLoss` preferred over `torch.sigmoid` followed by `BCELoss`?",
+   [
+    "It is more numerically stable",
+    "Only it supports class weights",
+    "It computes a sharper loss",
+    "BCELoss has no backward pass"
+   ],
+   "The docs say combining sigmoid and BCE in one class is more numerically stable (log-sum-exp trick). Both compute the same loss mathematically; `pos_weight` handles positive-class weighting."
+  ],
+  [
+   "loop",
+   "In an LLM fine-tune, prompt tokens have label `-100`. What does `nn.CrossEntropyLoss` do with them by default?",
+   [
+    "It ignores them: ignore_index defaults to -100",
+    "It treats them as class 0 after clamping them",
+    "It raises an error: labels must be in [0, C)",
+    "It weights them by 0.01 in the averaged loss"
+   ],
+   "`ignore_index` defaults to -100: those targets don't contribute to the loss or the gradient. That's how prompts and padding are masked."
+  ],
+  [
+   "loop",
+   "Which ordering of a training step is correct?",
+   [
+    "forward → zero_grad → backward → clip → step → scheduler",
+    "forward → backward → zero_grad → clip → step → scheduler",
+    "zero_grad → forward → step → backward → clip → scheduler",
+    "forward → backward → step → clip → zero_grad → scheduler"
+   ],
+   "Zero before backward, clip after backward and before step, scheduler after the optimizer. Zeroing between backward and step throws away the gradients; clipping after step is too late."
+  ],
+  [
+   "loop",
+   "`OneCycleLR` is created with `total_steps=epochs * len(loader)`, but `scheduler.step()` is called once per epoch. What happens?",
+   [
+    "The LR barely leaves its warmup phase, so training runs at a tiny LR",
+    "The schedule runs `len(loader)` times faster and finishes in the first epoch",
+    "PyTorch detects the mismatch and steps per batch automatically",
+    "The LR stays fixed at `max_lr` for the whole run"
+   ],
+   "Stepping per epoch advances the schedule by only `epochs` of its `total_steps`, so it stays at the start of warmup. OneCycleLR must be stepped every batch."
+  ],
+  [
+   "loop",
+   "What does `torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)` return?",
+   [
+    "The total gradient norm, before clipping",
+    "The clipped gradients as a list of tensors",
+    "None; it only modifies the gradients in place",
+    "The number of parameters that were clipped"
+   ],
+   "It returns the total norm of all gradients (viewed as one vector) and scales them in place if it exceeds the max. Logging the returned norm is a cheap way to spot instabilities."
+  ],
+  [
+   "loop",
+   "Which optimizer setup is a sensible default for a transformer or MLP trained from scratch?",
+   [
+    "AdamW, lr 3e-4, weight_decay 0.01–0.1, warmup + cosine",
+    "SGD, lr 1.0, no momentum, a constant learning rate",
+    "Adam, lr 1e-1, no weight decay and no LR schedule",
+    "AdamW, lr 1e-7, weight_decay 10, linear decay to zero"
+   ],
+   "AdamW with lr 1e-3…3e-4 and some weight decay, plus warmup and cosine decay, is the safe default. SGD with momentum 0.9 is the classic choice for CNNs."
+  ],
+  [
+   "loop",
+   "Training resumes from a checkpoint that contains only `model.state_dict()`. The loss jumps up right after resuming with AdamW. Why?",
+   [
+    "AdamW's moment estimates restart from zero",
+    "The weights are loaded in a different order",
+    "load_state_dict resets the LR to its maximum",
+    "The checkpoint was saved while in eval() mode"
+   ],
+   "Resuming needs the optimizer (and scheduler) state too. Without it, Adam's running averages restart and the schedule starts from step 0."
+  ],
+  [
+   "loop",
+   "A GPU-saved checkpoint must be loaded on a CPU-only laptop. Which call works?",
+   [
+    "torch.load(\"ckpt.pt\", map_location=\"cpu\")",
+    "torch.load(\"ckpt.pt\", weights_only=False)",
+    "torch.load(\"ckpt.pt\").cpu()",
+    "torch.load(\"ckpt.pt\", device=\"cpu\")"
+   ],
+   "Tensors are saved with their device. `map_location` remaps them while loading; without it, deserializing CUDA tensors on a machine without CUDA fails before `.cpu()` could run."
+  ],
+  [
+   "loop",
+   "A colleague sends you a full pickled checkpoint, and `torch.load(path)` fails with a weights-only unpickling error. What's the right response?",
+   [
+    "Use weights_only=False only if you trust the file's source",
+    "Always use weights_only=False: the error is a false positive",
+    "Convert the file with torch.jit.load before loading it again",
+    "Pass map_location=\"cpu\", which skips the weights-only check"
+   ],
+   "`torch.load` defaults to `weights_only=True`, which restricts the unpickler to safe types. A full pickle can execute arbitrary code, so only disable it for files you trust."
+  ],
+  [
+   "loop",
+   "A fresh 10-class classifier on balanced data starts with a training loss of 14.0. What does that suggest?",
+   [
+    "A bug: the initial loss should be about ln(10) ≈ 2.30",
+    "Normal: initial losses are usually around 10 × the number of classes",
+    "The learning rate is too low",
+    "The model is already overfitting"
+   ],
+   "A fresh model outputs near-uniform probabilities, so cross-entropy starts near ln(C). Much higher means overconfident wrong outputs: scaled logits, bad init or wrong labels."
+  ],
+  [
+   "loop",
+   "Before a long run, you train on a single batch of 32 samples for 200 steps, and the loss stays at 2.1. What does it tell you?",
+   [
+    "A bug in the model, loss or update step",
+    "The dataset is too small; add more data",
+    "Regularization is working as intended",
+    "The schedule needs a longer LR warmup"
+   ],
+   "Any working model can memorize one batch, so the loss should go to ~0. If it doesn't, look at the model, loss and training step (missing step, wrong targets, detached loss)."
+  ],
+  [
+   "loop",
+   "A run is resumed with `--epochs 20` from a checkpoint saved during a `--epochs 10` run that used `OneCycleLR`. What goes wrong?",
+   [
+    "The saved scheduler state expects the old total length",
+    "Nothing: schedulers recompute their length on resume",
+    "The optimizer ignores the scheduler after a resume",
+    "Only the logged epoch numbers are off; training is fine"
+   ],
+   "OneCycleLR stores its total number of steps. Resume with the same config, ideally saved in the checkpoint."
+  ],
+  [
+   "loop",
+   "Which two must be saved, besides the model weights, to resume training exactly where it stopped? (Choose two)",
+   [
+    "The optimizer's state_dict",
+    "The scheduler's state_dict",
+    "The DataLoader object",
+    "The loss function object",
+    "The model's `.grad` tensors"
+   ],
+   "Optimizer state (Adam moments, step count) and scheduler state (position in the schedule) are needed, plus the epoch and best metric. Gradients are zeroed every step anyway, and loaders and loss functions are rebuilt from config.",
+   2
+  ],
+  [
+   "vision",
+   "You fine-tune a pretrained ResNet18 on 10 new classes. Which change is needed for the head?",
+   [
+    "`model.fc = nn.Linear(512, 10)`",
+    "`model.fc = nn.Linear(10, 512)`",
+    "`model.fc = nn.Softmax(dim=1)`",
+    "Nothing: the 1000-way head is mapped to 10 classes automatically"
+   ],
+   "ResNet18's final layer maps 512 features to 1000 ImageNet classes; replace it with a new `Linear(512, n_classes)`. Return logits, no softmax."
+  ],
+  [
+   "vision",
+   "The backbone's parameters all have `requires_grad=False`, yet its outputs on a fixed image change during training. Why?",
+   [
+    "BatchNorm running statistics still update in train() mode",
+    "AdamW's weight decay ignores requires_grad=False settings",
+    "The head's gradients leak into the backbone via autograd",
+    "The random augmentation writes into the backbone weights"
+   ],
+   "Freezing stops gradient updates to BN's weight and bias, but its running mean/var update in every forward while in train mode. Put frozen BN layers in eval() after each `model.train()`."
+  ],
+  [
+   "vision",
+   "Which preprocessing should the validation set get when fine-tuning a torchvision model?",
+   [
+    "The deterministic resize and normalization of weights.transforms()",
+    "The same random crops and flips as training, to match distributions",
+    "No normalization at all, so the metric reflects the raw images",
+    "Random flips only, to estimate the model's robustness at test time"
+   ],
+   "Validation gets deterministic preprocessing. Random augmentation adds noise to the metric; `weights.transforms()` gives the resize and normalization the weights expect."
+  ],
+  [
+   "vision",
+   "A pretrained model's accuracy is 10 points lower than expected. The images were normalized with mean 0.5 and std 0.5 per channel. What is the likely cause?",
+   [
+    "The weights expect their training normalization",
+    "Pretrained models expect no normalization at all",
+    "The model needs grayscale input instead of RGB",
+    "The batch size is too small for pretrained models"
+   ],
+   "Pretrained weights expect the statistics used in pretraining (ImageNet mean/std for most torchvision models). `weights.transforms()` applies the right ones."
+  ],
+  [
+   "vision",
+   "What does `resnet18(weights=ResNet18_Weights.DEFAULT)` load?",
+   [
+    "The best available pretrained weights (ImageNet-1K)",
+    "A randomly initialized ResNet18, ready for training",
+    "Weights averaged over every ResNet18 checkpoint",
+    "ResNet18 weights fine-tuned on the CIFAR-10 dataset"
+   ],
+   "`DEFAULT` is an alias for the best available weights; for ResNet18 it's equivalent to `IMAGENET1K_V1`. `weights=None` gives random init."
+  ],
+  [
+   "vision",
+   "You have 300 labelled images for a new 5-class task. Which approach is the best first try?",
+   [
+    "Freeze a pretrained backbone and train only a new head",
+    "Train a ResNet50 from scratch for 200 epochs",
+    "Fine-tune all layers of a pretrained model with the from-scratch learning rate",
+    "Train a large ViT from scratch with heavy augmentation"
+   ],
+   "With little data, a frozen pretrained backbone plus a new head is fast and robust. Fine-tuning everything with a from-scratch LR would wreck the pretrained features."
+  ],
+  [
+   "vision",
+   "What layout do image batches have in PyTorch?",
+   [
+    "(B, C, H, W)",
+    "(B, H, W, C)",
+    "(C, B, H, W)",
+    "(H, W, C, B)"
+   ],
+   "PyTorch uses channels-first: batch, channels, height, width. `channels_last` is a memory format you can opt into for speed, but the logical shape stays (B, C, H, W)."
+  ],
+  [
+   "vision",
+   "Which is the typical CNN block in a model trained from scratch?",
+   [
+    "Conv2d → BatchNorm2d → ReLU, then downsample",
+    "Linear → Softmax → Conv2d, then upsample",
+    "BatchNorm2d → Dropout → Linear, then MaxPool",
+    "Conv2d → Softmax → MaxPool, then BatchNorm2d"
+   ],
+   "Conv, normalize, nonlinearity, and periodically downsample; finish with global average pooling and a Linear head."
+  ],
+  [
+   "vision",
+   "Which two changes typically speed up a CNN on a modern NVIDIA GPU? (Choose two)",
+   [
+    "`model.to(memory_format=torch.channels_last)`",
+    "bf16 autocast",
+    "Moving augmentation into the loss function",
+    "`model.double()`",
+    "Setting `num_workers=0`"
+   ],
+   "channels_last suits the GPU's convolution kernels, and bf16 autocast uses tensor cores. float64 is much slower, and `num_workers=0` loads data in the main process.",
+   2
+  ],
+  [
+   "vision",
+   "You fine-tune every layer of a pretrained model on a medium-size dataset. What learning-rate choice makes sense?",
+   [
+    "A smaller LR than from scratch",
+    "A larger LR than from scratch",
+    "The same LR, with no warmup",
+    "LR 0 for the head, normal elsewhere"
+   ],
+   "Pretrained features are close to good already; a large LR destroys them. A small LR (optionally smaller for the backbone than the new head) adapts them."
+  ],
+  [
+   "vision",
+   "A model you need isn't in `torchvision.models`. Where do you typically find it with pretrained weights and a configurable head?",
+   [
+    "The timm library, via timm.create_model",
+    "torch.hub only, by cloning the original repo",
+    "torchvision.transforms.v2, which ships models",
+    "torch.nn.models, the newer model registry"
+   ],
+   "The timm library has hundreds of image models with pretrained weights and a `num_classes` argument that replaces the head."
+  ],
+  [
+   "perf",
+   "This timing reports 0.2 ms for a large matmul on the GPU. What's wrong?```t0 = time.time()\ny = a @ b\nprint(time.time() - t0)```",
+   [
+    "The kernel is still running: synchronize before reading the clock",
+    "`time.time()` can't resolve intervals shorter than one second",
+    "The matmul ran on the CPU because `a` wasn't in pinned memory",
+    "Nothing: GPU matmuls of this size really finish that quickly"
+   ],
+   "The CPU only launched the kernel. Synchronizing waits for it to finish. Warm up first, too: the first calls include allocation and setup."
+  ],
+  [
+   "perf",
+   "Which call enables TF32 for float32 matmuls on an Ampere or newer GPU?",
+   [
+    "torch.set_float32_matmul_precision(\"high\")",
+    "torch.set_float32_matmul_precision(\"highest\")",
+    "torch.set_default_dtype(torch.bfloat16)",
+    "model.half()"
+   ],
+   "\"highest\" is the default (full float32). \"high\" allows TensorFloat32. Changing the default dtype or calling `.half()` changes storage precision for everything, which is a different and riskier change."
+  ],
+  [
+   "perf",
+   "You switch from fp16 autocast to bf16 autocast. What can you remove?",
+   [
+    "The GradScaler",
+    "The autocast context manager",
+    "Gradient clipping",
+    "The optimizer.zero_grad() call"
+   ],
+   "bf16 has the same exponent range as fp32, so small gradients don't underflow and no loss scaling is needed. fp16 needs `torch.amp.GradScaler`."
+  ],
+  [
+   "perf",
+   "Which is the correct place for autocast?",
+   [
+    "Around the forward pass and the loss computation",
+    "Around backward() only, where gradients are made",
+    "Around optimizer.step(), where weights are updated",
+    "Around the whole script, including data loading"
+   ],
+   "Autocast wraps the forward and the loss; backward runs in the same dtypes as the forward ops automatically. The optimizer step should run on the fp32 master weights."
+  ],
+  [
+   "perf",
+   "Why use `torch.autocast` instead of calling `model.half()` for fp16 training?",
+   [
+    "It keeps precision-sensitive ops like reductions and losses in fp32",
+    "`.half()` is faster and more accurate, but deprecated since 2.0",
+    "Autocast stores the weights in fp16, which halves their memory",
+    "`.half()` only works on CPUs, and autocast is needed on GPUs"
+   ],
+   "Autocast picks a dtype per op: low precision where it's safe and fast, fp32 for softmax, reductions and losses. Casting the whole model makes everything fp16, including the weight updates."
+  ],
+  [
+   "perf",
+   "After `model = torch.compile(model)`, the first step takes 40 s and later steps are fast, except every few hundred steps when one is slow again. Sequence lengths vary per batch. What's happening?",
+   [
+    "New input shapes trigger recompiles; fix shapes or use dynamic=True",
+    "The GPU throttles its clock every few hundred steps when it's warm",
+    "The optimizer recompiles itself every time the LR schedule changes",
+    "torch.compile re-checks the weights for changes every few hundred steps"
+   ],
+   "Compilation specializes on shapes. New lengths recompile; fixed shapes (padding, bucketing) or dynamic shape tracing avoid it."
+  ],
+  [
+   "perf",
+   "Which `torch.compile` mode uses CUDA graphs to cut Python and kernel-launch overhead, useful with small batches?",
+   [
+    "\"reduce-overhead\"",
+    "\"default\"",
+    "\"max-autotune-no-cudagraphs\"",
+    "\"eager\""
+   ],
+   "\"reduce-overhead\" uses CUDA graphs. \"max-autotune\" also uses them and additionally searches for the fastest kernels (longer compile); the no-cudagraphs variant skips them."
+  ],
+  [
+   "perf",
+   "Which two lines in a training loop force a CPU–GPU sync every step? (Choose two)",
+   [
+    "print(f\"loss {loss.item():.3f}\")",
+    "if loss > best: best = loss",
+    "loss = loss / accum_steps",
+    "x = x.to(device, non_blocking=True)",
+    "scheduler.step()"
+   ],
+   "`.item()` and a Python `if` on a CUDA tensor's value both wait for the GPU. Divisions on tensors and non-blocking copies don't. Log every N steps instead.",
+   2
+  ],
+  [
+   "perf",
+   "How do you find where `torch.compile` breaks the graph into pieces?",
+   [
+    "Run with `TORCH_LOGS=graph_breaks`",
+    "Set `CUDA_LAUNCH_BLOCKING=1`",
+    "Call `torch.autograd.set_detect_anomaly(True)`",
+    "Use `torch.cuda.memory_summary()`"
+   ],
+   "TORCH_LOGS=graph_breaks lists each break and its reason (unsupported Python, data-dependent control flow…). The others debug CUDA errors, NaNs and memory."
+  ],
+  [
+   "perf",
+   "On a GTX 1080 (Pascal), which precision usually gives the fastest training?",
+   [
+    "fp32",
+    "bf16 autocast",
+    "fp16 autocast + GradScaler",
+    "fp8 training with torchao"
+   ],
+   "GPUs before Volta lack fast fp16 and native bf16, so mixed precision can be slower than fp32 there. Check with `torch.cuda.is_bf16_supported()` and measure."
+  ],
+  [
+   "perf",
+   "You accumulate gradients over 4 micro-batches. Which loop is correct?",
+   [
+    "Loss / 4 and backward each time; step and zero_grad every 4th",
+    "Backward only on the 4th micro-batch's loss; step right after",
+    "Step after every micro-batch; zero_grad only every 4th one",
+    "Loss / 4 and backward each time; zero_grad after each backward"
+   ],
+   "Gradients add up across backward calls; dividing by k turns the sum into an average. Zeroing after each backward would discard the accumulation."
+  ],
+  [
+   "perf",
+   "You accumulate 4 micro-batches for LLM SFT, and the number of answer tokens per micro-batch varies from 50 to 900. Why is dividing each mean loss by 4 not exact?",
+   [
+    "Micro-batches with few tokens get the same weight as long ones; divide summed token losses by the total token count",
+    "Token-level losses can't be accumulated at all, so accumulation must be turned off for LLM fine-tuning",
+    "Each token is seen four times, once per micro-step, so dividing by 4 double-counts it and the loss is too low",
+    "It is exact; the problem is only that the -100 tokens are counted in the mean, which inflates the loss"
+   ],
+   "The exact average over the accumulated batch needs the summed per-token losses divided by the total number of real (non -100) tokens. Recent Trainer/TRL versions do this."
+  ],
+  [
+   "perf",
+   "What does activation checkpointing trade?",
+   [
+    "Extra compute in backward for less activation memory",
+    "Extra memory for less compute in the backward pass",
+    "Lower numeric precision for less activation memory",
+    "Fewer trainable parameters for the same accuracy"
+   ],
+   "Checkpointed segments drop their activations in forward and recompute them during backward. Weights and optimizer state are unchanged."
+  ],
+  [
+   "perf",
+   "PyTorch warns when `torch.utils.checkpoint.checkpoint(block, x)` is called without one argument. Which one, and which value is recommended?",
+   [
+    "`use_reentrant`, set to False",
+    "`preserve_rng_state`, set to False",
+    "`use_reentrant`, set to True",
+    "`determinism_check`, set to \"none\""
+   ],
+   "The docs say use_reentrant should be passed explicitly and recommend `use_reentrant=False`; a future release will raise if it's omitted."
+  ],
+  [
+   "perf",
+   "Your training OOMs at batch 64. Which order of fixes follows the usual ladder, from cheapest to most effort?",
+   [
+    "Accumulation → bf16 → activation checkpointing → smaller model → sharding",
+    "Sharding → bf16 → smaller model → activation checkpointing → accumulation",
+    "Activation checkpointing → sharding → bf16 → accumulation → smaller model",
+    "Smaller model → sharding → accumulation → bf16 → activation checkpointing"
+   ],
+   "Start with free changes (accumulation keeps the effective batch), then precision, then recompute, then a smaller model, and only then multi-GPU sharding."
+  ],
+  [
+   "perf",
+   "`nvidia-smi` shows 20 GB used after you deleted most tensors, but `torch.cuda.memory_allocated()` reports 2 GB. Why?",
+   [
+    "PyTorch's caching allocator keeps freed memory reserved",
+    "nvidia-smi double-counts tensors held in pinned memory",
+    "The deleted tensors are still referenced by the optimizer",
+    "memory_allocated() only counts parameters, not activations"
+   ],
+   "Freed memory goes back to PyTorch's cache, not to the driver, so nvidia-smi still shows it. `max_memory_allocated()` and `memory_summary()` report live tensors."
+  ],
+  [
+   "perf",
+   "Which tool helps find what allocated memory over time, to track down a leak?",
+   [
+    "torch.cuda.memory._record_memory_history() + memory_viz",
+    "torch.cuda.synchronize() after each allocation",
+    "TORCH_LOGS=graph_breaks with torch.compile on",
+    "torch.autograd.set_detect_anomaly(True) in training"
+   ],
+   "Recording memory history captures every allocation with its stack trace; the snapshot viewer shows which code holds memory. The others don't track allocations."
+  ],
+  [
+   "debug",
+   "`nn.Linear(1024, 10)` fails with `mat1 and mat2 shapes cannot be multiplied (64x4096 and 1024x10)`. What is wrong?",
+   [
+    "The input has 4096 features; the layer expects 1024",
+    "The batch size of 64 is too large for this layer",
+    "The layer has 4096 output features instead of 10",
+    "The weight matrix must be transposed before the call"
+   ],
+   "mat1 is the input (batch 64 × 4096 features), mat2 is the weight (1024 × 10). Set `in_features=4096`, fix the preceding layers, or use `nn.LazyLinear`."
+  ],
+  [
+   "debug",
+   "Training on CUDA fails with `device-side assert triggered`, and the traceback points at an unrelated line. What is the usual cause and the first step?",
+   [
+    "An index out of range, e.g. a label ≥ num_classes; rerun on CPU",
+    "The GPU ran out of memory mid-kernel; halve the batch size",
+    "A NaN in the loss; turn on autograd anomaly detection",
+    "A cuDNN kernel bug; set torch.backends.cudnn.enabled=False"
+   ],
+   "GPU errors are reported asynchronously, so the trace points at a later line. On CPU, or with CUDA_LAUNCH_BLOCKING=1, you get the real failing op."
+  ],
+  [
+   "debug",
+   "`F.cross_entropy` fails with `Expected input batch_size (2048) to match target batch_size (32)`. The model flattens features with `x.view(-1)` before its last Linear. What's the fix?",
+   [
+    "Use x.flatten(1) to keep the batch dim",
+    "Repeat the targets to match 2048 rows",
+    "Set reduction=\"sum\" in the loss call",
+    "Transpose the logits before the loss"
+   ],
+   "`view(-1)` merges the batch into one long vector. `flatten(1)` flattens everything except dim 0."
+  ],
+  [
+   "debug",
+   "The loss becomes `nan` after 3,000 steps of fp16 training with a high learning rate. Which two changes are reasonable first fixes? (Choose two)",
+   [
+    "Lower the learning rate and clip gradients",
+    "Switch from fp16 to bf16",
+    "Remove `model.eval()` from the validation loop",
+    "Increase `num_workers`",
+    "Replace AdamW with a larger weight decay"
+   ],
+   "NaNs after a while usually come from too large updates or fp16 overflow. Lower LR + clipping and bf16 address both. `set_detect_anomaly(True)` finds the first op producing NaN.",
+   2
+  ],
+  [
+   "debug",
+   "Training accuracy is 98%, but validation accuracy is around chance and noisy from run to run. The validation code calls `model(x)` under `torch.no_grad()`. Which two are likely causes? (Choose two)",
+   [
+    "`model.eval()` is never called",
+    "Validation preprocessing differs from training",
+    "The validation loader has `shuffle=False`",
+    "The optimizer was not zeroed before validation",
+    "The validation set is larger than the training set"
+   ],
+   "Without eval(), Dropout and BatchNorm run in training mode; mismatched preprocessing feeds the model different inputs. Not shuffling validation is correct.",
+   2
+  ],
+  [
+   "debug",
+   "A regression model's loss plateaus far above zero, and a `UserWarning: Using a target size that is different to the input size` appears. What's the fix?",
+   [
+    "Match the shapes, e.g. with pred.squeeze(-1)",
+    "Ignore it: the warning is only cosmetic",
+    "Lower the learning rate by a factor of 10",
+    "Switch the loss from MSE to cross-entropy"
+   ],
+   "The warning flags broadcasting in the loss: every prediction is compared with every target. It's a real bug, not noise."
+  ],
+  [
+   "debug",
+   "Per-sample probabilities from `F.softmax(logits, dim=0)` don't sum to 1 across classes. `logits` has shape (B, C). Why?",
+   [
+    "dim=0 normalizes across the batch",
+    "Softmax never sums to 1 in float32",
+    "The logits need a sigmoid first",
+    "Softmax needs keepdim=True to sum to 1"
+   ],
+   "Softmax normalizes along the given dim. dim=0 makes each class sum to 1 across samples, not each sample across classes."
+  ],
+  [
+   "debug",
+   "A model gets 97% validation accuracy, far above published results. Which of these is the most likely explanation?",
+   [
+    "Leakage between training and validation data",
+    "The model is simply better than published ones",
+    "Validation was run with the model in eval() mode",
+    "The validation batch size was larger than training's"
+   ],
+   "Too-good validation is a bug until proven otherwise: duplicates, preprocessing fit on all data, or random splits of grouped/time data leak information."
+  ],
+  [
+   "debug",
+   "With batch size 2 on a model with BatchNorm, results are noisy and the val score varies a lot. Which fix addresses the cause?",
+   [
+    "Use bigger batches, or GroupNorm/LayerNorm",
+    "Raise the learning rate to smooth the noise",
+    "Set drop_last=False so no samples are lost",
+    "Raise num_workers so batches load in order"
+   ],
+   "BatchNorm estimates mean and variance from the batch; with 1–4 samples those estimates are noise. Bigger batches or batch-independent norms fix it."
+  ],
+  [
+   "debug",
+   "Two runs with the same code and data give different results. Which is the right fix?",
+   [
+    "Seed Python, NumPy and torch; use deterministic kernels if needed",
+    "Set num_workers=0, which by itself makes every run identical",
+    "Wrap the training step in torch.no_grad() to remove randomness",
+    "Call torch.cuda.synchronize() after every step to fix the order"
+   ],
+   "Unseeded RNGs and nondeterministic GPU kernels both cause run-to-run differences. Seeding fixes the first; deterministic mode (with some speed cost) fixes the second."
+  ],
+  [
+   "debug",
+   "Which first step best separates a model/loss bug from a data or generalization problem?",
+   [
+    "Overfit a single batch",
+    "Train for 10× more epochs",
+    "Double the dataset size",
+    "Switch to another optimizer"
+   ],
+   "One batch removes data size, augmentation and generalization from the problem. If the model can't memorize it, the bug is in the model, the loss or the update."
+  ],
+  [
+   "debug",
+   "A training loop runs without error, but the loss doesn't move at all from step 1. Which two are plausible causes? (Choose two)",
+   [
+    "`optimizer.step()` is never called",
+    "The optimizer was given a different model's parameters",
+    "`model.train()` is called at the start of each epoch",
+    "The loss uses `reduction=\"mean\"`",
+    "Gradients are clipped to a max norm of 1.0"
+   ],
+   "No step means no update; an optimizer built on other parameters updates the wrong tensors. The rest are normal settings.",
+   2
+  ],
+  [
+   "debug",
+   "Which line, used inside `forward` on a `(B, T, C)` tensor, gives correct shapes but scrambled results?",
+   [
+    "x = x.view(B, C, T)",
+    "x = x.transpose(1, 2)",
+    "x = x.permute(0, 2, 1)",
+    "x = x.mT"
+   ],
+   "`view` reinterprets the memory order instead of swapping dimensions. The other three are true transposes of the last two dims."
+  ],
+  [
+   "debug",
+   "Why do you look at a batch of training images after the transforms, with their labels, before training?",
+   [
+    "It catches broken normalization and wrong labels",
+    "It warms the cache, which speeds up the first epoch",
+    "PyTorch needs it to infer the model's input shape",
+    "It checks that the GPU is available and working"
+   ],
+   "Visualizing what the model actually sees is the fastest check for pipeline bugs that raise no error."
+  ],
+  [
+   "transformers",
+   "What does a self-attention layer compute for queries Q, keys K and values V of head dimension d?",
+   [
+    "softmax(Q·Kᵀ / √d) · V",
+    "softmax(Q·V / √d) · K",
+    "softmax(Q + K) · V / d",
+    "(Q·Kᵀ) · softmax(V) / √d"
+   ],
+   "Queries are matched against keys, the scores are scaled by √d and softmaxed into weights, and the values are mixed with those weights."
+  ],
+  [
+   "transformers",
+   "A character-level GPT is trained without a causal mask. Training loss drops very fast, but generation is garbage. Why?",
+   [
+    "Each position can see the token it must predict",
+    "Without a mask the model can't learn positions",
+    "Without the mask, gradients can't reach the embeddings",
+    "Unmasked attention can't be backpropagated at all"
+   ],
+   "The causal mask makes token t see only tokens ≤ t. Without it, the target is visible in the input, so the model copies instead of predicting, and fails when the future isn't available."
+  ],
+  [
+   "transformers",
+   "Why are the attention scores divided by √d?",
+   [
+    "To keep the softmax from saturating as d grows",
+    "To make the values sum to 1 along each row",
+    "To make attention invariant to sequence length",
+    "To turn the raw scores into probabilities"
+   ],
+   "Dot products of d-dimensional vectors grow with d; large scores push softmax into near one-hot outputs with tiny gradients. The softmax produces the probabilities."
+  ],
+  [
+   "transformers",
+   "Compared with one head of dimension d, how does multi-head attention with h heads of dimension d/h change the compute?",
+   [
+    "Roughly the same cost, with h attention patterns",
+    "h times the cost, with h attention patterns",
+    "1/h of the cost, with a single attention pattern",
+    "h² times the cost, with h² attention patterns"
+   ],
+   "The model dimension is split into h slices; each head attends on its slice, and the outputs are concatenated. Total work stays about the same."
+  ],
+  [
+   "transformers",
+   "Which statement describes a pre-norm residual block?",
+   [
+    "x = x + f(LayerNorm(x))",
+    "x = LayerNorm(x + f(x))",
+    "x = f(LayerNorm(x))",
+    "x = f(x) + LayerNorm(x)"
+   ],
+   "Pre-norm normalizes the input of each sublayer and adds the result to an untouched residual stream, which keeps deep stacks trainable. `LN(x + f(x))` is the original post-norm."
+  ],
+  [
+   "transformers",
+   "In a GPT block, what is the division of work between attention and the MLP?",
+   [
+    "Attention mixes across tokens; the MLP works per token",
+    "Attention works per token; the MLP mixes across tokens",
+    "Both of them mix information across all the tokens",
+    "The MLP computes positions; attention the vocabulary"
+   ],
+   "Attention is the only place where tokens exchange information. The MLP is applied position-wise."
+  ],
+  [
+   "transformers",
+   "For a batch `idx` of shape (B, T+1), which targets train next-token prediction?```logits = model(idx[:, :-1])   # (B, T, V)\nloss = F.cross_entropy(logits.reshape(-1, V), ???)```",
+   [
+    "idx[:, 1:].reshape(-1)",
+    "idx[:, :-1].reshape(-1)",
+    "idx.reshape(-1)",
+    "logits.argmax(-1).reshape(-1)"
+   ],
+   "The targets are the inputs shifted by one: position t predicts token t+1. Using the inputs themselves (`idx[:, :-1]`) asks the model to copy."
+  ],
+  [
+   "transformers",
+   "Why are the logits reshaped to `(-1, V)` before `F.cross_entropy` in a language model?",
+   [
+    "cross_entropy expects (N, C) logits and (N,) targets",
+    "To apply the softmax over the time dimension instead",
+    "To drop the padding positions from the loss",
+    "Because the vocabulary must be the first dimension"
+   ],
+   "Flattening (B, T, V) to (B·T, V) and targets to (B·T,) treats every position as one classification. Alternatively pass (B, V, T) logits, with the class dim second."
+  ],
+  [
+   "transformers",
+   "Which two settings make sampling more conservative (less random)? (Choose two)",
+   [
+    "Temperature 0.5 instead of 1.0",
+    "Top-k 5 instead of top-k 200",
+    "Temperature 1.5 instead of 1.0",
+    "Top-k 200 instead of top-k 5",
+    "Sampling from the first position's logits"
+   ],
+   "Dividing logits by a temperature below 1 sharpens the distribution; a small top-k removes unlikely tokens. Temperature above 1 flattens it. Generation uses the last position.",
+   2
+  ],
+  [
+   "transformers",
+   "Why use `F.scaled_dot_product_attention` instead of writing softmax(QKᵀ/√d)V by hand?",
+   [
+    "It dispatches to fused kernels such as FlashAttention",
+    "It computes a different, more accurate attention formula",
+    "It's the only way to apply a causal mask in PyTorch",
+    "It trains the attention weights with a separate optimizer"
+   ],
+   "SDPA computes the same function but picks an optimized kernel (FlashAttention, memory-efficient, or math) automatically. `is_causal=True` adds the causal mask."
+  ],
+  [
+   "transformers",
+   "What does RMSNorm drop compared with LayerNorm?",
+   [
+    "The mean subtraction",
+    "The learned scale weight",
+    "The division by a norm",
+    "The epsilon in the denominator"
+   ],
+   "RMSNorm normalizes by the root mean square of the activations, without centering. It's cheaper and works as well in LLMs."
+  ],
+  [
+   "transformers",
+   "Where is RoPE applied in a Llama-style model?",
+   [
+    "To q and k in every attention layer",
+    "Added to the token embeddings once, before block 1",
+    "To the values, so each output carries its position",
+    "To the final logits, just before sampling"
+   ],
+   "RoPE rotates q and k by an angle that depends on position, so their dot product depends on relative positions. Values and embeddings are untouched."
+  ],
+  [
+   "transformers",
+   "A model has 32 query heads and 8 key/value heads (GQA). Compared with standard multi-head attention, how big is its KV cache?",
+   [
+    "4× smaller",
+    "The same size",
+    "8× smaller",
+    "32× smaller"
+   ],
+   "The KV cache stores one k and one v per kv head. 32 → 8 kv heads makes it 4× smaller; the number of query heads is unchanged."
+  ],
+  [
+   "transformers",
+   "Which is the SwiGLU MLP used in Llama-style models?",
+   [
+    "down(silu(gate(x)) * up(x))",
+    "down(gelu(up(x)))",
+    "up(silu(x)) + gate(x)",
+    "down(softmax(gate(x)) * up(x))"
+   ],
+   "SwiGLU multiplies a SiLU-activated gate projection by an up projection, then projects down. `down(gelu(up(x)))` is the GPT-2 MLP."
+  ],
+  [
+   "transformers",
+   "Compute the KV cache per token for 32 layers, 8 kv heads, head_dim 128, in bf16.",
+   [
+    "128 KiB",
+    "64 KiB",
+    "256 KiB",
+    "16 KiB"
+   ],
+   "2 (k and v) · 32 · 8 · 128 · 2 bytes = 131,072 bytes = 128 KiB per token, about 1 GiB at 8k tokens. Forgetting the factor 2 for k and v gives 64 KiB."
+  ],
+  [
+   "transformers",
+   "What happens during the decode phase with a KV cache?",
+   [
+    "Only the new token is processed; its k and v are appended",
+    "The whole sequence is re-run to produce the next token",
+    "The cache is cleared and refilled with the new token",
+    "Past keys are recomputed while past values are reused"
+   ],
+   "Past keys and values never change, so they're cached. Each decode step only processes the newest token. Without a cache, each step re-runs the whole prefix."
+  ],
+  [
+   "hf",
+   "You generate for a batch of prompts of different lengths with a decoder-only LLM and get garbage after the shorter prompts. What's the fix?",
+   [
+    "Pad on the left: `padding_side=\"left\"`",
+    "Pad on the right: `padding_side=\"right\"`",
+    "Remove the attention mask so padding is attended",
+    "Set `do_sample=True`"
+   ],
+   "LLMs aren't trained to continue from padding tokens. With right padding, short prompts end in pads and generation starts after them. Left padding puts every prompt's last real token at the end."
+  ],
+  [
+   "hf",
+   "You pass `labels=input_ids` to `AutoModelForCausalLM`. What does the model do?",
+   [
+    "It shifts them internally and computes the next-token loss",
+    "It computes a loss for each token predicting itself",
+    "It raises an error unless you shift the labels by one first",
+    "It ignores them unless return_loss=True is also passed"
+   ],
+   "HF causal LM models shift labels inside the loss. Shifting them yourself makes the model predict two tokens ahead."
+  ],
+  [
+   "hf",
+   "A chat model gives odd answers. The prompt is built with an f-string: `f\"User: {q}\\nAssistant:\"`. What's the fix?",
+   [
+    "Format it with tok.apply_chat_template(messages, add_generation_prompt=True)",
+    "Add two newlines at the end of the f-string so the model sees a clear turn",
+    "Set temperature=0 in generate() so the answer follows the prompt exactly",
+    "Write the prompt in lower case, since chat tokenizers are case-normalized"
+   ],
+   "Each model family has its own special tokens and turn format. The chat template reproduces the format the model was trained on."
+  ],
+  [
+   "hf",
+   "What does `add_generation_prompt=True` do in `apply_chat_template`?",
+   [
+    "Appends the tokens that open an assistant turn",
+    "Adds a default system prompt with instructions",
+    "Appends an EOS token after the user's message",
+    "Turns on sampling in the next generate() call"
+   ],
+   "It adds the assistant-turn header (e.g. `<|im_start|>assistant`). Without it the model may continue the user's text."
+  ],
+  [
+   "hf",
+   "Which two arguments to `from_pretrained` reduce memory or spread a large model across devices? (Choose two)",
+   [
+    "dtype=torch.bfloat16",
+    "device_map=\"auto\"",
+    "trust_remote_code=True",
+    "use_safetensors=False",
+    "revision=\"main\""
+   ],
+   "Loading in bf16 halves memory compared with fp32, and device_map=\"auto\" places layers across available GPUs (and CPU). The others control code and file selection.",
+   2
+  ],
+  [
+   "hf",
+   "What does the `attention_mask` returned by a tokenizer contain?",
+   [
+    "1 for real tokens and 0 for padding",
+    "1 for prompt tokens and 0 for answer tokens",
+    "The causal mask used inside attention",
+    "Token ids with padding replaced by -100"
+   ],
+   "The attention mask tells the model which positions are padding. Masking the loss is done with -100 in the labels, a different mechanism."
+  ],
+  [
+   "hf",
+   "You want reproducible, comparable evaluation outputs from `generate()`. Which setting?",
+   [
+    "do_sample=False (greedy decoding)",
+    "do_sample=True with temperature=1.0",
+    "top_p=0.95",
+    "repetition_penalty=2.0"
+   ],
+   "Greedy decoding is deterministic for a given input. Sampling varies between runs unless you also fix seeds."
+  ],
+  [
+   "hf",
+   "A dataset is 2 TB on the Hub and you only need to stream it through training once. Which call fits?",
+   [
+    "load_dataset(name, streaming=True)",
+    "load_dataset(name, keep_in_memory=True)",
+    "load_dataset(name).to_pandas() in chunks",
+    "load_dataset(name, split=\"train[:1%]\") 100 times"
+   ],
+   "Streaming iterates over the data without downloading it all. You lose random access, so shuffling uses a buffer: `.shuffle(buffer_size=...)`."
+  ],
+  [
+   "hf",
+   "Why is a regular (non-streaming) `datasets.Dataset` cheap on RAM even when it's larger than memory?",
+   [
+    "It's Arrow-backed and memory-mapped from disk",
+    "It compresses rows in RAM with gzip",
+    "It loads only one row at a time and redownloads the rest",
+    "It keeps data on the GPU"
+   ],
+   "Arrow files are memory-mapped, so the OS loads pages on demand. `.map(batched=True)` writes new Arrow files as well."
+  ],
+  [
+   "hf",
+   "Which tool fits each job? Fine-tune BERT for sentiment classification / SFT a chat LLM / a novel research training loop.",
+   [
+    "Trainer / TRL SFTTrainer / plain PyTorch",
+    "TRL SFTTrainer / Trainer / Trainer",
+    "Plain PyTorch / Trainer / TRL",
+    "Trainer / plain PyTorch / TRL SFTTrainer"
+   ],
+   "Trainer covers standard fine-tunes; TRL adds LLM-specific trainers (SFT, DPO, GRPO); custom research loops are clearest in plain PyTorch."
+  ],
+  [
+   "hf",
+   "Your training node has no internet, and the model is already in the cache. Which setting stops HF from trying to reach the Hub?",
+   [
+    "HF_HUB_OFFLINE=1",
+    "HF_HOME=/tmp",
+    "TRANSFORMERS_CACHE=none",
+    "hf auth logout"
+   ],
+   "HF_HUB_OFFLINE=1 makes the libraries use only the local cache. HF_HOME moves the cache directory."
+  ],
+  [
+   "hf",
+   "An LLM tokenizer has no pad token, and batching fails. What is the common fix, and its catch?",
+   [
+    "Use EOS as the pad token, but keep the real EOS in the labels",
+    "Set the pad token to the string \"0\"; there is nothing to watch",
+    "Disable padding and train with a batch size of 1 to avoid it",
+    "Add a new pad token and keep the embedding matrix frozen"
+   ],
+   "Using EOS as the pad token is standard. The catch is masking: masking every pad id in the labels also masks the real EOS, and the model never learns to stop."
+  ],
+  [
+   "finetune",
+   "Why does full fine-tuning with AdamW in mixed precision need about 16 bytes per parameter?",
+   [
+    "bf16 weights and grads (2 + 2), fp32 master copy (4), two AdamW moments (4 + 4)",
+    "fp32 weights (4) and fp32 gradients (4), stored twice for two GPUs (8 more)",
+    "bf16 weights (2) plus activations (14), whatever the batch size and length",
+    "fp64 weights (8) and fp64 gradients (8), which AdamW needs for stability"
+   ],
+   "Optimizer state dominates: the two AdamW moments and the fp32 master copy. Activations come on top and depend on batch and sequence length."
+  ],
+  [
+   "finetune",
+   "What does LoRA add to a frozen linear layer W?",
+   [
+    "A trained low-rank update (α/r)·B·A",
+    "A trained full-rank copy of W in fp32",
+    "A new trained layer after W, with r outputs",
+    "A mask that zeroes the r smallest weights"
+   ],
+   "LoRA learns two small matrices of rank r. The scaled product is added to W's output; W itself stays frozen."
+  ],
+  [
+   "finetune",
+   "Right after `get_peft_model(...)`, before any training, how do the model's outputs compare with the base model?",
+   [
+    "Identical, because B starts at zero",
+    "Random, because A and B are random",
+    "Scaled by α/r compared with the base",
+    "Identical only if lora_dropout is 0"
+   ],
+   "PEFT initializes A randomly and B with zeros, so the update starts at zero and training starts from the base model."
+  ],
+  [
+   "finetune",
+   "You raise LoRA's r from 16 to 64 and keep lora_alpha=32. What happens to the scaling factor?",
+   [
+    "It drops from 2 to 0.5 (alpha/r)",
+    "It stays at 32",
+    "It grows from 2 to 8",
+    "It stays at 2, because alpha is fixed"
+   ],
+   "The scaling is lora_alpha / r. Raising r with fixed alpha shrinks the update's scale, which acts like a lower LR for the adapter."
+  ],
+  [
+   "finetune",
+   "Which `LoraConfig` choice applies LoRA to every linear layer, as in QLoRA, instead of PEFT's default projections?",
+   [
+    "target_modules=\"all-linear\"",
+    "target_modules=None",
+    "modules_to_save=[\"all\"]",
+    "target_modules=[\"q_proj\", \"v_proj\"]"
+   ],
+   "PEFT's default targets the attention query and value layers. \"all-linear\" adapts all linear layers, which usually works better."
+  ],
+  [
+   "finetune",
+   "What makes QLoRA fit a 7–8B model on a single consumer GPU?",
+   [
+    "A frozen 4-bit NF4 base, with only small adapters trained",
+    "All weights, gradients and optimizer states are 4-bit",
+    "The model is pruned to 1B parameters before training",
+    "Training runs on the CPU; only inference uses the GPU"
+   ],
+   "The base weights take ~0.5 bytes/param in NF4; computation runs in the compute dtype (bf16) and only the adapters have gradients and optimizer state."
+  ],
+  [
+   "finetune",
+   "In `BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=\"nf4\", bnb_4bit_compute_dtype=torch.bfloat16)`, what does the compute dtype control?",
+   [
+    "The dtype matmuls run in after dequantizing the weights",
+    "The dtype the quantized weights are stored in on disk",
+    "The dtype of the LoRA adapters' AdamW optimizer state",
+    "The dtype of the gradients sent back to the 4-bit base"
+   ],
+   "Weights are stored in 4-bit and dequantized on the fly to the compute dtype for each matmul."
+  ],
+  [
+   "finetune",
+   "In an SFT batch, which tokens should get label -100?",
+   [
+    "Prompt and padding tokens",
+    "The answer tokens and their EOS",
+    "Every EOS token in the batch",
+    "Only the first token of each sequence"
+   ],
+   "The loss should cover the answer and the EOS that ends it. Prompt and padding are masked with -100 so they don't contribute."
+  ],
+  [
+   "finetune",
+   "After fine-tuning with `pad_token = eos_token` and `labels[input_ids == pad_id] = -100`, the model's answers are right but never stop until max_new_tokens. Why?",
+   [
+    "The real EOS tokens were masked too, so stopping was never learned",
+    "max_new_tokens overrides EOS during generation unless set to None",
+    "The learning rate was too low for the model to learn when to stop",
+    "LoRA adapters can't change the probability of special tokens"
+   ],
+   "pad and EOS share an id, so masking pads also removes every EOS from the loss. Build labels from the unpadded sequence instead."
+  ],
+  [
+   "finetune",
+   "Which learning rate range is typical for LoRA SFT, and how does it compare with full fine-tuning?",
+   [
+    "1e-4…2e-4, higher than full fine-tuning",
+    "1e-6…1e-5, the same as full fine-tuning",
+    "1e-2…1e-1, since the adapters start at zero",
+    "Any LR works, because the base is frozen"
+   ],
+   "Adapters are small and start at zero, so LoRA tolerates and needs a higher LR than full fine-tuning."
+  ],
+  [
+   "finetune",
+   "In TRL's SFTTrainer, which option packs several short examples into one sequence to avoid paying for padding?",
+   [
+    "packing=True",
+    "assistant_only_loss=True",
+    "completion_only_loss=False",
+    "max_length=None"
+   ],
+   "packing=True fills each training sequence with multiple examples. assistant_only_loss controls which tokens get loss in conversational data."
+  ],
+  [
+   "finetune",
+   "You train with TRL on a prompt-completion dataset and don't set `completion_only_loss`. Which tokens get loss?",
+   [
+    "Only the completion tokens",
+    "The prompt and the completion",
+    "Only the prompt tokens",
+    "Every token except padding"
+   ],
+   "For prompt-completion datasets, the trainer computes loss on the completion only by default. Set completion_only_loss=False to train on the full sequence."
+  ],
+  [
+   "finetune",
+   "You QLoRA-trained an adapter and want one merged model for vLLM. Which procedure is recommended?",
+   [
+    "Load the base in bf16, add the adapter, then merge_and_unload()",
+    "Call merge_and_unload() on the 4-bit training model directly",
+    "Copy the adapter files into the base model's folder as is",
+    "Quantize the adapter to 4-bit and then add it to the base"
+   ],
+   "Merging into the 4-bit base bakes in quantization error. Merge into a bf16 base; `merge_and_unload()` returns the merged model (it's not in-place)."
+  ],
+  [
+   "finetune",
+   "Which two belong in an evaluation of a fine-tuned LLM? (Choose two)",
+   [
+    "A task metric on held-out data, from generated answers",
+    "A before/after check on general benchmarks",
+    "The final training loss, compared with the first one",
+    "Accuracy on the training examples, after training",
+    "The validation loss alone, if it went down steadily"
+   ],
+   "Generated answers on held-out data measure the task; a regression check shows whether general skills broke. Low training or validation loss doesn't guarantee correct generations.",
+   2
+  ],
+  [
+   "finetune",
+   "You use gradient checkpointing with a PEFT model and get `element 0 of tensors does not require grad`. Which fix applies?",
+   [
+    "model.enable_input_require_grads() and use_reentrant=False",
+    "Unfreeze the whole base model so its inputs require grad",
+    "Disable the LoRA adapters during the checkpointed forward",
+    "Set lora_dropout=0 so the checkpoint can recompute the graph"
+   ],
+   "With a frozen base and reentrant checkpointing, the checkpointed inputs don't require grad. enable_input_require_grads and non-reentrant checkpointing fix it; also set use_cache=False while training."
+  ],
+  [
+   "finetune",
+   "The training loss of an SFT run drops to almost 0 within one epoch, and outputs start repeating training answers verbatim. What is the most likely issue?",
+   [
+    "Overfitting: lower epochs or LR, or add data",
+    "Underfitting: raise the LR",
+    "A tokenizer mismatch between training and inference",
+    "The adapter rank is too low"
+   ],
+   "Memorizing a small dataset shows up as near-zero loss and copied answers. Fewer epochs, a lower LR or more data help."
+  ],
+  [
+   "distributed",
+   "Your model fits on one GPU, but training takes too long. You have 4 GPUs in one machine. Which approach fits?",
+   [
+    "DDP: a full copy per GPU, each on its own data slice",
+    "FSDP: shard the parameters across the 4 GPUs",
+    "Tensor parallelism: split each matmul across the GPUs",
+    "Pipeline parallelism: a quarter of the layers per GPU"
+   ],
+   "DDP is the simplest and fastest way to scale a model that fits. FSDP is for models (or optimizer states) that don't fit; tensor and pipeline parallelism are for much larger scales."
+  ],
+  [
+   "distributed",
+   "What does each GPU hold with FSDP (`fully_shard`) on N GPUs?",
+   [
+    "About 1/N of params, grads and optimizer state",
+    "A full model copy and 1/N of the optimizer state",
+    "A full copy of everything, exactly like DDP",
+    "1/N of the layers, run in sequence like a pipeline"
+   ],
+   "FSDP shards params, grads and optimizer state; params are all-gathered for computation and gradients are reduce-scattered. 1/N of the layers is pipeline parallelism."
+  ],
+  [
+   "distributed",
+   "`torchrun --nproc_per_node=4 train.py` is run on one machine. What does it start?",
+   [
+    "4 processes running the same script, with different ranks",
+    "1 process with 4 threads, one thread for each of the GPUs",
+    "4 different scripts, one for each GPU on the node",
+    "1 process that splits each batch across the 4 GPUs"
+   ],
+   "Each process runs the whole script; the environment variables tell it which worker it is. The script uses them to pick its GPU and data slice."
+  ],
+  [
+   "distributed",
+   "Which environment variable should a process use to choose its GPU with `torch.cuda.set_device`?",
+   [
+    "LOCAL_RANK",
+    "RANK",
+    "WORLD_SIZE",
+    "MASTER_PORT"
+   ],
+   "LOCAL_RANK is the rank within this machine, so it maps to a GPU index. RANK is global across all nodes; on node 2 of a multi-node run it would exceed the number of local GPUs."
+  ],
+  [
+   "distributed",
+   "With DDP and a DistributedSampler, every epoch processes samples in exactly the same order. What's missing?",
+   [
+    "A call to sampler.set_epoch(epoch) each epoch",
+    "Passing shuffle=True to the DataLoader as well",
+    "A call to dist.barrier() before each epoch",
+    "A different random seed on each of the ranks"
+   ],
+   "DistributedSampler shuffles with a seed based on the epoch. Without set_epoch, the epoch stays the same, so the same order is used every time."
+  ],
+  [
+   "distributed",
+   "Which two are true for rank handling in a DDP script? (Choose two)",
+   [
+    "Only rank 0 should write checkpoints and logs",
+    "`dist.all_reduce` can average a metric across ranks",
+    "Every rank should save its own copy of the checkpoint",
+    "Rank 0 should run an extra forward pass for logging",
+    "WORLD_SIZE is the number of GPUs in the current machine"
+   ],
+   "Saving from every rank wastes time and races on the same file; all_reduce aggregates metrics. A forward on rank 0 only would make the ranks diverge and hang. WORLD_SIZE counts all workers across nodes.",
+   2
+  ],
+  [
+   "distributed",
+   "A checkpoint saved with `torch.save(model.state_dict())` from a DDP-wrapped model fails to load into a plain model: every key starts with `module.`. What should have been saved?",
+   [
+    "model.module.state_dict()",
+    "model.state_dict(keep_vars=True)",
+    "model.parameters()",
+    "dist.state_dict(model)"
+   ],
+   "DDP wraps the model in `.module`, which adds the prefix. Saving the inner module gives the plain keys."
+  ],
+  [
+   "distributed",
+   "With DDP and 4 accumulation micro-steps, the network is busy all the time and training barely scales. What's the fix?",
+   [
+    "Run the first 3 micro-steps inside model.no_sync()",
+    "Set find_unused_parameters=True on the DDP wrapper",
+    "Call dist.barrier() after every micro-step",
+    "Use a DistributedSampler with drop_last=True"
+   ],
+   "DDP all-reduces gradients on every backward. no_sync skips that during the non-final micro-steps, so gradients are synchronized once per optimizer step."
+  ],
+  [
+   "distributed",
+   "A DDP run hangs forever at the first backward. Rank 0 runs an extra validation forward pass on one batch inside the training step. Why does it hang?",
+   [
+    "The ranks took different code paths, so a collective never completes",
+    "Validation can't run under DDP, so rank 0 waits for a lock forever",
+    "NCCL needs num_workers=0, and the extra forward started a worker",
+    "The extra batch makes rank 0 run out of memory, which NCCL hides"
+   ],
+   "Every rank must take part in each collective in the same order. Debug with NCCL_DEBUG=INFO and TORCH_DISTRIBUTED_DEBUG=DETAIL."
+  ],
+  [
+   "distributed",
+   "When is `find_unused_parameters=True` needed in DDP?",
+   [
+    "When some parameters get no gradient in a step",
+    "Always, or the gradient averaging is incorrect",
+    "Whenever the model is put in train() mode",
+    "Whenever more than 8 GPUs take part in training"
+   ],
+   "DDP waits for every parameter's gradient before all-reducing. If some aren't used, it would wait forever; this option marks them ready, at a speed cost."
+  ],
+  [
+   "distributed",
+   "Each of 8 GPUs processes 16 samples, with 4 accumulation steps. What is the effective batch size?",
+   [
+    "512",
+    "64",
+    "128",
+    "16"
+   ],
+   "Per-GPU batch × world size × accumulation steps = 16 × 8 × 4 = 512. Scale the LR accordingly."
+  ],
+  [
+   "distributed",
+   "Which statement about DDP vs FSDP communication is right?",
+   [
+    "DDP all-reduces grads; FSDP all-gathers params and reduce-scatters grads",
+    "DDP all-gathers params; FSDP all-reduces grads and broadcasts the result",
+    "Both only broadcast the full weights once, at the start of training",
+    "FSDP needs no communication at all because each GPU owns its own shard"
+   ],
+   "DDP replicates parameters and averages gradients. FSDP gathers each sharded layer's parameters just in time and scatters the reduced gradients back to their owners."
+  ],
+  [
+   "distributed",
+   "FSDP2's `reshard_after_forward=False` keeps parameters gathered between forward and backward. Which DeepSpeed stage is it closest to?",
+   [
+    "ZeRO-2",
+    "ZeRO-0",
+    "ZeRO-3",
+    "ZeRO-Infinity"
+   ],
+   "Keeping the full parameters after forward means only gradients and optimizer state stay sharded during backward, like ZeRO-2. Default FSDP behaviour (reshard) is like ZeRO-3."
+  ],
+  [
+   "distributed",
+   "Training a 400B-parameter model on hundreds of GPUs: what does pipeline parallelism add on top of FSDP?",
+   [
+    "It splits the layers into stages on different GPUs",
+    "It splits each matmul across the GPUs inside a node",
+    "It replicates the model for more data parallelism",
+    "It quantizes the model so more layers fit per GPU"
+   ],
+   "Pipeline parallelism splits by layer; tensor parallelism splits within a layer's matmuls. Combined with FSDP, that's N-D parallelism (as in torchtitan)."
+  ],
+  [
+   "deploy",
+   "A partner team needs to run your model from C++, without your Python model class. Which format fits?",
+   [
+    "torch.export to a .pt2 file",
+    "torch.save(model.state_dict())",
+    "A full training checkpoint dict",
+    "torch.save(model) as a pickle"
+   ],
+   "An ExportedProgram contains the graph and the weights, so no Python class is needed; AOTInductor compiles it into a library for C++ or Python. A state_dict needs your class."
+  ],
+  [
+   "deploy",
+   "Why is safetensors preferred for sharing weights publicly?",
+   [
+    "It avoids pickle, so loading it can't run code",
+    "It compresses weights to 4-bit automatically",
+    "It bundles the training code with the weights",
+    "It's the only format that can store bf16 tensors"
+   ],
+   "Safetensors avoids pickle entirely and supports zero-copy, memory-mapped loading. Compression and code aren't part of it."
+  ],
+  [
+   "deploy",
+   "You export with `torch.export.export(model, (torch.randn(1, 3, 224, 224),))` and the exported program rejects batches of 8. Why?",
+   [
+    "Dims are fixed to the example unless set in dynamic_shapes",
+    "Exported programs only ever support a batch size of 1",
+    "The model must be exported in train mode to accept batches",
+    "Export needs an example of each batch size it will accept"
+   ],
+   "Export specializes to the example shapes. Mark the batch dim dynamic, e.g. `dynamic_shapes={\"x\": {0: Dim(\"batch\")}}`."
+  ],
+  [
+   "deploy",
+   "Your forward contains `if x.sum() > 0: return self.a(x)` and `torch.export` fails on it. Which two options handle it? (Choose two)",
+   [
+    "Rewrite the branch with `torch.cond`",
+    "Move the decision outside the exported model",
+    "Wrap the `if` in `torch.no_grad()`",
+    "Export in train mode",
+    "Add `dynamic_shapes` for the batch dim"
+   ],
+   "Data-dependent Python control flow can't be captured in one graph. `torch.cond` expresses the branch in the graph; or keep it outside. dynamic_shapes concerns shapes, not values.",
+   2
+  ],
+  [
+   "deploy",
+   "After exporting a model, what should you always do before shipping it?",
+   [
+    "Compare its outputs with the eager model's on the same inputs",
+    "Retrain it for one epoch so the graph adapts to its new format",
+    "Convert it to TorchScript, which runtimes need to load the file",
+    "Re-export it in train mode to check both modes give one graph"
+   ],
+   "Export can change behaviour in subtle ways (modes, specializations). A numeric comparison against eager catches it."
+  ],
+  [
+   "deploy",
+   "A model is exported without calling `model.eval()` first. What can go wrong?",
+   [
+    "Dropout and BatchNorm keep training behaviour",
+    "Export fails with an error about the module's mode",
+    "Nothing: export always switches to inference behaviour",
+    "The exported weights are silently stored in fp16"
+   ],
+   "Export captures whatever the modules do in their current mode. Call `model.eval()` before exporting for inference."
+  ],
+  [
+   "deploy",
+   "How is `torch.compile` different from `torch.export`?",
+   [
+    "compile speeds up code inside Python; export captures a standalone full graph",
+    "compile writes a file for C++ servers; export only speeds up Python code",
+    "They're the same feature; export is the older name kept for compatibility",
+    "compile works only for inference; export is the one to use for training"
+   ],
+   "compile is a JIT optimization within Python; export is ahead-of-time capture of a complete graph for deployment."
+  ],
+  [
+   "deploy",
+   "Which format targets other runtimes such as onnxruntime or TensorRT and other programming languages?",
+   [
+    "ONNX",
+    "A PyTorch state_dict",
+    "safetensors",
+    "A full training checkpoint"
+   ],
+   "ONNX is a portable graph format with many runtimes. state_dicts and safetensors hold only weights."
+  ],
+  [
+   "deploy",
+   "A model in fp32 is 4 GB. Approximately how large is it with int4 weight-only quantization?",
+   [
+    "~0.5 GB",
+    "~1 GB",
+    "~2 GB",
+    "~4 GB, since weight-only doesn't shrink weights"
+   ],
+   "int4 is 8× smaller than fp32 (4 bits vs 32). int8 would be ~1 GB, bf16 ~2 GB. Group-wise scales add a little overhead."
+  ],
+  [
+   "deploy",
+   "Why does weight-only int4 quantization speed up LLM decoding on a GPU even though the matmul runs in higher precision?",
+   [
+    "Decode is bandwidth-bound, and int4 weights are 4× fewer bytes to read than bf16",
+    "int4 matmuls run on dedicated tensor cores that are 4× faster than bf16 ones",
+    "Quantized models skip the attention layers' softmax, which dominates decode",
+    "It also makes the KV cache 8× smaller, so more sequences fit in each batch"
+   ],
+   "At decode, every step reads all weights; fewer bytes per weight means less time waiting on memory. Weight-only quantization doesn't change the KV cache."
+  ],
+  [
+   "deploy",
+   "Which library is where PyTorch's current quantization work lives, replacing the legacy `torch.ao.quantization`?",
+   [
+    "torchao",
+    "torchvision",
+    "torch.jit",
+    "torch.distributed"
+   ],
+   "torchao provides `quantize_` with int8/int4/float8 configs. `torch.ao.quantization` is legacy."
+  ],
+  [
+   "deploy",
+   "Which pairing of quantized LLM format and use is right?",
+   [
+    "GGUF for llama.cpp / Ollama on laptops",
+    "GGUF for vLLM on multi-GPU servers",
+    "GPTQ for training adapters with QLoRA",
+    "bitsandbytes 4-bit for running on a phone"
+   ],
+   "GGUF is llama.cpp's format; GPTQ/AWQ target GPU serving; bitsandbytes 4/8-bit is mostly used for QLoRA fine-tuning."
+  ],
+  [
+   "deploy",
+   "A FastAPI endpoint calls `load_model()` inside the request handler. Under load, latency is seconds per request. What's the fix?",
+   [
+    "Load the model once at startup and reuse it",
+    "Add uvicorn workers, each loading per request",
+    "Switch the model to train mode for faster calls",
+    "Return the response before running the model"
+   ],
+   "Loading weights is far slower than inference. Load once, keep it in memory, run `model.eval()` and `torch.inference_mode()` per request, and batch under high traffic."
+  ],
+  [
+   "deploy",
+   "Which two belong in a minimal PyTorch inference endpoint? (Choose two)",
+   [
+    "`model.eval()` once after loading",
+    "`torch.inference_mode()` around each prediction",
+    "`optimizer.zero_grad()` after each request",
+    "`torch.compile` inside the handler on every request",
+    "`model.train()` before returning the result"
+   ],
+   "eval() turns off Dropout and uses BN running stats; inference_mode skips autograd overhead. Compiling per request would recompile constantly.",
+   2
+  ],
+  [
+   "serving",
+   "Which phase of LLM generation is compute-bound, and which metric does it determine?",
+   [
+    "Prefill; time to first token (TTFT)",
+    "Decode; time to first token (TTFT)",
+    "Prefill; time per output token (TPOT)",
+    "Decode; total throughput only"
+   ],
+   "Prefill processes the whole prompt in parallel with big matmuls (compute-bound) and ends at the first token. Decode is bandwidth-bound and sets TPOT."
+  ],
+  [
+   "serving",
+   "An 8B model in bf16 runs on a GPU with 1 TB/s of memory bandwidth. What's the rough upper bound on tokens/s for a single stream?",
+   [
+    "About 60 tokens/s",
+    "About 600 tokens/s",
+    "About 6 tokens/s",
+    "About 8,000 tokens/s"
+   ],
+   "Each decode step reads all 16 GB of weights: 1 TB/s ÷ 16 GB ≈ 60 steps/s. Quantizing the weights raises this ceiling."
+  ],
+  [
+   "serving",
+   "You upgrade to a GPU with twice the FLOPs but the same memory bandwidth. What happens to batch-1 decode speed?",
+   [
+    "It barely changes: decode is bandwidth-bound",
+    "It doubles: decode is compute-bound at batch 1",
+    "It halves: more FLOPs need more memory traffic",
+    "It doubles, but only for prompts over 4k tokens"
+   ],
+   "At batch 1 each token reads all weights while doing little math per byte. More compute doesn't help; more bandwidth or fewer weight bytes does."
+  ],
+  [
+   "serving",
+   "Going from batch 1 to batch 32 during decode, what typically happens?",
+   [
+    "Throughput rises a lot; per-user latency rises a little",
+    "Throughput stays the same; latency grows about 32×",
+    "Throughput and latency both stay about the same",
+    "Throughput falls a lot; per-user latency falls a little"
+   ],
+   "One weight read serves all sequences in the step, so batching is cheap until compute or KV-cache memory runs out."
+  ],
+  [
+   "serving",
+   "Which two factors make the KV cache grow, limiting concurrent requests? (Choose two)",
+   [
+    "The number of concurrent sequences",
+    "The context length of each sequence",
+    "The vocabulary size",
+    "The number of LoRA adapters loaded",
+    "The temperature used for sampling"
+   ],
+   "KV bytes scale with batch × context length (× layers, kv heads, head dim, bytes). Vocabulary and sampling settings don't touch it.",
+   2
+  ],
+  [
+   "serving",
+   "What does continuous batching change compared with static batching?",
+   [
+    "Requests join and leave the batch at every decode step",
+    "All requests are padded to one length before starting",
+    "Each request is given its own GPU for the whole run",
+    "Batches are formed on a fixed timer, e.g. every second"
+   ],
+   "With static batching, short requests wait for the longest one; continuous batching refills free slots every step, raising throughput."
+  ],
+  [
+   "serving",
+   "What problem does PagedAttention solve?",
+   [
+    "Wasted KV-cache memory from fragmentation",
+    "The quadratic cost of attention over long contexts",
+    "Loss of precision in fp16 attention kernels",
+    "Slow tokenization of long prompts on the CPU"
+   ],
+   "Allocating one contiguous cache per request wastes memory. Fixed-size blocks, like OS pages, allocate as needed. The attention math is unchanged."
+  ],
+  [
+   "serving",
+   "Many requests share a 2,000-token system prompt. Which engine feature cuts their TTFT?",
+   [
+    "Prefix caching",
+    "Speculative decoding",
+    "Tensor parallelism",
+    "Chunked prefill"
+   ],
+   "Prefix caching reuses the KV cache of the shared prefix, so it's prefilled once. Speculative decoding speeds up decode, not prefill."
+  ],
+  [
+   "serving",
+   "When does speculative decoding speed things up?",
+   [
+    "When the big model accepts most of the draft's tokens",
+    "When the prompt is very long and prefill dominates",
+    "When the batch is large and compute is saturated",
+    "Always, by the same factor regardless of the draft"
+   ],
+   "The big model checks several drafted tokens in one pass. If most are accepted, you get several tokens per expensive step; poor drafts waste work."
+  ],
+  [
+   "serving",
+   "With `vllm serve base --enable-lora --lora-modules json-extractor=path/to/adapter`, how does a client use the adapter?",
+   [
+    "Send \"model\": \"json-extractor\" in the request",
+    "Start a second server for the adapter on port 8001",
+    "Merge the adapter first; vLLM can't serve adapters",
+    "Add \"lora\": true to the HTTP request headers"
+   ],
+   "vLLM serves the base and named adapters on one engine; the request's model name selects the adapter per request."
+  ],
+  [
+   "serving",
+   "What does vLLM's `--gpu-memory-utilization` set?",
+   [
+    "The share of GPU memory this vLLM instance may use",
+    "The maximum share of GPU compute vLLM may use",
+    "The share of the model kept on the GPU, rest on CPU",
+    "The precision used to store the KV cache blocks"
+   ],
+   "It's a per-instance memory budget. Weights come out of it first; the rest is KV cache, which decides how many sequences fit."
+  ],
+  [
+   "serving",
+   "vLLM fails to start because the KV cache can't fit the model's 128k-token context. Which flag is the usual fix?",
+   [
+    "Lower `--max-model-len`",
+    "Raise `--tensor-parallel-size` to 0",
+    "Add `--enable-lora`",
+    "Lower the request's `temperature`"
+   ],
+   "A shorter maximum context needs less KV cache per sequence. Splitting across more GPUs with tensor parallelism also helps, if you have them."
+  ],
+  [
+   "serving",
+   "Which metric set should a production LLM dashboard track?",
+   [
+    "p50/p99 TTFT and TPOT, plus throughput",
+    "Average request latency, nothing else",
+    "The training loss of the served model",
+    "GPU kernel launches per second"
+   ],
+   "Averages hide tail latency. vLLM exposes Prometheus metrics, e.g. time to first token, at /metrics."
+  ],
+  [
+   "serving",
+   "Which setup fits a single user running a 7B model on a laptop without a GPU?",
+   [
+    "llama.cpp or Ollama with a GGUF model",
+    "vLLM with tensor parallelism across cores",
+    "TensorRT-LLM with an fp8 engine build",
+    "HF Trainer in eval mode with bf16 weights"
+   ],
+   "llama.cpp runs quantized GGUF models efficiently on CPUs. vLLM and TensorRT-LLM target GPU servers."
+  ],
+  [
+   "serving",
+   "Your streaming demo (HF generate + TextIteratorStreamer + FastAPI) slows down badly with 20 concurrent users. Why?",
+   [
+    "Requests aren't batched together, so each runs its own loop",
+    "Streaming turns off the KV cache, so every token is recomputed",
+    "Server-Sent Events can only carry one stream per server",
+    "TextIteratorStreamer falls back to the CPU with many users"
+   ],
+   "Each request runs its own generate loop. A serving engine with continuous batching (vLLM, SGLang) shares each decode step across users."
+  ],
+  [
+   "serving",
+   "Which two items belong on an LLM serving production checklist? (Choose two)",
+   [
+    "Cap max_tokens and set request timeouts",
+    "Pin the model revision together with its chat template",
+    "Always run at temperature 2.0 for variety",
+    "Disable the KV cache to save memory",
+    "Raise concurrency until the server runs out of memory"
+   ],
+   "Caps and timeouts protect the server; pinning model and template keeps outputs stable. A queue, not an OOM, should absorb bursts.",
+   2
+  ],
+  [
+   "autograd",
+   "You need an op whose backward pass is a hand-written formula (e.g. a straight-through estimator). What do you write?",
+   [
+    "A torch.autograd.Function subclass with forward and backward",
+    "An nn.Module whose forward calls .detach() on its output",
+    "A forward pass wrapped in torch.no_grad() plus a hook",
+    "A tensor with requires_grad=False and a manual .grad"
+   ],
+   "Subclassing `torch.autograd.Function` lets you define both forward and backward. Detaching or no_grad just cuts the gradient instead of replacing it."
+  ],
+  [
+   "perf",
+   "You need attention with a sliding-window mask plus document boundaries, and want fused-kernel speed. Which tool fits?",
+   [
+    "FlexAttention with a block mask from create_block_mask",
+    "A Python loop over windows calling softmax per window",
+    "nn.MultiheadAttention with a dense float mask per step",
+    "torch.compile on attention written with einsum only"
+   ],
+   "FlexAttention takes a mask function, builds a block-sparse mask and compiles a fused kernel. Dense masks work but waste compute on masked blocks; a Python loop is very slow."
+  ],
+  [
+   "perf",
+   "The profiler trace shows thousands of tiny GPU kernels with gaps between them, and the GPU is busy only 40% of the time. What is the usual fix?",
+   [
+    "torch.compile, to fuse ops (mode=\"reduce-overhead\" for launch cost)",
+    "A larger learning rate, so fewer steps are needed overall",
+    "fp8 training, which runs each tiny kernel faster",
+    "More DataLoader workers, so kernels launch sooner"
+   ],
+   "Many small kernels mean launch overhead dominates. Fusing them with torch.compile, and CUDA graphs via \"reduce-overhead\", removes most gaps. The loader isn't involved when the gaps are between GPU kernels."
+  ],
+  [
+   "loop",
+   "Validation loss has risen for 5 epochs while training loss keeps falling. What do you keep and do?",
+   [
+    "Keep the best-validation checkpoint and stop early",
+    "Keep the last checkpoint, since it has the lowest training loss",
+    "Raise the learning rate to escape the rising validation loss",
+    "Remove the validation set, since it disagrees with training"
+   ],
+   "Rising validation loss with falling training loss is overfitting. Keep the checkpoint with the best validation metric and stop; the last checkpoint is the most overfit."
+  ],
+  [
+   "distributed",
+   "You run on 2 nodes with 8 GPUs each. What do you start, and how many processes run in total?",
+   [
+    "torchrun on each node with --nnodes=2 and its own --node_rank; 16 processes",
+    "torchrun once on node 0 with --nproc_per_node=16; 16 processes",
+    "torchrun on each node with --nproc_per_node=1; 2 processes",
+    "python train.py on each node, which spawns 8 threads each; 2 processes"
+   ],
+   "Each node runs torchrun with the same rendezvous endpoint and its own node rank; each starts 8 processes, so WORLD_SIZE is 16."
+  ],
+  [
+   "finetune",
+   "You use an LLM as a judge to compare two fine-tuned models' answers. Which practice makes its scores trustworthy?",
+   [
+    "Check it against human labels; swap the answer order",
+    "Trust it as is, since it's a stronger model than both",
+    "Always show your own model's answer first to the judge",
+    "Prefer the longer answer when the judge is unsure"
+   ],
+   "LLM judges are biased by position, length and self-preference. Swapping order and validating against some human labels controls for that."
+  ],
+  [
+   "finetune",
+   "You have pairs of preferred and rejected answers for the same prompts. Which TRL trainer uses them directly?",
+   [
+    "DPOTrainer",
+    "SFTTrainer",
+    "GRPOTrainer",
+    "Trainer with labels=-100"
+   ],
+   "DPO trains on preference pairs. SFT needs one target answer; GRPO is RL with reward functions computed on sampled answers."
+  ],
+  [
+   "serving",
+   "A few 30k-token prompts make every other user's tokens stall while they are prefilled. Which engine feature addresses this?",
+   [
+    "Chunked prefill",
+    "Prefix caching",
+    "Speculative decoding",
+    "Weight-only quantization"
+   ],
+   "Chunked prefill splits long prompts into pieces interleaved with decode steps, so other requests keep getting tokens. Prefix caching only helps when prompts share a prefix."
+  ],
+  [
+   "serving",
+   "You benchmark a vLLM server with `vllm bench serve` at --max-concurrency 4, then 64. What do you expect?",
+   [
+    "Higher throughput at 64, with worse TTFT and TPOT",
+    "Higher throughput and better latency at 64",
+    "The same results, since concurrency is capped internally",
+    "Lower throughput at 64, with better latency"
+   ],
+   "More concurrency fills each decode step with more sequences (more tokens/s overall) but each user waits a bit more. Benchmark several levels and pick the trade-off."
+  ],
+  [
+   "deploy",
+   "A new project needs a deployable graph of a PyTorch model. Which format should you not start with?",
+   [
+    "TorchScript",
+    "torch.export",
+    "ONNX",
+    "AOTInductor from an ExportedProgram"
+   ],
+   "TorchScript is legacy; torch.export (optionally with AOTInductor) and ONNX are the current routes."
+  ],
+  [
+   "transformers",
+   "Why must generation crop the context to the model's maximum length when the model uses learned position embeddings?",
+   [
+    "The position table has a fixed number of rows",
+    "Attention can't be computed over more tokens",
+    "The KV cache can only hold that many tokens",
+    "Softmax overflows beyond that many tokens"
+   ],
+   "Learned positions are an embedding table of size max_len; a longer input indexes past its end. RoPE avoids the table, though quality still drops beyond the trained length."
+  ],
+  [
+   "hf",
+   "You load a 70B model with device_map=\"auto\" on one 24 GB GPU and plenty of CPU RAM. What happens?",
+   [
+    "Layers that don't fit are placed on the CPU, and inference is slow",
+    "Loading fails, because the weights don't fit in GPU memory",
+    "The model is quantized to 4-bit automatically to make it fit",
+    "Only the first layers are loaded, and the rest are skipped"
+   ],
+   "device_map=\"auto\" fills the GPUs first, then CPU RAM (then disk). It runs, but offloaded layers are slow. Quantization is a separate, explicit choice."
+  ]
+ ]
+}

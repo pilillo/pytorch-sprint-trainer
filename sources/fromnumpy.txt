@@ -1,0 +1,1131 @@
+# https://docs.pytorch.org/docs/2.15/generated/torch.from_numpy.html fetched 2026-12-17
+torch.from_numpy — PyTorch 2.15 documentation
+Skip to main content
+Back to top
+Ctrl + K
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Section Navigation
+C++
+Python API
+torch
+torch.is_tensor
+torch.is_storage
+torch.is_complex
+torch.is_conj
+torch.is_floating_point
+torch.is_inference
+torch.is_neg
+torch.is_nonzero
+torch.is_same_size
+torch.is_signed
+torch.set_default_dtype
+torch.get_default_dtype
+torch.set_default_device
+torch.get_default_device
+torch.set_default_tensor_type
+torch.numel
+torch.set_printoptions
+torch.set_flush_denormal
+torch.tensor
+torch.sparse_coo_tensor
+torch.sparse_csr_tensor
+torch.sparse_csc_tensor
+torch.sparse_bsr_tensor
+torch.sparse_bsc_tensor
+torch.asarray
+torch.as_tensor
+torch.as_strided
+torch.from_file
+torch.from_numpy
+torch.from_dlpack
+torch.frombuffer
+torch.zeros
+torch.zeros_like
+torch.ones
+torch.ones_like
+torch.arange
+torch.range
+torch.linspace
+torch.logspace
+torch.eye
+torch.empty
+torch.empty_like
+torch.empty_permuted
+torch.empty_quantized
+torch.empty_strided
+torch.full
+torch.full_like
+quantize_per_tensor
+torch.quantize_per_tensor_dynamic
+quantize_per_channel
+dequantize
+torch.complex
+torch.polar
+torch.scalar_tensor
+torch.heaviside
+torch.adjoint
+torch.alias_copy
+torch.argwhere
+torch.as_strided_copy
+torch.as_strided_scatter
+torch.cat
+torch.ccol_indices_copy
+torch.col_indices_copy
+torch.concat
+torch.concatenate
+torch.conj
+torch.chunk
+torch.crow_indices_copy
+torch.detach
+torch.detach_copy
+torch.diagonal_copy
+torch.dsplit
+torch.column_stack
+torch.dstack
+torch.expand_copy
+torch.fill
+torch.gather
+torch.hsplit
+torch.hstack
+torch.index_add
+torch.index_copy
+torch.index_put_
+torch.index_reduce
+torch.index_select
+torch.indices_copy
+torch.masked_fill
+torch.masked_select
+torch.movedim
+torch.moveaxis
+torch.narrow
+torch.narrow_copy
+torch.nonzero
+torch.nonzero_static
+torch.permute
+torch.permute_copy
+torch.put
+torch.reshape
+torch.row_indices_copy
+torch.row_stack
+torch.select
+torch.select_copy
+torch.scatter
+torch.diagonal_scatter
+torch.select_scatter
+torch.slice_copy
+torch.slice_inverse
+torch.slice_scatter
+torch.scatter_add
+torch.scatter_reduce
+torch.segment_reduce
+torch.split
+torch.split_copy
+torch.split_with_sizes_copy
+torch.squeeze
+torch.squeeze_copy
+torch.stack
+torch.swapaxes
+torch.swapdims
+torch.t
+torch.t_copy
+torch.take
+torch.take_along_dim
+torch.tensor_split
+torch.tile
+torch.transpose
+torch.transpose_copy
+torch.unbind
+torch.unbind_copy
+torch.unfold_copy
+torch.unravel_index
+torch.unsqueeze
+torch.unsqueeze_copy
+torch.values_copy
+torch.view_as_complex_copy
+torch.view_as_real_copy
+torch.view_copy
+torch.vsplit
+torch.vstack
+torch.where
+Stream
+Event
+Generator
+torch.seed
+torch.manual_seed
+torch.initial_seed
+torch.get_rng_state
+torch.set_rng_state
+torch.bernoulli
+torch.multinomial
+torch.normal
+torch.poisson
+torch.rand
+torch.rand_like
+torch.randint
+torch.randint_like
+torch.randn
+torch.randn_like
+torch.randperm
+SobolEngine
+torch.save
+torch.load
+torch.fork
+torch.get_num_threads
+torch.init_num_threads
+torch.set_num_threads
+torch.get_num_interop_threads
+torch.set_num_interop_threads
+torch.wait
+no_grad
+enable_grad
+set_grad_enabled
+torch.is_grad_enabled
+inference_mode
+torch.is_inference_mode_enabled
+torch.abs
+torch.abs_
+torch.absolute
+torch.acos
+torch.acos_
+torch.arccos
+torch.arccos_
+torch.acosh
+torch.acosh_
+torch.arccosh
+torch.arccosh_
+torch.add
+torch.addcdiv
+torch.addcmul
+torch.angle
+torch.asin
+torch.asin_
+torch.arcsin
+torch.arcsin_
+torch.asinh
+torch.asinh_
+torch.arcsinh
+torch.arcsinh_
+torch.atan
+torch.atan_
+torch.arctan
+torch.arctan_
+torch.atanh
+torch.atanh_
+torch.arctanh
+torch.arctanh_
+torch.atan2
+torch.arctan2
+torch.bitwise_not
+torch.bitwise_and
+torch.bitwise_or
+torch.bitwise_xor
+torch.bitwise_left_shift
+torch.bitwise_right_shift
+torch.ceil
+torch.ceil_
+torch.clamp
+torch.clamp_
+torch.clamp_max_
+torch.clamp_min_
+torch.clip
+torch.clip_
+torch.conj_physical
+torch.conj_physical_
+torch.copysign
+torch.cos
+torch.cos_
+torch.cosh
+torch.cosh_
+torch.deg2rad
+torch.deg2rad_
+torch.div
+torch.divide
+torch.digamma
+torch.erf
+torch.erf_
+torch.erfc
+torch.erfc_
+torch.erfinv
+torch.exp
+torch.exp_
+torch.exp2
+torch.exp2_
+torch.expm1
+torch.expm1_
+torch.fake_quantize_per_channel_affine
+torch.fake_quantize_per_tensor_affine
+torch.fill_
+torch.fix
+torch.fix_
+torch.float_power
+torch.floor
+torch.floor_
+torch.floor_divide
+torch.fmod
+torch.frac
+torch.frac_
+torch.frexp
+torch.gradient
+torch.imag
+torch.ldexp
+torch.ldexp_
+torch.lerp
+torch.lgamma
+torch.log
+torch.log_
+torch.log10
+torch.log10_
+torch.log1p
+torch.log1p_
+torch.log2
+torch.log2_
+torch.logaddexp
+torch.logaddexp2
+torch.logical_and
+torch.logical_not
+torch.logical_or
+torch.logical_xor
+torch.logit
+torch.logit_
+torch.hypot
+torch.i0
+torch.i0_
+torch.igamma
+torch.igammac
+torch.mul
+torch.multiply
+torch.mvlgamma
+torch.nan_to_num
+torch.nan_to_num_
+torch.neg
+torch.neg_
+torch.negative
+torch.negative_
+torch.nextafter
+torch.polygamma
+torch.positive
+torch.pow
+torch.quantized_batch_norm
+torch.quantized_max_pool1d
+torch.quantized_max_pool2d
+torch.rad2deg
+torch.rad2deg_
+torch.real
+torch.reciprocal
+torch.reciprocal_
+torch.remainder
+torch.round
+torch.round_
+torch.rsqrt
+torch.rsqrt_
+torch.sigmoid
+torch.sigmoid_
+torch.sign
+torch.sgn
+torch.signbit
+torch.sin
+torch.sin_
+torch.sinc
+torch.sinc_
+torch.sinh
+torch.sinh_
+torch.softmax
+torch.sqrt
+torch.sqrt_
+torch.square
+torch.square_
+torch.sub
+torch.subtract
+torch.tan
+torch.tan_
+torch.tanh
+torch.tanh_
+torch.true_divide
+torch.trunc
+torch.trunc_
+torch.xlogy
+torch.xlogy_
+torch.zero_
+torch.argmax
+torch.argmin
+torch.amax
+torch.amin
+torch.aminmax
+torch.all
+torch.any
+torch.max
+torch.min
+torch.dist
+torch.logsumexp
+torch.mean
+torch.nanmean
+torch.median
+torch.nanmedian
+torch.mode
+torch.norm
+torch.norm_except_dim
+torch.nuclear_norm
+torch.nansum
+torch.prod
+torch.quantile
+torch.nanquantile
+torch.std
+torch.std_mean
+torch.sum
+torch.unique
+torch.unique_consecutive
+torch.var
+torch.var_mean
+torch.count_nonzero
+torch.hash_tensor
+torch.allclose
+torch.argsort
+torch.eq
+torch.equal
+torch.ge
+torch.greater_equal
+torch.gt
+torch.greater
+torch.isclose
+torch.isfinite
+torch.isin
+torch.isinf
+torch.isposinf
+torch.isneginf
+torch.isnan
+torch.isreal
+torch.kthvalue
+torch.le
+torch.less_equal
+torch.lt
+torch.less
+torch.maximum
+torch.minimum
+torch.fmax
+torch.fmin
+torch.ne
+torch.not_equal
+torch.sort
+torch.topk
+torch.msort
+torch.stft
+torch.istft
+torch.bartlett_window
+torch.blackman_window
+torch.hamming_window
+torch.hann_window
+torch.kaiser_window
+torch.adaptive_avg_pool1d
+torch.adaptive_max_pool1d
+torch.affine_grid_generator
+torch.alpha_dropout
+torch.alpha_dropout_
+torch.as_strided_
+torch.atleast_1d
+torch.atleast_2d
+torch.atleast_3d
+torch.avg_pool1d
+torch.batch_norm_backward_elemt
+torch.batch_norm_backward_reduce
+torch.batch_norm_elemt
+torch.batch_norm_gather_stats
+torch.batch_norm_gather_stats_with_counts
+torch.batch_norm_stats
+torch.batch_norm_update_stats
+torch.bilinear
+torch.bincount
+torch.binomial
+torch.block_diag
+torch.broadcast_tensors
+torch.broadcast_to
+torch.broadcast_shapes
+torch.bucketize
+torch.cartesian_prod
+torch.cdist
+torch.celu_
+torch.channel_shuffle
+torch.choose_qparams_optimized
+torch.clone
+torch.combinations
+torch.conv1d
+torch.conv3d
+torch.conv_tbc
+torch.conv_transpose1d
+torch.conv_transpose2d
+torch.conv_transpose3d
+torch.convolution
+torch.corrcoef
+torch.cosine_embedding_loss
+torch.cosine_similarity
+torch.cov
+torch.cross
+torch.ctc_loss
+torch.cudnn_affine_grid_generator
+torch.cudnn_batch_norm
+torch.cudnn_convolution
+torch.cudnn_convolution_add_relu
+torch.cudnn_convolution_relu
+torch.cudnn_convolution_transpose
+torch.cudnn_grid_sampler
+torch.cudnn_is_acceptable
+torch.cummax
+torch.cummin
+torch.cumprod
+torch.cumsum
+torch.detach_
+torch.diag
+torch.diag_embed
+torch.diagflat
+torch.diagonal
+torch.diff
+torch.dropout_
+torch.einsum
+torch.embedding
+torch.embedding_renorm_
+torch.fbgemm_linear_fp16_weight
+torch.fbgemm_linear_fp16_weight_fp32_activation
+torch.fbgemm_linear_int8_weight
+torch.fbgemm_linear_int8_weight_fp32_activation
+torch.fbgemm_linear_quantize_weight
+torch.fbgemm_pack_gemm_matrix_fp16
+torch.fbgemm_pack_quantized_matrix
+torch.feature_alpha_dropout
+torch.feature_alpha_dropout_
+torch.feature_dropout
+torch.feature_dropout_
+torch.flatten
+torch.flip
+torch.fliplr
+torch.flipud
+torch.fused_moving_avg_obs_fake_quant
+torch.gcd
+torch.gcd_
+torch.grid_sampler_2d
+torch.grid_sampler_3d
+torch.group_norm
+torch.gru
+torch.gru_cell
+torch.hardshrink
+torch.hinge_embedding_loss
+torch.histc
+torch.histogram
+torch.histogramdd
+torch.instance_norm
+torch.int_repr
+torch.kl_div
+torch.kron
+torch.lcm
+torch.lcm_
+torch.logcumsumexp
+torch.lstm
+torch.lstm_cell
+torch.margin_ranking_loss
+torch.max_pool1d
+torch.max_pool3d
+torch.meshgrid
+torch.miopen_batch_norm
+torch.miopen_convolution
+torch.miopen_convolution_add_relu
+torch.miopen_convolution_relu
+torch.miopen_convolution_transpose
+torch.miopen_ctc_loss
+torch.miopen_depthwise_convolution
+torch.miopen_rnn
+torch.mkldnn_adaptive_avg_pool2d
+torch.mkldnn_convolution
+torch.mkldnn_linear_backward_weights
+torch.mkldnn_max_pool2d
+torch.mkldnn_max_pool3d
+torch.mkldnn_rnn_layer
+torch.native_batch_norm
+torch.native_channel_shuffle
+torch.native_group_norm
+torch.native_layer_norm
+torch.native_norm
+torch.pairwise_distance
+torch.pdist
+torch.pixel_unshuffle
+torch.poisson_nll_loss
+torch.prelu
+torch.q_per_channel_axis
+torch.q_per_channel_scales
+torch.q_per_channel_zero_points
+torch.q_scale
+torch.q_zero_point
+torch.quantized_gru_cell
+torch.quantized_lstm_cell
+torch.quantized_max_pool3d
+torch.quantized_rnn_relu_cell
+torch.quantized_rnn_tanh_cell
+torch.ravel
+torch.relu_
+torch.renorm
+torch.repeat_interleave
+torch.resize_as_
+torch.resize_as_sparse_
+torch.rms_norm
+torch.rnn_relu
+torch.rnn_relu_cell
+torch.rnn_tanh
+torch.rnn_tanh_cell
+torch.roll
+torch.rot90
+torch.rrelu
+torch.rrelu_
+torch.rsub
+torch.searchsorted
+torch.selu
+torch.selu_
+torch.tensordot
+torch.threshold
+torch.threshold_
+torch.trace
+torch.tril
+torch.tril_indices
+torch.triu
+torch.triu_indices
+torch.triplet_margin_loss
+torch.unflatten
+torch.vander
+torch.view_as_real
+torch.view_as_complex
+torch.resolve_conj
+torch.resolve_neg
+torch.addbmm
+torch.addmm
+torch.addmv
+torch.addmv_
+torch.addr
+torch.baddbmm
+torch.bmm
+torch.chain_matmul
+torch.cholesky_inverse
+torch.cholesky_solve
+torch.dot
+torch.dsmm
+torch.geqrf
+torch.ger
+torch.hsmm
+torch.inner
+torch.inverse
+torch.det
+torch.logdet
+torch.slogdet
+torch.lu
+torch.lu_solve
+torch.lu_unpack
+torch.matmul
+torch.matrix_power
+torch.matrix_exp
+torch.mm
+torch.mv
+torch.orgqr
+torch.ormqr
+torch.outer
+torch.pinverse
+torch.saddmm
+torch.spmm
+torch.svd
+torch.svd_lowrank
+torch.pca_lowrank
+torch.lobpcg
+torch.trapz
+torch.trapezoid
+torch.cumulative_trapezoid
+torch.triangular_solve
+torch.vdot
+torch.autocast_decrement_nesting
+torch.autocast_increment_nesting
+torch.clear_autocast_cache
+torch.compiled_with_cxx11_abi
+torch.get_autocast_cpu_dtype
+torch.get_autocast_dtype
+torch.get_autocast_gpu_dtype
+torch.get_autocast_ipu_dtype
+torch.get_autocast_xla_dtype
+torch.get_device
+torch.get_device_module
+torch.import_ir_module
+torch.import_ir_module_from_buffer
+torch.is_anomaly_check_nan_enabled
+torch.is_anomaly_enabled
+torch.is_autocast_cache_enabled
+torch.is_autocast_cpu_enabled
+torch.is_autocast_enabled
+torch.is_autocast_ipu_enabled
+torch.is_autocast_xla_enabled
+torch.is_distributed
+torch.is_vulkan_available
+torch.merge_type_from_type_comment
+torch.parse_ir
+torch.parse_schema
+torch.parse_type_comment
+torch.result_type
+torch.can_cast
+torch.promote_types
+torch.set_anomaly_enabled
+torch.set_autocast_cache_enabled
+torch.set_autocast_cpu_dtype
+torch.set_autocast_cpu_enabled
+torch.set_autocast_dtype
+torch.set_autocast_enabled
+torch.set_autocast_gpu_dtype
+torch.set_autocast_ipu_dtype
+torch.set_autocast_ipu_enabled
+torch.set_autocast_xla_dtype
+torch.set_autocast_xla_enabled
+torch.use_deterministic_algorithms
+torch.are_deterministic_algorithms_enabled
+torch.is_deterministic_algorithms_warn_only_enabled
+torch.set_deterministic_debug_mode
+torch.get_deterministic_debug_mode
+torch.set_float32_matmul_precision
+torch.get_float32_matmul_precision
+torch.set_warn_always
+torch.is_warn_always_enabled
+torch.vmap
+torch._assert
+torch.typename
+torch.sym_constrain_range
+torch.sym_constrain_range_for_size
+torch.sym_float
+torch.sym_fresh_size
+torch.sym_int
+torch.sym_max
+torch.sym_min
+torch.sym_not
+torch.sym_ite
+torch.sym_sqrt
+torch.sym_sum
+torch.cond
+torch.compile
+torch.utils.model_dump.get_inline_skeleton
+torch.utils.model_dump.get_model_info
+StorageType
+Aliases in torch
+Aliases in torch.nn
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+torch.amp
+torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+torch.cuda.memory
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+torch.distributed
+torch.distributed.tensor
+torch.distributed.algorithms.join
+torch.distributed.elastic
+torch.distributed.fsdp
+torch.distributed.fsdp.fully_shard
+torch.distributed.tensor.parallel
+torch.distributed.optim
+torch.distributed.pipelining
+torch.distributed._symmetric_memory
+torch.distributed.checkpoint
+torch.distributions
+torch.compiler
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.__config__
+torch.__future__
+torch._logging
+Torch Environment Variables
+Reference API
+torch
+torch.from_numpy
+Rate this Page
+★
+★
+★
+★
+★
+§ torch.from_numpy #
+§
+torch. from_numpy ( ndarray ) → Tensor #
+Creates a Tensor from a numpy.ndarray .
+The returned tensor and ndarray share the same memory. Modifications to
+the tensor will be reflected in the ndarray and vice versa. The returned
+tensor is not resizable.
+It currently accepts ndarray with dtypes of numpy.float64 ,
+numpy.float32 , numpy.float16 , numpy.complex64 , numpy.complex128 ,
+numpy.int64 , numpy.int32 , numpy.int16 , numpy.int8 , numpy.uint8 ,
+and bool .
+Warning
+Writing to a tensor created from a read-only NumPy array is not supported and will result in undefined behavior.
+Example:
+>>> a = numpy . array ([ 1 , 2 , 3 ])
+>>> t = torch . from_numpy ( a )
+>>> t
+tensor([ 1, 2, 3])
+>>> t [ 0 ] = - 1
+>>> a
+array([-1, 2, 3])
+Rate this Page
+★
+★
+★
+★
+★
+Send Feedback
+previous
+torch.from_file
+next
+torch.from_dlpack
+Built with the PyData Sphinx Theme 0.15.4.
+previous
+torch.from_file
+next
+torch.from_dlpack
+On this page
+from_numpy()
+Show Source
+PyTorch Libraries
+ExecuTorch
+Helion
+torchao
+kineto
+torchtitan
+TorchRL
+torchvision
+torchaudio
+tensordict
+PyTorch on XLA Devices
+so the DOM is not blocked -->
+§ Docs
+Access comprehensive developer documentation for PyTorch
+View Docs
+§ Tutorials
+Get in-depth tutorials for beginners and advanced developers
+View Tutorials
+§ Resources
+Find development resources and get your questions answered
+View Resources
+Stay in touch for updates, event info, and
+the latest news
+By submitting this form, I consent to receive marketing emails from the LF and its
+projects regarding their events, training, research, developments, and related announcements. I understand that
+I can unsubscribe at any time using the links in the footers of the emails I receive. Privacy Policy .
+© PyTorch. Copyright © The Linux Foundation®. All rights reserved. The Linux Foundation has registered
+trademarks and uses trademarks. For more information, including terms of use, privacy policy, and trademark
+usage, please see our Policies page. Trademark Usage . Privacy Policy .
+To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. As the current maintainers of this site, Facebook’s Cookies Policy applies. Learn more, including about available controls: Cookies Policy .
+© Copyright PyTorch Contributors.
+Created using Sphinx 7.2.6.
+Built with the PyData Sphinx Theme 0.15.4.

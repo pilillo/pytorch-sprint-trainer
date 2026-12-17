@@ -1,0 +1,207 @@
+# https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html fetched 2026-12-17
+resnet18 — Torchvision 0.29 documentation
+-->
+Learn
+Get Started
+Run PyTorch locally or get started quickly with one of the supported cloud platforms
+Tutorials
+Whats new in PyTorch tutorials
+Learn the Basics
+Familiarize yourself with PyTorch concepts and modules
+PyTorch Recipes
+Bite-size, ready-to-deploy PyTorch code examples
+Intro to PyTorch - YouTube Series
+Master PyTorch basics with our engaging YouTube tutorial series
+Ecosystem
+Tools
+Learn about the tools and frameworks in the PyTorch Ecosystem
+Community
+Join the PyTorch developer community to contribute, learn, and get your questions answered
+Forums
+A place to discuss PyTorch code, issues, install, research
+Developer Resources
+Find resources and get questions answered
+Contributor Awards - 2024
+Award winners announced at this year's PyTorch Conference
+Edge
+About PyTorch Edge
+Build innovative and privacy-aware AI experiences for edge devices
+ExecuTorch
+End-to-end solution for enabling on-device inference capabilities across mobile and edge devices
+ExecuTorch Docs
+Docs
+PyTorch
+Explore the documentation for comprehensive guidance on how to use PyTorch
+PyTorch Domains
+Read the PyTorch Domains documentation to learn more about domain-specific libraries
+Blogs & News
+PyTorch Blog
+Catch up on the latest technical news and happenings
+Community Blog
+Stories from the PyTorch ecosystem
+Videos
+Learn about the latest PyTorch tutorials, new, and more
+Community Stories
+Learn how our community solves real, everyday machine learning problems with PyTorch
+Events
+Find events, webinars, and podcasts
+Newsletter
+Stay up-to-date with the latest updates
+About
+PyTorch Foundation
+Learn more about the PyTorch Foundation
+Governing Board
+Cloud Credit Program
+Technical Advisory Council
+Staff
+Contact Us
+Become a Member
+--->
+Table of Contents
+0.29 ▼
+Package Reference
+Transforming images, videos, boxes and more
+TVTensors
+Models and pre-trained weights
+Datasets
+Utils
+Operators
+[DEPRECATED] Decoding and Encoding images
+Feature extraction for model inspection
+Examples and training references
+Examples and tutorials
+Training references
+PyTorch Libraries
+PyTorch
+torchaudio
+torchtext
+torchvision
+TorchElastic
+TorchServe
+PyTorch on XLA Devices
+Docs
+>
+Models and pre-trained weights >
+ResNet >
+resnet18
+Shortcuts
+§ resnet18 ¶
+§
+torchvision.models. resnet18 ( * , weights : Optional [ ResNet18_Weights ] = None , progress : bool = True , ** kwargs : Any ) → ResNet [source] ¶
+ResNet-18 from Deep Residual Learning for Image Recognition .
+§ Parameters :
+weights ( ResNet18_Weights , optional) – The
+pretrained weights to use. See
+ResNet18_Weights below for
+more details, and possible values. By default, no pre-trained
+weights are used.
+progress ( bool , optional ) – If True, displays a progress bar of the
+download to stderr. Default is True.
+**kwargs – parameters passed to the torchvision.models.resnet.ResNet
+base class. Please refer to the source code
+for more details about this class.
+§
+class torchvision.models. ResNet18_Weights ( value ) [source] ¶
+The model builder above accepts the following values as the weights parameter.
+ResNet18_Weights.DEFAULT is equivalent to ResNet18_Weights.IMAGENET1K_V1 . You can also use strings, e.g. weights='DEFAULT' or weights='IMAGENET1K_V1' .
+ResNet18_Weights.IMAGENET1K_V1 :
+These weights reproduce closely the results of the paper using a simple training recipe.
+Also available as ResNet18_Weights.DEFAULT .
+acc@1 (on ImageNet-1K)
+69.758
+acc@5 (on ImageNet-1K)
+89.078
+min_size
+height=1, width=1
+categories
+tench, goldfish, great white shark, … (997 omitted)
+num_params
+11689512
+recipe
+link
+GFLOPS
+1.81
+File size
+44.7 MB
+The inference transforms are available at ResNet18_Weights.IMAGENET1K_V1.transforms and perform the following preprocessing operations: Accepts PIL.Image , batched (B, C, H, W) and single (C, H, W) image torch.Tensor objects. The images are resized to resize_size=[256] using interpolation=InterpolationMode.BILINEAR , followed by a central crop of crop_size=[224] . Finally the values are first rescaled to [0.0, 1.0] and then normalized using mean=[0.485, 0.456, 0.406] and std=[0.229, 0.224, 0.225] .
+Examples using resnet18 :
+Torchscript support
+Torchscript support
+Next
+Previous
+© Copyright 2017-present, Torch Contributors.
+Built with Sphinx using a theme provided by Read the Docs .
+resnet18
+§ Docs
+Access comprehensive developer documentation for PyTorch
+View Docs
+§ Tutorials
+Get in-depth tutorials for beginners and advanced developers
+View Tutorials
+§ Resources
+Find development resources and get your questions answered
+View Resources
+PyTorch
+Get Started
+Features
+Ecosystem
+Blog
+Contributing
+Resources
+Tutorials
+Docs
+Discuss
+Github Issues
+Brand Guidelines
+Stay up to date
+Facebook
+Twitter
+YouTube
+LinkedIn
+PyTorch Podcasts
+Spotify
+Apple
+Google
+Amazon
+Terms
+|
+Privacy
+© Copyright The Linux Foundation. The PyTorch Foundation is a project of The Linux Foundation.
+For web site terms of use, trademark policy and other policies applicable to The PyTorch Foundation please see
+www.linuxfoundation.org/policies/ . The PyTorch Foundation supports the PyTorch open source
+project, which has been established as PyTorch Project a Series of LF Projects, LLC. For policies applicable to the PyTorch Project a Series of LF Projects, LLC,
+please see www.lfprojects.org/policies/ .
+To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. As the current maintainers of this site, Facebook’s Cookies Policy applies. Learn more, including about available controls: Cookies Policy .
+Learn
+Get Started
+Tutorials
+Learn the Basics
+PyTorch Recipes
+Introduction to PyTorch - YouTube Series
+Ecosystem
+Tools
+Community
+Forums
+Developer Resources
+Contributor Awards - 2024
+Edge
+About PyTorch Edge
+ExecuTorch
+ExecuTorch Documentation
+Docs
+PyTorch
+PyTorch Domains
+Blog & News
+PyTorch Blog
+Community Blog
+Videos
+Community Stories
+Events
+Newsletter
+About
+PyTorch Foundation
+Governing Board
+Cloud Credit Program
+Technical Advisory Council
+Staff
+Contact Us

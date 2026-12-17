@@ -1,0 +1,980 @@
+# https://docs.pytorch.org/docs/2.15/generated/torch.Tensor.backward.html fetched 2026-12-17
+torch.Tensor.backward — PyTorch 2.15 documentation
+Skip to main content
+Back to top
+Ctrl + K
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Section Navigation
+C++
+Python API
+torch
+Aliases in torch.nn
+torch.nn
+torch.nn.functional
+torch.Tensor
+torch.Tensor.new_tensor
+torch.Tensor.new_full
+torch.Tensor.new_empty
+torch.Tensor.new_ones
+torch.Tensor.new_zeros
+torch.Tensor.is_cuda
+torch.Tensor.is_quantized
+torch.Tensor.is_meta
+torch.Tensor.device
+torch.Tensor.grad
+torch.Tensor.ndim
+torch.Tensor.real
+torch.Tensor.imag
+torch.Tensor.nbytes
+torch.Tensor.itemsize
+torch.Tensor.abs
+torch.Tensor.abs_
+torch.Tensor.absolute
+torch.Tensor.absolute_
+torch.Tensor.acos
+torch.Tensor.acos_
+torch.Tensor.arccos
+torch.Tensor.arccos_
+torch.Tensor.add
+torch.Tensor.add_
+torch.Tensor.addbmm
+torch.Tensor.addbmm_
+torch.Tensor.addcdiv
+torch.Tensor.addcdiv_
+torch.Tensor.addcmul
+torch.Tensor.addcmul_
+torch.Tensor.addmm
+torch.Tensor.addmm_
+torch.Tensor.sspaddmm
+torch.Tensor.addmv
+torch.Tensor.addmv_
+torch.Tensor.addr
+torch.Tensor.addr_
+torch.Tensor.adjoint
+torch.Tensor.allclose
+torch.Tensor.amax
+torch.Tensor.amin
+torch.Tensor.aminmax
+torch.Tensor.angle
+torch.Tensor.apply_
+torch.Tensor.argmax
+torch.Tensor.argmin
+torch.Tensor.argsort
+torch.Tensor.argwhere
+torch.Tensor.asin
+torch.Tensor.asin_
+torch.Tensor.arcsin
+torch.Tensor.arcsin_
+torch.Tensor.as_strided
+torch.Tensor.atan
+torch.Tensor.atan_
+torch.Tensor.arctan
+torch.Tensor.arctan_
+torch.Tensor.atan2
+torch.Tensor.atan2_
+torch.Tensor.arctan2
+torch.Tensor.arctan2_
+torch.Tensor.all
+torch.Tensor.any
+torch.Tensor.backward
+torch.Tensor.baddbmm
+torch.Tensor.baddbmm_
+torch.Tensor.bernoulli
+torch.Tensor.bernoulli_
+torch.Tensor.bfloat16
+torch.Tensor.bincount
+torch.Tensor.bitwise_not
+torch.Tensor.bitwise_not_
+torch.Tensor.bitwise_and
+torch.Tensor.bitwise_and_
+torch.Tensor.bitwise_or
+torch.Tensor.bitwise_or_
+torch.Tensor.bitwise_xor
+torch.Tensor.bitwise_xor_
+torch.Tensor.bitwise_left_shift
+torch.Tensor.bitwise_left_shift_
+torch.Tensor.bitwise_right_shift
+torch.Tensor.bitwise_right_shift_
+torch.Tensor.bmm
+torch.Tensor.bool
+torch.Tensor.byte
+torch.Tensor.broadcast_to
+torch.Tensor.cauchy_
+torch.Tensor.ceil
+torch.Tensor.ceil_
+torch.Tensor.char
+torch.Tensor.cholesky_inverse
+torch.Tensor.cholesky_solve
+torch.Tensor.chunk
+torch.Tensor.clamp
+torch.Tensor.clamp_
+torch.Tensor.clip
+torch.Tensor.clip_
+torch.Tensor.clone
+torch.Tensor.contiguous
+torch.Tensor.copy_
+torch.Tensor.conj
+torch.Tensor.conj_physical
+torch.Tensor.conj_physical_
+torch.Tensor.resolve_conj
+torch.Tensor.resolve_neg
+torch.Tensor.copysign
+torch.Tensor.copysign_
+torch.Tensor.cos
+torch.Tensor.cos_
+torch.Tensor.cosh
+torch.Tensor.cosh_
+torch.Tensor.corrcoef
+torch.Tensor.count_nonzero
+torch.Tensor.cov
+torch.Tensor.acosh
+torch.Tensor.acosh_
+torch.Tensor.arccosh
+torch.Tensor.arccosh_
+torch.Tensor.cpu
+torch.Tensor.cross
+torch.Tensor.cuda
+torch.Tensor.logcumsumexp
+torch.Tensor.cummax
+torch.Tensor.cummin
+torch.Tensor.cumprod
+torch.Tensor.cumprod_
+torch.Tensor.cumsum
+torch.Tensor.cumsum_
+torch.Tensor.chalf
+torch.Tensor.cfloat
+torch.Tensor.cdouble
+torch.Tensor.const_data_ptr
+torch.Tensor.data_ptr
+torch.Tensor.deg2rad
+torch.Tensor.dequantize
+torch.Tensor.det
+torch.Tensor.dense_dim
+torch.Tensor.detach
+torch.Tensor.detach_
+torch.Tensor.diag
+torch.Tensor.diag_embed
+torch.Tensor.diagflat
+torch.Tensor.diagonal
+torch.Tensor.diagonal_scatter
+torch.Tensor.fill_diagonal_
+torch.Tensor.fmax
+torch.Tensor.fmin
+torch.Tensor.diff
+torch.Tensor.digamma
+torch.Tensor.digamma_
+torch.Tensor.dim
+torch.Tensor.dim_order
+torch.Tensor.dist
+torch.Tensor.div
+torch.Tensor.div_
+torch.Tensor.divide
+torch.Tensor.divide_
+torch.Tensor.dot
+torch.Tensor.double
+torch.Tensor.dsplit
+torch.Tensor.element_size
+torch.Tensor.eq
+torch.Tensor.eq_
+torch.Tensor.equal
+torch.Tensor.erf
+torch.Tensor.erf_
+torch.Tensor.erfc
+torch.Tensor.erfc_
+torch.Tensor.erfinv
+torch.Tensor.erfinv_
+torch.Tensor.exp
+torch.Tensor.exp_
+torch.Tensor.expm1
+torch.Tensor.expm1_
+torch.Tensor.expand
+torch.Tensor.expand_as
+torch.Tensor.exponential_
+torch.Tensor.fix
+torch.Tensor.fix_
+torch.Tensor.fill_
+torch.Tensor.flatten
+torch.Tensor.flip
+torch.Tensor.fliplr
+torch.Tensor.flipud
+torch.Tensor.float
+torch.Tensor.float_power
+torch.Tensor.float_power_
+torch.Tensor.floor
+torch.Tensor.floor_
+torch.Tensor.floor_divide
+torch.Tensor.floor_divide_
+torch.Tensor.fmod
+torch.Tensor.fmod_
+torch.Tensor.frac
+torch.Tensor.frac_
+torch.Tensor.frexp
+torch.Tensor.gather
+torch.Tensor.gcd
+torch.Tensor.gcd_
+torch.Tensor.ge
+torch.Tensor.ge_
+torch.Tensor.greater_equal
+torch.Tensor.greater_equal_
+torch.Tensor.geometric_
+torch.Tensor.geqrf
+torch.Tensor.ger
+torch.Tensor.get_device
+torch.Tensor.gt
+torch.Tensor.gt_
+torch.Tensor.greater
+torch.Tensor.greater_
+torch.Tensor.half
+torch.Tensor.hardshrink
+torch.Tensor.heaviside
+torch.Tensor.histc
+torch.Tensor.histogram
+torch.Tensor.hsplit
+torch.Tensor.hypot
+torch.Tensor.hypot_
+torch.Tensor.i0
+torch.Tensor.i0_
+torch.Tensor.igamma
+torch.Tensor.igamma_
+torch.Tensor.igammac
+torch.Tensor.igammac_
+torch.Tensor.index_add_
+torch.Tensor.index_add
+torch.Tensor.index_copy_
+torch.Tensor.index_copy
+torch.Tensor.index_fill_
+torch.Tensor.index_fill
+torch.Tensor.index_put_
+torch.Tensor.index_put
+torch.Tensor.index_reduce_
+torch.Tensor.index_reduce
+torch.Tensor.index_select
+torch.Tensor.indices
+torch.Tensor.inner
+torch.Tensor.int
+torch.Tensor.int_repr
+torch.Tensor.inverse
+torch.Tensor.isclose
+torch.Tensor.isfinite
+torch.Tensor.isinf
+torch.Tensor.isposinf
+torch.Tensor.isneginf
+torch.Tensor.isnan
+torch.Tensor.is_contiguous
+torch.Tensor.is_complex
+torch.Tensor.is_conj
+torch.Tensor.is_floating_point
+torch.Tensor.is_inference
+torch.Tensor.is_leaf
+torch.Tensor.is_pinned
+torch.Tensor.is_set_to
+torch.Tensor.is_shared
+torch.Tensor.is_signed
+torch.Tensor.is_sparse
+torch.Tensor.istft
+torch.Tensor.isreal
+torch.Tensor.item
+torch.Tensor.kthvalue
+torch.Tensor.lcm
+torch.Tensor.lcm_
+torch.Tensor.ldexp
+torch.Tensor.ldexp_
+torch.Tensor.le
+torch.Tensor.le_
+torch.Tensor.less_equal
+torch.Tensor.less_equal_
+torch.Tensor.lerp
+torch.Tensor.lerp_
+torch.Tensor.lgamma
+torch.Tensor.lgamma_
+torch.Tensor.log
+torch.Tensor.log_
+torch.Tensor.logdet
+torch.Tensor.log10
+torch.Tensor.log10_
+torch.Tensor.log1p
+torch.Tensor.log1p_
+torch.Tensor.log2
+torch.Tensor.log2_
+torch.Tensor.log_normal_
+torch.Tensor.logaddexp
+torch.Tensor.logaddexp2
+torch.Tensor.logsumexp
+torch.Tensor.logical_and
+torch.Tensor.logical_and_
+torch.Tensor.logical_not
+torch.Tensor.logical_not_
+torch.Tensor.logical_or
+torch.Tensor.logical_or_
+torch.Tensor.logical_xor
+torch.Tensor.logical_xor_
+torch.Tensor.logit
+torch.Tensor.logit_
+torch.Tensor.long
+torch.Tensor.lt
+torch.Tensor.lt_
+torch.Tensor.less
+torch.Tensor.less_
+torch.Tensor.lu
+torch.Tensor.lu_solve
+torch.Tensor.as_subclass
+torch.Tensor.map_
+torch.Tensor.masked_scatter_
+torch.Tensor.masked_scatter
+torch.Tensor.masked_fill_
+torch.Tensor.masked_fill
+torch.Tensor.masked_select
+torch.Tensor.matmul
+torch.Tensor.matrix_power
+torch.Tensor.matrix_exp
+torch.Tensor.max
+torch.Tensor.maximum
+torch.Tensor.mean
+torch.Tensor.module_load
+torch.Tensor.nanmean
+torch.Tensor.median
+torch.Tensor.nanmedian
+torch.Tensor.min
+torch.Tensor.minimum
+torch.Tensor.mm
+torch.Tensor.smm
+torch.Tensor.mode
+torch.Tensor.movedim
+torch.Tensor.moveaxis
+torch.Tensor.msort
+torch.Tensor.mul
+torch.Tensor.mul_
+torch.Tensor.multiply
+torch.Tensor.multiply_
+torch.Tensor.multinomial
+torch.Tensor.mv
+torch.Tensor.mvlgamma
+torch.Tensor.mvlgamma_
+torch.Tensor.nansum
+torch.Tensor.narrow
+torch.Tensor.narrow_copy
+torch.Tensor.ndimension
+torch.Tensor.nan_to_num
+torch.Tensor.nan_to_num_
+torch.Tensor.ne
+torch.Tensor.ne_
+torch.Tensor.not_equal
+torch.Tensor.not_equal_
+torch.Tensor.neg
+torch.Tensor.neg_
+torch.Tensor.negative
+torch.Tensor.negative_
+torch.Tensor.nelement
+torch.Tensor.nextafter
+torch.Tensor.nextafter_
+torch.Tensor.nonzero
+torch.Tensor.nonzero_static
+torch.Tensor.norm
+torch.Tensor.normal_
+torch.Tensor.numel
+torch.Tensor.numpy
+torch.Tensor.orgqr
+torch.Tensor.ormqr
+torch.Tensor.outer
+torch.Tensor.permute
+torch.Tensor.pin_memory
+torch.Tensor.pinverse
+torch.Tensor.polygamma
+torch.Tensor.polygamma_
+torch.Tensor.positive
+torch.Tensor.pow
+torch.Tensor.pow_
+torch.Tensor.prod
+torch.Tensor.put_
+torch.Tensor.qscheme
+torch.Tensor.quantile
+torch.Tensor.nanquantile
+torch.Tensor.q_scale
+torch.Tensor.q_zero_point
+torch.Tensor.q_per_channel_scales
+torch.Tensor.q_per_channel_zero_points
+torch.Tensor.q_per_channel_axis
+torch.Tensor.rad2deg
+torch.Tensor.random_
+torch.Tensor.ravel
+torch.Tensor.reciprocal
+torch.Tensor.reciprocal_
+torch.Tensor.record_stream
+torch.Tensor.register_hook
+torch.Tensor.register_post_accumulate_grad_hook
+torch.Tensor.remainder
+torch.Tensor.remainder_
+torch.Tensor.renorm
+torch.Tensor.renorm_
+torch.Tensor.repeat
+torch.Tensor.repeat_interleave
+torch.Tensor.requires_grad
+torch.Tensor.requires_grad_
+torch.Tensor.reshape
+torch.Tensor.reshape_as
+torch.Tensor.resize_
+torch.Tensor.resize_as_
+torch.Tensor.retain_grad
+torch.Tensor.retains_grad
+torch.Tensor.roll
+torch.Tensor.rot90
+torch.Tensor.round
+torch.Tensor.round_
+torch.Tensor.rsqrt
+torch.Tensor.rsqrt_
+torch.Tensor.scatter
+torch.Tensor.scatter_
+torch.Tensor.scatter_add_
+torch.Tensor.scatter_add
+torch.Tensor.scatter_reduce_
+torch.Tensor.scatter_reduce
+torch.Tensor.select
+torch.Tensor.select_scatter
+torch.Tensor.set_
+torch.Tensor.share_memory_
+torch.Tensor.short
+torch.Tensor.sigmoid
+torch.Tensor.sigmoid_
+torch.Tensor.sign
+torch.Tensor.sign_
+torch.Tensor.signbit
+torch.Tensor.sgn
+torch.Tensor.sgn_
+torch.Tensor.sin
+torch.Tensor.sin_
+torch.Tensor.sinc
+torch.Tensor.sinc_
+torch.Tensor.sinh
+torch.Tensor.sinh_
+torch.Tensor.asinh
+torch.Tensor.asinh_
+torch.Tensor.arcsinh
+torch.Tensor.arcsinh_
+torch.Tensor.shape
+torch.Tensor.size
+torch.Tensor.slogdet
+torch.Tensor.slice_scatter
+torch.Tensor.softmax
+torch.Tensor.sort
+torch.Tensor.split
+torch.Tensor.sparse_mask
+torch.Tensor.sparse_dim
+torch.Tensor.sqrt
+torch.Tensor.sqrt_
+torch.Tensor.square
+torch.Tensor.square_
+torch.Tensor.squeeze
+torch.Tensor.squeeze_
+torch.Tensor.std
+torch.Tensor.stft
+torch.Tensor.storage
+torch.Tensor.untyped_storage
+torch.Tensor.storage_offset
+torch.Tensor.storage_type
+torch.Tensor.stride
+torch.Tensor.sub
+torch.Tensor.sub_
+torch.Tensor.subtract
+torch.Tensor.subtract_
+torch.Tensor.sum
+torch.Tensor.sum_to_size
+torch.Tensor.svd
+torch.Tensor.swapaxes
+torch.Tensor.swapdims
+torch.Tensor.t
+torch.Tensor.t_
+torch.Tensor.tensor_split
+torch.Tensor.tile
+torch.Tensor.to
+torch.Tensor.to_mkldnn
+torch.Tensor.take
+torch.Tensor.take_along_dim
+torch.Tensor.tan
+torch.Tensor.tan_
+torch.Tensor.tanh
+torch.Tensor.tanh_
+torch.Tensor.atanh
+torch.Tensor.atanh_
+torch.Tensor.arctanh
+torch.Tensor.arctanh_
+torch.Tensor.tolist
+torch.Tensor.topk
+torch.Tensor.to_dense
+torch.Tensor.to_sparse
+torch.Tensor.to_sparse_csr
+torch.Tensor.to_sparse_csc
+torch.Tensor.to_sparse_bsr
+torch.Tensor.to_sparse_bsc
+torch.Tensor.trace
+torch.Tensor.transpose
+torch.Tensor.transpose_
+torch.Tensor.triangular_solve
+torch.Tensor.tril
+torch.Tensor.tril_
+torch.Tensor.triu
+torch.Tensor.triu_
+torch.Tensor.true_divide
+torch.Tensor.true_divide_
+torch.Tensor.trunc
+torch.Tensor.trunc_
+torch.Tensor.type
+torch.Tensor.type_as
+torch.Tensor.unbind
+torch.Tensor.unflatten
+torch.Tensor.unfold
+torch.Tensor.uniform_
+torch.Tensor.unique
+torch.Tensor.unique_consecutive
+torch.Tensor.unsqueeze
+torch.Tensor.unsqueeze_
+torch.Tensor.values
+torch.Tensor.var
+torch.Tensor.vdot
+torch.Tensor.view
+torch.Tensor.view_as
+torch.Tensor.vsplit
+torch.Tensor.where
+torch.Tensor.xlogy
+torch.Tensor.xlogy_
+torch.Tensor.xpu
+torch.Tensor.zero_
+Tensor Attributes
+Tensor Views
+torch.amp
+torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+torch.cuda.memory
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+torch.distributed
+torch.distributed.tensor
+torch.distributed.algorithms.join
+torch.distributed.elastic
+torch.distributed.fsdp
+torch.distributed.fsdp.fully_shard
+torch.distributed.tensor.parallel
+torch.distributed.optim
+torch.distributed.pipelining
+torch.distributed._symmetric_memory
+torch.distributed.checkpoint
+torch.distributions
+torch.compiler
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.__config__
+torch.__future__
+torch._logging
+Torch Environment Variables
+Reference API
+torch.Tensor
+torch.Tensor...
+Rate this Page
+★
+★
+★
+★
+★
+§ torch.Tensor.backward #
+§
+Tensor. backward ( gradient = None , retain_graph = None , create_graph = False , inputs = None ) [source] #
+Computes the gradient of current tensor wrt graph leaves.
+The graph is differentiated using the chain rule. If the tensor is
+non-scalar (i.e. its data has more than one element) and requires
+gradient, the function additionally requires specifying a gradient .
+It should be a tensor of matching type and shape, that represents
+the gradient of the differentiated function w.r.t. self .
+This function accumulates gradients in the leaves - you might need to zero
+.grad attributes or set them to None before calling it.
+See Default gradient layouts
+for details on the memory layout of accumulated gradients.
+Note
+If you run any forward ops, create gradient , and/or call backward
+in a user-specified CUDA stream context, see
+Stream semantics of backward passes .
+Note
+When inputs are provided and a given input is not a leaf,
+the current implementation will call its grad_fn (though it is not strictly needed to get this gradients).
+It is an implementation detail on which the user should not rely.
+See pytorch/pytorch#60521 for more details.
+§ Parameters :
+gradient ( Tensor , optional ) – The gradient of the function
+being differentiated w.r.t. self .
+This argument can be omitted if self is a scalar. Defaults to None .
+retain_graph ( bool , optional ) – If False , the graph used to compute the grads will be freed;
+If True , it will be retained. The default is None , in which case the value is inferred from create_graph
+(i.e., the graph is retained only when higher-order derivative tracking is requested). Note that in nearly all cases
+setting this option to True is not needed and often can be worked around in a much more efficient way.
+create_graph ( bool , optional ) – If True , graph of the derivative will
+be constructed, allowing to compute higher order derivative
+products. Defaults to False .
+inputs ( Sequence [ Tensor ] or dict [ str , Tensor ] , optional ) – Inputs w.r.t. which
+the gradient will be accumulated into .grad . All other tensors will be
+ignored. If not provided, the gradient is accumulated into all the leaf
+Tensors that were used to compute the tensors . A dict of tensors
+(e.g. dict(model.named_parameters()) ) is also accepted.
+Defaults to None .
+Rate this Page
+★
+★
+★
+★
+★
+Send Feedback
+previous
+torch.Tensor.any
+next
+torch.Tensor.baddbmm
+Built with the PyData Sphinx Theme 0.15.4.
+previous
+torch.Tensor.any
+next
+torch.Tensor.baddbmm
+On this page
+Tensor.backward()
+Show Source
+PyTorch Libraries
+ExecuTorch
+Helion
+torchao
+kineto
+torchtitan
+TorchRL
+torchvision
+torchaudio
+tensordict
+PyTorch on XLA Devices
+so the DOM is not blocked -->
+§ Docs
+Access comprehensive developer documentation for PyTorch
+View Docs
+§ Tutorials
+Get in-depth tutorials for beginners and advanced developers
+View Tutorials
+§ Resources
+Find development resources and get your questions answered
+View Resources
+Stay in touch for updates, event info, and
+the latest news
+By submitting this form, I consent to receive marketing emails from the LF and its
+projects regarding their events, training, research, developments, and related announcements. I understand that
+I can unsubscribe at any time using the links in the footers of the emails I receive. Privacy Policy .
+© PyTorch. Copyright © The Linux Foundation®. All rights reserved. The Linux Foundation has registered
+trademarks and uses trademarks. For more information, including terms of use, privacy policy, and trademark
+usage, please see our Policies page. Trademark Usage . Privacy Policy .
+To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. As the current maintainers of this site, Facebook’s Cookies Policy applies. Learn more, including about available controls: Cookies Policy .
+© Copyright PyTorch Contributors.
+Created using Sphinx 7.2.6.
+Built with the PyData Sphinx Theme 0.15.4.

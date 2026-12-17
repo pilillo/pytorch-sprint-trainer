@@ -1,0 +1,671 @@
+# https://docs.pytorch.org/docs/2.15/generated/torch.nn.utils.clip_grad_norm_.html fetched 2026-12-17
+torch.nn.utils.clip_grad_norm_ — PyTorch 2.15 documentation
+Skip to main content
+Back to top
+Ctrl + K
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Section Navigation
+C++
+Python API
+torch
+Aliases in torch.nn
+torch.nn
+Buffer
+Parameter
+UninitializedParameter
+UninitializedBuffer
+Module
+Sequential
+ModuleList
+ModuleDict
+ParameterList
+ParameterDict
+torch.nn.modules.module.register_module_forward_pre_hook
+torch.nn.modules.module.register_module_forward_hook
+torch.nn.modules.module.register_module_backward_hook
+torch.nn.modules.module.register_module_full_backward_pre_hook
+torch.nn.modules.module.register_module_full_backward_hook
+torch.nn.modules.module.register_module_buffer_registration_hook
+torch.nn.modules.module.register_module_module_registration_hook
+torch.nn.modules.module.register_module_parameter_registration_hook
+Conv1d
+Conv2d
+Conv3d
+ConvTranspose1d
+ConvTranspose2d
+ConvTranspose3d
+LazyConv1d
+LazyConv2d
+LazyConv3d
+LazyConvTranspose1d
+LazyConvTranspose2d
+LazyConvTranspose3d
+Unfold
+Fold
+MaxPool1d
+MaxPool2d
+MaxPool3d
+MaxUnpool1d
+MaxUnpool2d
+MaxUnpool3d
+AvgPool1d
+AvgPool2d
+AvgPool3d
+FractionalMaxPool2d
+FractionalMaxPool3d
+LPPool1d
+LPPool2d
+LPPool3d
+AdaptiveMaxPool1d
+AdaptiveMaxPool2d
+AdaptiveMaxPool3d
+AdaptiveAvgPool1d
+AdaptiveAvgPool2d
+AdaptiveAvgPool3d
+ReflectionPad1d
+ReflectionPad2d
+ReflectionPad3d
+ReplicationPad1d
+ReplicationPad2d
+ReplicationPad3d
+ZeroPad1d
+ZeroPad2d
+ZeroPad3d
+ConstantPad1d
+ConstantPad2d
+ConstantPad3d
+CircularPad1d
+CircularPad2d
+CircularPad3d
+ELU
+Hardshrink
+Hardsigmoid
+Hardtanh
+Hardswish
+LeakyReLU
+LogSigmoid
+MultiheadAttention
+PReLU
+ReLU
+ReLU6
+RReLU
+SELU
+CELU
+GELU
+Sigmoid
+SiLU
+Mish
+Softplus
+Softshrink
+Softsign
+Tanh
+Tanhshrink
+Threshold
+GLU
+Softmin
+Softmax
+Softmax2d
+LogSoftmax
+AdaptiveLogSoftmaxWithLoss
+BatchNorm1d
+BatchNorm2d
+BatchNorm3d
+LazyBatchNorm1d
+LazyBatchNorm2d
+LazyBatchNorm3d
+GroupNorm
+SyncBatchNorm
+InstanceNorm1d
+InstanceNorm2d
+InstanceNorm3d
+LazyInstanceNorm1d
+LazyInstanceNorm2d
+LazyInstanceNorm3d
+LayerNorm
+LocalResponseNorm
+RMSNorm
+RNNBase
+RNN
+LSTM
+GRU
+RNNCell
+LSTMCell
+GRUCell
+Transformer
+TransformerEncoder
+TransformerDecoder
+TransformerEncoderLayer
+TransformerDecoderLayer
+Identity
+Linear
+Bilinear
+LazyLinear
+Dropout
+Dropout1d
+Dropout2d
+Dropout3d
+AlphaDropout
+FeatureAlphaDropout
+Embedding
+EmbeddingBag
+CosineSimilarity
+PairwiseDistance
+L1Loss
+MSELoss
+CrossEntropyLoss
+LinearCrossEntropyLoss
+LinearCrossEntropyOptions
+CTCLoss
+NLLLoss
+PoissonNLLLoss
+GaussianNLLLoss
+KLDivLoss
+BCELoss
+BCEWithLogitsLoss
+MarginRankingLoss
+HingeEmbeddingLoss
+MultiLabelMarginLoss
+HuberLoss
+SmoothL1Loss
+SoftMarginLoss
+MultiLabelSoftMarginLoss
+CosineEmbeddingLoss
+MultiMarginLoss
+TripletMarginLoss
+TripletMarginWithDistanceLoss
+PixelShuffle
+PixelUnshuffle
+Upsample
+UpsamplingNearest2d
+UpsamplingBilinear2d
+ChannelShuffle
+DataParallel
+DistributedDataParallel
+torch.nn.utils.clip_grad_norm_
+torch.nn.utils.clip_grad_norm
+torch.nn.utils.clip_grad_value_
+torch.nn.utils.get_total_norm
+torch.nn.utils.clip_grads_with_norm_
+torch.nn.utils.parameters_to_vector
+torch.nn.utils.vector_to_parameters
+torch.nn.utils.fuse_conv_bn_eval
+torch.nn.utils.fuse_conv_bn_weights
+torch.nn.utils.fuse_linear_bn_eval
+torch.nn.utils.fuse_linear_bn_weights
+torch.nn.utils.convert_conv2d_weight_memory_format
+torch.nn.utils.convert_conv3d_weight_memory_format
+torch.nn.utils.weight_norm
+torch.nn.utils.remove_weight_norm
+torch.nn.utils.spectral_norm
+torch.nn.utils.remove_spectral_norm
+torch.nn.utils.skip_init
+BasePruningMethod
+PruningContainer
+Identity
+RandomUnstructured
+L1Unstructured
+RandomStructured
+LnStructured
+CustomFromMask
+torch.nn.utils.prune.identity
+torch.nn.utils.prune.random_unstructured
+torch.nn.utils.prune.l1_unstructured
+torch.nn.utils.prune.random_structured
+torch.nn.utils.prune.ln_structured
+torch.nn.utils.prune.global_unstructured
+torch.nn.utils.prune.custom_from_mask
+torch.nn.utils.prune.remove
+torch.nn.utils.prune.is_pruned
+torch.nn.utils.parametrizations.orthogonal
+torch.nn.utils.parametrizations.weight_norm
+torch.nn.utils.parametrizations.spectral_norm
+torch.nn.utils.parametrize.register_parametrization
+torch.nn.utils.parametrize.remove_parametrizations
+torch.nn.utils.parametrize.cached
+torch.nn.utils.parametrize.is_parametrized
+torch.nn.utils.parametrize.transfer_parametrizations_and_params
+torch.nn.utils.parametrize.type_before_parametrizations
+ParametrizationList
+torch.nn.utils.stateless.functional_call
+PackedSequence
+torch.nn.utils.rnn.pack_padded_sequence
+torch.nn.utils.rnn.pad_packed_sequence
+torch.nn.utils.rnn.pad_sequence
+torch.nn.utils.rnn.pack_sequence
+torch.nn.utils.rnn.unpack_sequence
+torch.nn.utils.rnn.unpad_sequence
+torch.nn.utils.rnn.invert_permutation
+torch.nn.parameter.is_lazy
+torch.nn.factory_kwargs
+Flatten
+Unflatten
+LazyModuleMixin
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+torch.amp
+torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+torch.cuda.memory
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+torch.distributed
+torch.distributed.tensor
+torch.distributed.algorithms.join
+torch.distributed.elastic
+torch.distributed.fsdp
+torch.distributed.fsdp.fully_shard
+torch.distributed.tensor.parallel
+torch.distributed.optim
+torch.distributed.pipelining
+torch.distributed._symmetric_memory
+torch.distributed.checkpoint
+torch.distributions
+torch.compiler
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.__config__
+torch.__future__
+torch._logging
+Torch Environment Variables
+Reference API
+torch.nn
+torch.nn.uti...
+Rate this Page
+★
+★
+★
+★
+★
+§ torch.nn.utils.clip_grad_norm_ #
+§
+torch.nn.utils. clip_grad_norm_ ( parameters , max_norm , norm_type = 2.0 , error_if_nonfinite = False , foreach = None ) [source] #
+Clip the gradient norm of an iterable of parameters.
+The norm is computed over the norms of the individual gradients of all parameters,
+as if the norms of the individual gradients were concatenated into a single vector.
+Gradients are modified in-place.
+This function is equivalent to torch.nn.utils.get_total_norm() followed by
+torch.nn.utils.clip_grads_with_norm_() with the total_norm returned by get_total_norm .
+§ Parameters :
+parameters ( Iterable [ Tensor ] or Tensor ) – an iterable of Tensors or a
+single Tensor that will have gradients normalized
+max_norm ( float ) – max norm of the gradients
+norm_type ( float , optional ) – type of the used p-norm. Can be 'inf' for
+infinity norm. Default: 2.0
+error_if_nonfinite ( bool , optional ) – if True, an error is thrown if the total
+norm of the gradients from parameters is nan ,
+inf , or -inf . Default: False
+foreach ( bool , optional ) – use the faster foreach-based implementation.
+If None , use the foreach implementation for CUDA and CPU native tensors and silently
+fall back to the slow implementation for other device types.
+Default: None
+§ Returns :
+Total norm of the parameter gradients (viewed as a single vector).
+§ Return type :
+Tensor
+Rate this Page
+★
+★
+★
+★
+★
+Send Feedback
+previous
+DistributedDataParallel
+next
+torch.nn.utils.clip_grad_norm
+Built with the PyData Sphinx Theme 0.15.4.
+previous
+DistributedDataParallel
+next
+torch.nn.utils.clip_grad_norm
+On this page
+clip_grad_norm_()
+Show Source
+PyTorch Libraries
+ExecuTorch
+Helion
+torchao
+kineto
+torchtitan
+TorchRL
+torchvision
+torchaudio
+tensordict
+PyTorch on XLA Devices
+so the DOM is not blocked -->
+§ Docs
+Access comprehensive developer documentation for PyTorch
+View Docs
+§ Tutorials
+Get in-depth tutorials for beginners and advanced developers
+View Tutorials
+§ Resources
+Find development resources and get your questions answered
+View Resources
+Stay in touch for updates, event info, and
+the latest news
+By submitting this form, I consent to receive marketing emails from the LF and its
+projects regarding their events, training, research, developments, and related announcements. I understand that
+I can unsubscribe at any time using the links in the footers of the emails I receive. Privacy Policy .
+© PyTorch. Copyright © The Linux Foundation®. All rights reserved. The Linux Foundation has registered
+trademarks and uses trademarks. For more information, including terms of use, privacy policy, and trademark
+usage, please see our Policies page. Trademark Usage . Privacy Policy .
+To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. As the current maintainers of this site, Facebook’s Cookies Policy applies. Learn more, including about available controls: Cookies Policy .
+© Copyright PyTorch Contributors.
+Created using Sphinx 7.2.6.
+Built with the PyData Sphinx Theme 0.15.4.
