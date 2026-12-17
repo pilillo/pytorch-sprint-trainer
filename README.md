@@ -17,6 +17,10 @@ A free, single-page study tool for learning PyTorch, from tensors to LLM fine-tu
 
 The bank has 211 original questions. [SYLLABUS.md](SYLLABUS.md) maps every chapter to its lessons, drill and concepts.
 
+## Going further
+
+- **LLM fine-tuning hands-on:** [llm-tuning-playground](https://github.com/pilillo/llm-tuning-playground) runs SFT, DPO and GRPO with LoRA/QLoRA from YAML configs, on CUDA, Apple Silicon or CPU. It's the natural next step after the fine-tuning lessons.
+
 ## Run it locally
 
 Lessons load with `fetch`, so serve the folder instead of opening the file directly:

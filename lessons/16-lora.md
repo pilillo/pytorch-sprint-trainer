@@ -38,6 +38,8 @@ model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, target_modules="al
 - `merged = model.merge_and_unload()` folds it into the base for a plain model (vLLM, llama.cpp). It returns the merged model; it's not in-place.
 - **After QLoRA, don't merge into the 4-bit base.** Reload the base in bf16, load the adapter (`PeftModel.from_pretrained`), then merge.
 
+To try these settings end to end, see [llm-tuning-playground](https://github.com/pilillo/llm-tuning-playground) (next lesson).
+
 ## Exam traps
 - LoRA saves memory on gradients and optimizer state, not on the frozen weights. QLoRA shrinks those too.
 - A fresh LoRA model gives the same outputs as the base (B = 0).

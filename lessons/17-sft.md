@@ -42,6 +42,8 @@ Many LLMs have no pad token, so people set `tok.pad_token = tok.eos_token`. If y
 ## Beyond SFT
 TRL also has `DPOTrainer` (preference pairs) and `GRPOTrainer` (RL with reward functions).
 
+**Hands-on next step:** [llm-tuning-playground](https://github.com/pilillo/llm-tuning-playground) runs SFT, DPO and GRPO with LoRA/QLoRA from YAML configs, with before/after evaluation, side-by-side chat and merging. It runs on CUDA, Apple Silicon or CPU.
+
 ## Exam traps
 - Masking every pad token when pad = EOS removes the stop signal.
 - Training on prompt tokens too spends capacity on copying questions.
