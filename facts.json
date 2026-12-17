@@ -44,7 +44,24 @@
   "ddp_notes": "https://docs.pytorch.org/docs/2.15/notes/ddp.html",
   "cuda_sem": "https://docs.pytorch.org/docs/2.15/notes/cuda.html",
   "seed": "https://docs.pytorch.org/docs/2.15/notes/randomness.html",
-  "hf_loss": "https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/loss/loss_utils.py"
+  "hf_loss": "https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/loss/loss_utils.py",
+  "lstm": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.LSTM.html",
+  "pack": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.utils.rnn.pack_padded_sequence.html",
+  "linear": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Linear.html",
+  "init": "https://docs.pytorch.org/docs/2.15/nn.init.html",
+  "groupnorm": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.GroupNorm.html",
+  "batchnorm": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm2d.html",
+  "layernorm": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.LayerNorm.html",
+  "adamw": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.AdamW.html",
+  "adam": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adam.html",
+  "conv1d": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv1d.html",
+  "embedding": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Embedding.html",
+  "sk_hgb": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html",
+  "sk_cv": "https://scikit-learn.org/stable/modules/cross_validation.html",
+  "sk_ap": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html",
+  "sk_eval": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+  "sk_calib": "https://scikit-learn.org/stable/modules/calibration.html",
+  "sk_tss": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
  },
  "facts": [
   {
@@ -586,6 +603,172 @@
    "quote": "vllm:time_to_first_token_seconds",
    "in": [
     "vllm:time_to_first_token_seconds"
+   ]
+  },
+  {
+   "claim": "batch_first doesn't apply to hidden/cell states",
+   "source": "lstm",
+   "quote": "Note that this does not apply to hidden or cell states",
+   "in": [
+    "**`batch_first` doesn't apply to the hidden and cell states:**",
+    "batch_first applies to input and output only, not to the hidden and cell states"
+   ]
+  },
+  {
+   "claim": "enforce_sorted default True; False for unsorted",
+   "source": "pack",
+   "quote": "For unsorted sequences, use enforce_sorted = False",
+   "in": [
+    "`enforce_sorted=True` (the default) requires sorting by decreasing length",
+    "enforce_sorted defaults to True, which requires lengths in decreasing order"
+   ]
+  },
+  {
+   "claim": "enforce_sorted=True only needed for ONNX",
+   "source": "pack",
+   "quote": "enforce_sorted = True is only necessary for ONNX export",
+   "in": [
+    "(True is only needed for ONNX export)"
+   ]
+  },
+  {
+   "claim": "Linear default init U(-sqrt k, sqrt k), k=1/in_features",
+   "source": "linear",
+   "quote": "initialized from U ( − k , k ) \\mathcal{U}(-\\sqrt{k}, \\sqrt{k}) U ( − k ​ , k ​ ) , where k = 1 in_features",
+   "in": [
+    "weights are initialized from U(−√k, √k), k = 1/in_features",
+    "initializes weights from `U(-√k, √k)` with `k = 1/in_features`"
+   ]
+  },
+  {
+   "claim": "calculate_gain returns recommended gain",
+   "source": "init",
+   "quote": "Return the recommended gain value for the given nonlinearity function",
+   "in": [
+    "`nn.init.calculate_gain(nonlinearity)` returns the recommended gain per activation"
+   ]
+  },
+  {
+   "claim": "GroupNorm channels divisible by groups",
+   "source": "groupnorm",
+   "quote": "num_channels must be divisible by num_groups",
+   "in": [
+    "num_channels must be divisible by num_groups",
+    "GroupNorm's `num_channels` must be divisible by `num_groups`"
+   ]
+  },
+  {
+   "claim": "GroupNorm uses input statistics in train and eval",
+   "source": "groupnorm",
+   "quote": "This layer uses statistics computed from input data in both training and evaluation modes",
+   "in": [
+    "GroupNorm and LayerNorm use statistics of the input in **both training and evaluation**"
+   ]
+  },
+  {
+   "claim": "LayerNorm uses input statistics in train and eval",
+   "source": "layernorm",
+   "quote": "This layer uses statistics computed from input data in both training and evaluation modes",
+   "in": [
+    "LayerNorm and GroupNorm use the input's own statistics in both modes"
+   ]
+  },
+  {
+   "claim": "BatchNorm running estimates, momentum 0.1",
+   "source": "batchnorm",
+   "quote": "during training this layer keeps running estimates of its computed mean and variance, which are then used for normalization during evaluation. The running estimates are kept with a default momentum of 0.1",
+   "in": [
+    "BatchNorm keeps **running estimates** of mean and variance during training (default momentum 0.1)",
+    "BatchNorm keeps running mean/variance during training (momentum 0.1 by default)"
+   ]
+  },
+  {
+   "claim": "AdamW weight_decay default 1e-2",
+   "source": "adamw",
+   "quote": "weight decay coefficient (default: 1e-2)",
+   "in": [
+    "`AdamW(weight_decay=...)` (default 0.01)"
+   ]
+  },
+  {
+   "claim": "Adam weight_decay is L2; decoupled = AdamW",
+   "source": "adam",
+   "quote": "weight decay (L2 penalty) (default: 0) decoupled_weight_decay ( bool , optional ) – if True, this optimizer is equivalent to AdamW",
+   "in": [
+    "Adam with decoupled_weight_decay=True is equivalent",
+    "Adam's weight_decay is an L2 penalty"
+   ]
+  },
+  {
+   "claim": "Conv1d input (N, C_in, L)",
+   "source": "conv1d",
+   "quote": "Input: ( N , C i n , L i n )",
+   "in": [
+    "Conv1d takes (N, C_in, L_in)"
+   ]
+  },
+  {
+   "claim": "Embedding padding_idx gets no gradient",
+   "source": "embedding",
+   "quote": "If specified, the entries at padding_idx do not contribute to the gradient; therefore, the embedding vector at padding_idx is not updated during training",
+   "in": [
+    "Entries at padding_idx don't contribute to the gradient, so that vector isn't updated"
+   ]
+  },
+  {
+   "claim": "HGB native missing values",
+   "source": "sk_hgb",
+   "quote": "This estimator has native support for missing values (NaNs)",
+   "in": [
+    "The docs say it has native support for missing values"
+   ]
+  },
+  {
+   "claim": "AP summarizes PR curve as weighted mean of precisions",
+   "source": "sk_ap",
+   "quote": "AP summarizes a precision-recall curve as the weighted mean of precisions",
+   "in": [
+    "PR-AUC (average precision)"
+   ]
+  },
+  {
+   "claim": "Balanced accuracy = macro-average of recall, avoids inflation",
+   "source": "sk_eval",
+   "quote": "which avoids inflated performance estimates on imbalanced datasets. It is the macro-average of recall",
+   "in": [
+    "Balanced accuracy averages per-class recall"
+   ]
+  },
+  {
+   "claim": "TimeSeriesSplit: first k folds train, k+1 test",
+   "source": "sk_tss",
+   "quote": "In the k-th split, it returns the first k folds as the train set and the (k+1)-th fold as the test set",
+   "in": [
+    "Each split trains on the first k folds and tests on the (k+1)-th"
+   ]
+  },
+  {
+   "claim": "TimeSeriesSplit avoids training on the future",
+   "source": "sk_tss",
+   "quote": "as they would lead to training on future data and evaluating on past data",
+   "in": [
+    "so the model is never evaluated on the past after training on the future"
+   ]
+  },
+  {
+   "claim": "Temperature scaling = softmax(z/T)",
+   "source": "sk_calib",
+   "quote": "produces class probabilities by modifying the softmax function with a temperature parameter",
+   "in": [
+    "softmax(z / T) with one T > 0 keeps the argmax"
+   ]
+  },
+  {
+   "claim": "Temperature doesn't move the argmax",
+   "source": "sk_calib",
+   "quote": "affect the location of the maximum in the softmax output",
+   "in": [
+    "Dividing all logits by the same `T` doesn't move the maximum"
    ]
   }
  ]

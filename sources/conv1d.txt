@@ -1,0 +1,730 @@
+# https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv1d.html fetched 2026-12-17
+Conv1d — PyTorch 2.15 documentation
+Skip to main content
+Back to top
+Ctrl + K
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Section Navigation
+C++
+Python API
+torch
+Aliases in torch.nn
+torch.nn
+Buffer
+Parameter
+UninitializedParameter
+UninitializedBuffer
+Module
+Sequential
+ModuleList
+ModuleDict
+ParameterList
+ParameterDict
+torch.nn.modules.module.register_module_forward_pre_hook
+torch.nn.modules.module.register_module_forward_hook
+torch.nn.modules.module.register_module_backward_hook
+torch.nn.modules.module.register_module_full_backward_pre_hook
+torch.nn.modules.module.register_module_full_backward_hook
+torch.nn.modules.module.register_module_buffer_registration_hook
+torch.nn.modules.module.register_module_module_registration_hook
+torch.nn.modules.module.register_module_parameter_registration_hook
+Conv1d
+Conv2d
+Conv3d
+ConvTranspose1d
+ConvTranspose2d
+ConvTranspose3d
+LazyConv1d
+LazyConv2d
+LazyConv3d
+LazyConvTranspose1d
+LazyConvTranspose2d
+LazyConvTranspose3d
+Unfold
+Fold
+MaxPool1d
+MaxPool2d
+MaxPool3d
+MaxUnpool1d
+MaxUnpool2d
+MaxUnpool3d
+AvgPool1d
+AvgPool2d
+AvgPool3d
+FractionalMaxPool2d
+FractionalMaxPool3d
+LPPool1d
+LPPool2d
+LPPool3d
+AdaptiveMaxPool1d
+AdaptiveMaxPool2d
+AdaptiveMaxPool3d
+AdaptiveAvgPool1d
+AdaptiveAvgPool2d
+AdaptiveAvgPool3d
+ReflectionPad1d
+ReflectionPad2d
+ReflectionPad3d
+ReplicationPad1d
+ReplicationPad2d
+ReplicationPad3d
+ZeroPad1d
+ZeroPad2d
+ZeroPad3d
+ConstantPad1d
+ConstantPad2d
+ConstantPad3d
+CircularPad1d
+CircularPad2d
+CircularPad3d
+ELU
+Hardshrink
+Hardsigmoid
+Hardtanh
+Hardswish
+LeakyReLU
+LogSigmoid
+MultiheadAttention
+PReLU
+ReLU
+ReLU6
+RReLU
+SELU
+CELU
+GELU
+Sigmoid
+SiLU
+Mish
+Softplus
+Softshrink
+Softsign
+Tanh
+Tanhshrink
+Threshold
+GLU
+Softmin
+Softmax
+Softmax2d
+LogSoftmax
+AdaptiveLogSoftmaxWithLoss
+BatchNorm1d
+BatchNorm2d
+BatchNorm3d
+LazyBatchNorm1d
+LazyBatchNorm2d
+LazyBatchNorm3d
+GroupNorm
+SyncBatchNorm
+InstanceNorm1d
+InstanceNorm2d
+InstanceNorm3d
+LazyInstanceNorm1d
+LazyInstanceNorm2d
+LazyInstanceNorm3d
+LayerNorm
+LocalResponseNorm
+RMSNorm
+RNNBase
+RNN
+LSTM
+GRU
+RNNCell
+LSTMCell
+GRUCell
+Transformer
+TransformerEncoder
+TransformerDecoder
+TransformerEncoderLayer
+TransformerDecoderLayer
+Identity
+Linear
+Bilinear
+LazyLinear
+Dropout
+Dropout1d
+Dropout2d
+Dropout3d
+AlphaDropout
+FeatureAlphaDropout
+Embedding
+EmbeddingBag
+CosineSimilarity
+PairwiseDistance
+L1Loss
+MSELoss
+CrossEntropyLoss
+LinearCrossEntropyLoss
+LinearCrossEntropyOptions
+CTCLoss
+NLLLoss
+PoissonNLLLoss
+GaussianNLLLoss
+KLDivLoss
+BCELoss
+BCEWithLogitsLoss
+MarginRankingLoss
+HingeEmbeddingLoss
+MultiLabelMarginLoss
+HuberLoss
+SmoothL1Loss
+SoftMarginLoss
+MultiLabelSoftMarginLoss
+CosineEmbeddingLoss
+MultiMarginLoss
+TripletMarginLoss
+TripletMarginWithDistanceLoss
+PixelShuffle
+PixelUnshuffle
+Upsample
+UpsamplingNearest2d
+UpsamplingBilinear2d
+ChannelShuffle
+DataParallel
+DistributedDataParallel
+torch.nn.utils.clip_grad_norm_
+torch.nn.utils.clip_grad_norm
+torch.nn.utils.clip_grad_value_
+torch.nn.utils.get_total_norm
+torch.nn.utils.clip_grads_with_norm_
+torch.nn.utils.parameters_to_vector
+torch.nn.utils.vector_to_parameters
+torch.nn.utils.fuse_conv_bn_eval
+torch.nn.utils.fuse_conv_bn_weights
+torch.nn.utils.fuse_linear_bn_eval
+torch.nn.utils.fuse_linear_bn_weights
+torch.nn.utils.convert_conv2d_weight_memory_format
+torch.nn.utils.convert_conv3d_weight_memory_format
+torch.nn.utils.weight_norm
+torch.nn.utils.remove_weight_norm
+torch.nn.utils.spectral_norm
+torch.nn.utils.remove_spectral_norm
+torch.nn.utils.skip_init
+BasePruningMethod
+PruningContainer
+Identity
+RandomUnstructured
+L1Unstructured
+RandomStructured
+LnStructured
+CustomFromMask
+torch.nn.utils.prune.identity
+torch.nn.utils.prune.random_unstructured
+torch.nn.utils.prune.l1_unstructured
+torch.nn.utils.prune.random_structured
+torch.nn.utils.prune.ln_structured
+torch.nn.utils.prune.global_unstructured
+torch.nn.utils.prune.custom_from_mask
+torch.nn.utils.prune.remove
+torch.nn.utils.prune.is_pruned
+torch.nn.utils.parametrizations.orthogonal
+torch.nn.utils.parametrizations.weight_norm
+torch.nn.utils.parametrizations.spectral_norm
+torch.nn.utils.parametrize.register_parametrization
+torch.nn.utils.parametrize.remove_parametrizations
+torch.nn.utils.parametrize.cached
+torch.nn.utils.parametrize.is_parametrized
+torch.nn.utils.parametrize.transfer_parametrizations_and_params
+torch.nn.utils.parametrize.type_before_parametrizations
+ParametrizationList
+torch.nn.utils.stateless.functional_call
+PackedSequence
+torch.nn.utils.rnn.pack_padded_sequence
+torch.nn.utils.rnn.pad_packed_sequence
+torch.nn.utils.rnn.pad_sequence
+torch.nn.utils.rnn.pack_sequence
+torch.nn.utils.rnn.unpack_sequence
+torch.nn.utils.rnn.unpad_sequence
+torch.nn.utils.rnn.invert_permutation
+torch.nn.parameter.is_lazy
+torch.nn.factory_kwargs
+Flatten
+Unflatten
+LazyModuleMixin
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+torch.amp
+torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+torch.cuda.memory
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+torch.distributed
+torch.distributed.tensor
+torch.distributed.algorithms.join
+torch.distributed.elastic
+torch.distributed.fsdp
+torch.distributed.fsdp.fully_shard
+torch.distributed.tensor.parallel
+torch.distributed.optim
+torch.distributed.pipelining
+torch.distributed._symmetric_memory
+torch.distributed.checkpoint
+torch.distributions
+torch.compiler
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.__config__
+torch.__future__
+torch._logging
+Torch Environment Variables
+Reference API
+torch.nn
+Conv1d
+Rate this Page
+★
+★
+★
+★
+★
+§ Conv1d #
+§
+class torch.nn. Conv1d ( in_channels , out_channels , kernel_size , stride = 1 , padding = 0 , dilation = 1 , groups = 1 , bias = True , padding_mode = 'zeros' , device = None , dtype = None ) [source] #
+Applies a 1D convolution over an input signal composed of several input
+planes.
+In the simplest case, the output value of the layer with input size
+( N , C in , L ) (N, C_{\text{in}}, L) ( N , C in ​ , L ) and output ( N , C out , L out ) (N, C_{\text{out}}, L_{\text{out}}) ( N , C out ​ , L out ​ ) can be
+precisely described as:
+out ( N i , C out j ) = bias ( C out j ) + ∑ k = 0 C i n − 1 weight ( C out j , k ) ⋆ input ( N i , k ) \text{out}(N_i, C_{\text{out}_j}) = \text{bias}(C_{\text{out}_j}) +
+\sum_{k = 0}^{C_{in} - 1} \text{weight}(C_{\text{out}_j}, k)
+\star \text{input}(N_i, k)
+out ( N i ​ , C out j ​ ​ ) = bias ( C out j ​ ​ ) + k = 0 ∑ C in ​ − 1 ​ weight ( C out j ​ ​ , k ) ⋆ input ( N i ​ , k ) where ⋆ \star ⋆ is the valid cross-correlation operator,
+N N N is a batch size, C C C denotes a number of channels,
+L L L is a length of signal sequence.
+This module supports TensorFloat32 .
+On certain ROCm devices, when using float16 inputs this module will use different precision for backward.
+stride controls the stride for the cross-correlation, a single
+number or a one-element tuple.
+padding controls the amount of padding applied to the input. It
+can be either a string {‘valid’, ‘same’} or a tuple of ints giving the
+amount of implicit padding applied on both sides.
+dilation controls the spacing between the kernel points; also
+known as the à trous algorithm. It is harder to describe, but this link
+has a nice visualization of what dilation does.
+groups controls the connections between inputs and outputs.
+in_channels and out_channels must both be divisible by
+groups . For example,
+At groups=1, all inputs are convolved to all outputs.
+At groups=2, the operation becomes equivalent to having two conv
+layers side by side, each seeing half the input channels
+and producing half the output channels, and both subsequently
+concatenated.
+At groups= in_channels , each input channel is convolved with
+its own set of filters (of size
+out_channels in_channels \frac{\text{out\_channels}}{\text{in\_channels}} in_channels out_channels ​ ).
+Note
+When groups == in_channels and out_channels == K * in_channels ,
+where K is a positive integer, this operation is also known as a “depthwise convolution”.
+In other words, for an input of size ( N , C i n , L i n ) (N, C_{in}, L_{in}) ( N , C in ​ , L in ​ ) ,
+a depthwise convolution with a depthwise multiplier K can be performed with the arguments
+( C in = C in , C out = C in × K , . . . , groups = C in ) (C_\text{in}=C_\text{in}, C_\text{out}=C_\text{in} \times \text{K}, ..., \text{groups}=C_\text{in}) ( C in ​ = C in ​ , C out ​ = C in ​ × K , ... , groups = C in ​ ) .
+Note
+In some circumstances when given tensors on a CUDA device and using CuDNN, this operator may select a nondeterministic algorithm to increase performance. If this is undesirable, you can try to make the operation deterministic (potentially at a performance cost) by setting torch.backends.cudnn.deterministic = True . See Reproducibility for more information.
+Note
+padding='valid' is the same as no padding. padding='same' pads
+the input so the output has the shape as the input. However, this mode
+doesn’t support any stride values other than 1.
+Note
+This module supports complex data types i.e. complex32, complex64, complex128 .
+§ Parameters :
+in_channels ( int ) – Number of channels in the input image
+out_channels ( int ) – Number of channels produced by the convolution
+kernel_size ( int or tuple ) – Size of the convolving kernel
+stride ( int or tuple , optional ) – Stride of the convolution. Default: 1
+padding ( int , tuple or str , optional ) – Padding added to both sides of
+the input. Default: 0
+dilation ( int or tuple , optional ) – Spacing between kernel
+elements. Default: 1
+groups ( int , optional ) – Number of blocked connections from input
+channels to output channels. Default: 1
+bias ( bool , optional ) – If True , adds a learnable bias to the
+output. Default: True
+padding_mode ( str , optional ) – 'zeros' , 'reflect' ,
+'replicate' or 'circular' . Default: 'zeros'
+§ Shape:
+Input: ( N , C i n , L i n ) (N, C_{in}, L_{in}) ( N , C in ​ , L in ​ ) or ( C i n , L i n ) (C_{in}, L_{in}) ( C in ​ , L in ​ )
+Output: ( N , C o u t , L o u t ) (N, C_{out}, L_{out}) ( N , C o u t ​ , L o u t ​ ) or ( C o u t , L o u t ) (C_{out}, L_{out}) ( C o u t ​ , L o u t ​ ) , where
+L o u t = ⌊ L i n + 2 × padding − dilation × ( kernel_size − 1 ) − 1 stride + 1 ⌋ L_{out} = \left\lfloor\frac{L_{in} + 2 \times \text{padding} - \text{dilation}
+\times (\text{kernel\_size} - 1) - 1}{\text{stride}} + 1\right\rfloor
+L o u t ​ = ⌊ stride L in ​ + 2 × padding − dilation × ( kernel_size − 1 ) − 1 ​ + 1 ⌋
+§ Variables :
+weight ( Tensor ) – the learnable weights of the module of shape
+( out_channels , in_channels groups , kernel_size ) (\text{out\_channels},
+\frac{\text{in\_channels}}{\text{groups}}, \text{kernel\_size}) ( out_channels , groups in_channels ​ , kernel_size ) .
+The values of these weights are sampled from
+U ( − k , k ) \mathcal{U}(-\sqrt{k}, \sqrt{k}) U ( − k ​ , k ​ ) where
+k = g r o u p s C in ∗ kernel_size k = \frac{groups}{C_\text{in} * \text{kernel\_size}} k = C in ​ ∗ kernel_size g ro u p s ​
+bias ( Tensor ) – the learnable bias of the module of shape
+(out_channels). If bias is True , then the values of these weights are
+sampled from U ( − k , k ) \mathcal{U}(-\sqrt{k}, \sqrt{k}) U ( − k ​ , k ​ ) where
+k = g r o u p s C in ∗ kernel_size k = \frac{groups}{C_\text{in} * \text{kernel\_size}} k = C in ​ ∗ kernel_size g ro u p s ​
+Examples:
+>>> m = nn . Conv1d ( 16 , 33 , 3 , stride = 2 )
+>>> input = torch . randn ( 20 , 16 , 50 )
+>>> output = m ( input )
+Rate this Page
+★
+★
+★
+★
+★
+Send Feedback
+previous
+torch.nn.modules.module.register_module_parameter_registration_hook
+next
+Conv2d
+Built with the PyData Sphinx Theme 0.15.4.
+previous
+torch.nn.modules.module.register_module_parameter_registration_hook
+next
+Conv2d
+On this page
+Conv1d
+Show Source
+PyTorch Libraries
+ExecuTorch
+Helion
+torchao
+kineto
+torchtitan
+TorchRL
+torchvision
+torchaudio
+tensordict
+PyTorch on XLA Devices
+so the DOM is not blocked -->
+§ Docs
+Access comprehensive developer documentation for PyTorch
+View Docs
+§ Tutorials
+Get in-depth tutorials for beginners and advanced developers
+View Tutorials
+§ Resources
+Find development resources and get your questions answered
+View Resources
+Stay in touch for updates, event info, and
+the latest news
+By submitting this form, I consent to receive marketing emails from the LF and its
+projects regarding their events, training, research, developments, and related announcements. I understand that
+I can unsubscribe at any time using the links in the footers of the emails I receive. Privacy Policy .
+© PyTorch. Copyright © The Linux Foundation®. All rights reserved. The Linux Foundation has registered
+trademarks and uses trademarks. For more information, including terms of use, privacy policy, and trademark
+usage, please see our Policies page. Trademark Usage . Privacy Policy .
+To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. As the current maintainers of this site, Facebook’s Cookies Policy applies. Learn more, including about available controls: Cookies Policy .
+© Copyright PyTorch Contributors.
+Created using Sphinx 7.2.6.
+Built with the PyData Sphinx Theme 0.15.4.

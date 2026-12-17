@@ -1,6 +1,6 @@
 {
  "title": "PyTorch sprint trainer",
- "description": "A study trainer for the PyTorch Starter pocket course: short illustrated lessons from tensors to LLM fine-tuning and serving, 10-question sprints with explanations, spaced review, cheat sheets and a timed mixed exam.",
+ "description": "A study trainer for the PyTorch Starter pocket course: short illustrated lessons from tensors to tabular data, evaluation, LLM fine-tuning and serving, 10-question sprints with explanations, spaced review, cheat sheets and a timed mixed exam.",
  "storage_key": "pytorch-sprint-trainer-v1",
  "exam": {
   "questions": 30,
@@ -12,19 +12,23 @@
  "domains": {
   "found": {
    "name": "Foundations",
-   "weight": 30
+   "weight": 25
   },
   "train": {
    "name": "Training",
-   "weight": 30
+   "weight": 25
+  },
+  "classic": {
+   "name": "Tables, evaluation & tuning",
+   "weight": 20
   },
   "llm": {
    "name": "Transformers & LLMs",
-   "weight": 20
+   "weight": 15
   },
   "scale": {
    "name": "Scale & deploy",
-   "weight": 20
+   "weight": 15
   }
  },
  "topics": {
@@ -59,6 +63,18 @@
   "debug": {
    "name": "Debugging",
    "domain": "train"
+  },
+  "tabular": {
+   "name": "Tabular & time series",
+   "domain": "classic"
+  },
+  "evaluation": {
+   "name": "Evaluation & metrics",
+   "domain": "classic"
+  },
+  "recipes": {
+   "name": "Making training work",
+   "domain": "classic"
   },
   "transformers": {
    "name": "Transformers from scratch",
@@ -188,6 +204,30 @@
    "KV cache grows with batch × context and caps concurrency.",
    "Engines: continuous batching, PagedAttention, prefix caching, chunked prefill, speculative decoding.",
    "vLLM: OpenAI API, <code>--lora-modules name=path</code>, <code>--max-model-len</code>, <code>/metrics</code>; track p99 TTFT/TPOT."
+  ],
+  "tabular": [
+   "Split first; fit scalers, medians and vocabularies on <b>train only</b>. Reserve id 0 for unknown categories.",
+   "One <code>nn.Embedding(n+1, min(32, (n+1)//2))</code> per categorical column, concat with standardized numerics, MLP.",
+   "Baseline on tables: gradient-boosted trees (<code>HistGradientBoostingClassifier</code>, XGBoost, LightGBM).",
+   "Time series: windows L → H, split by time (<code>TimeSeriesSplit</code>), beat seasonal naive and <code>Linear(L, H)</code>.",
+   "<code>Conv1d</code>: <code>(N, C, L)</code>. <code>LSTM(batch_first=True)</code>: <code>(B, T, F)</code>, but <code>h_n</code> is <code>(layers, B, H)</code>.",
+   "<code>pack_padded_sequence(x, lengths, batch_first=True, enforce_sorted=False)</code>; clip RNN gradients."
+  ],
+  "evaluation": [
+   "Train fits, validation chooses (HPs, threshold, T), test reports <b>once</b>.",
+   "Imbalance: accuracy misleads; use precision, recall, F1, PR-AUC (baseline = positive rate), balanced accuracy.",
+   "CV: <code>StratifiedKFold</code>, <code>GroupKFold</code> for grouped rows, <code>TimeSeriesSplit</code>; refit preprocessing per fold.",
+   "Pick the threshold on validation. <code>pos_weight</code> / resampling raise recall but inflate probabilities.",
+   "Temperature scaling: fit one T on val logits (NLL); <code>softmax(z/T)</code>; accuracy unchanged. ECE = confidence vs accuracy gap.",
+   "Accumulate predictions over the set before computing F1/AUC (<code>torchmetrics</code>); report spread over seeds/folds."
+  ],
+  "recipes": [
+   "Train bad + val bad = underfit (or bug). Train good + val bad = overfit.",
+   "Default <code>Linear</code> init U(±1/√fan_in); Kaiming for ReLU, Xavier for tanh; norm layers + residuals make init less critical.",
+   "BatchNorm: batch stats in train, running estimates in eval. LayerNorm/GroupNorm: same in both; GroupNorm for tiny batches.",
+   "<code>AdamW</code> decouples weight decay; <code>Adam(weight_decay=)</code> is L2. Dropout, <code>label_smoothing=0.1</code>, augmentation.",
+   "LR range test: exponential sweep, start ~10× below the loss minimum. Bigger batch → raise the LR (SGD ≈ linear).",
+   "Random search on log scales, chosen on validation; Optuna for TPE + pruning; compare over seeds."
   ]
  },
  "footer_html": "All questions are original, written from the <a href=\"https://github.com/pilillo/pytorch-sprint-trainer\">PyTorch Starter</a> chapters and checked against the official PyTorch, Hugging Face and vLLM docs. Not affiliated with PyTorch, the Linux Foundation, Hugging Face or vLLM.",
@@ -2550,6 +2590,652 @@
     "Only the first layers are loaded, and the rest are skipped"
    ],
    "device_map=\"auto\" fills the GPUs first, then CPU RAM (then disk). It runs, but offloaded layers are slow. Quantization is a separate, explicit choice."
+  ],
+  [
+   "tabular",
+   "You standardize every numeric column with the mean and std of the whole dataset, then split into train and test. What's wrong?",
+   [
+    "Test rows shaped the preprocessing: leakage",
+    "Nothing, as long as the split is stratified",
+    "Standardizing is only needed on the test set",
+    "The std should come from the test set instead"
+   ],
+   "Split first, then fit scalers, medians and vocabularies on train only and apply them unchanged to val and test. Fitting on everything lets test information shape training."
+  ],
+  [
+   "tabular",
+   "A categorical column has a value at test time that never appeared in training. How should the pipeline handle it?",
+   [
+    "Map it to a reserved id (e.g. 0 = unknown)",
+    "Add it to the vocabulary at test time",
+    "Drop every test row that contains it",
+    "Give it the id of the most frequent value"
+   ],
+   "Reserve an id for unknown/missing values when you build the train vocabulary. Growing the vocabulary at test time would index past the embedding table."
+  ],
+  [
+   "tabular",
+   "A column `zip_code` has 30,000 distinct values. Which encoding fits a neural net best?",
+   [
+    "An nn.Embedding with a small dimension",
+    "One-hot encoding with 30,000 columns",
+    "The raw zip code as a numeric feature",
+    "Drop the column; nets can't use it"
+   ],
+   "Embeddings stay small and learn similarities between values. One-hot is huge and sparse; using the code as a number invents a meaningless order."
+  ],
+  [
+   "tabular",
+   "On a 50k-row table with mixed numeric and categorical columns, which baseline should you fit before training an MLP?",
+   [
+    "Gradient-boosted trees (HistGradientBoosting)",
+    "A transformer pretrained on a large text corpus",
+    "A k-nearest-neighbours model on the raw columns",
+    "None: an MLP is the strongest tabular baseline"
+   ],
+   "Gradient-boosted trees are the standard strong baseline on tables: they need no scaling and handle missing values and categoricals natively. They often match or beat an MLP."
+  ],
+  [
+   "tabular",
+   "Which statement about scikit-learn's HistGradientBoostingClassifier is true?",
+   [
+    "It handles missing values (NaN) natively",
+    "It needs every feature standardized first",
+    "It accepts only one-hot categorical inputs",
+    "It raises an error on any NaN in the input"
+   ],
+   "The docs say it has native support for missing values and for categorical features; tree splits don't care about feature scale."
+  ],
+  [
+   "tabular",
+   "What does `nn.Embedding(10, 3, padding_idx=0)` change for id 0?",
+   [
+    "Its vector gets no gradient and stays fixed",
+    "Id 0 raises an error during the forward pass",
+    "Its vector is re-initialized at every step",
+    "Id 0 is skipped and the batch shrinks by one"
+   ],
+   "Entries at padding_idx don't contribute to the gradient, so that vector isn't updated (zeros by default). Useful for padding or 'unknown' ids."
+  ],
+  [
+   "tabular",
+   "A tabular model returns logits of shape (B, 1) and the target has shape (B,). Which two fixes make the loss correct? (Choose two)",
+   [
+    "Return `logits.squeeze(-1)` from the model",
+    "Reshape the target with `target.unsqueeze(-1)`",
+    "Switch from BCEWithLogitsLoss to MSELoss",
+    "Wrap the loss call in torch.no_grad()",
+    "Cast the logits to int64 before the loss call"
+   ],
+   "The shapes must match exactly; (B, 1) vs (B,) broadcasts to (B, B) in elementwise losses. Squeezing the output or unsqueezing the target both work.",
+   2
+  ],
+  [
+   "tabular",
+   "A forecasting model is evaluated with a random 80/20 split of all windows from one series. It scores far better than in production. Why?",
+   [
+    "Training windows overlapped the test period",
+    "Random splits always underestimate test error",
+    "Windows must be shuffled after the split, not before",
+    "The test set is too small to give a reliable score"
+   ],
+   "Time series must be split by time: train on the past, test on the future. Random splits leak neighbouring and future values into training."
+  ],
+  [
+   "tabular",
+   "What does scikit-learn's `TimeSeriesSplit` do in each split?",
+   [
+    "Trains on earlier folds, tests on the next one",
+    "Shuffles the rows, then keeps class proportions",
+    "Tests on earlier data and trains on later data",
+    "Holds out one random day per fold for testing"
+   ],
+   "Each split trains on the first k folds and tests on the (k+1)-th, so the model is never evaluated on the past after training on the future."
+  ],
+  [
+   "tabular",
+   "Which baseline should an hourly demand forecast beat first?",
+   [
+    "Seasonal naive: same hour, previous day or week",
+    "A 12-layer transformer trained on the same data",
+    "The global mean of the whole series, test included",
+    "Random predictions drawn from the training range"
+   ],
+   "Seasonal naive costs nothing and captures daily/weekly patterns; a model that can't beat it isn't forecasting. The global mean including test also leaks."
+  ],
+  [
+   "tabular",
+   "An LSTM is built with `batch_first=True` and input of shape (32, 168, 1). What is the shape of `h_n` for a 2-layer, 64-unit LSTM?",
+   [
+    "(2, 32, 64)",
+    "(32, 2, 64)",
+    "(32, 168, 64)",
+    "(32, 64)"
+   ],
+   "batch_first applies to input and output only, not to the hidden and cell states: h_n is (num_layers, batch, hidden). `output` would be (32, 168, 64)."
+  ],
+  [
+   "tabular",
+   "Which tensor layout does `nn.Conv1d` expect for a batch of time series?",
+   [
+    "(N, C, L): channels before time",
+    "(N, L, C): time before channels",
+    "(L, N, C): time first, like RNNs",
+    "(N, L): channels are not allowed"
+   ],
+   "Conv1d takes (N, C_in, L_in), like images with channels first. A univariate series (B, T) becomes `x.unsqueeze(1)`."
+  ],
+  [
+   "tabular",
+   "Why use `pack_padded_sequence` before an RNN on a padded batch of variable-length sequences?",
+   [
+    "So each sequence stops at its real length",
+    "So padding gets a learned embedding",
+    "So the batch can run on the CPU",
+    "So all sequences become the longest one"
+   ],
+   "Packing tells the RNN each sequence's length. Without it, shorter sequences keep running through their padding and their final hidden state is wrong."
+  ],
+  [
+   "tabular",
+   "`pack_padded_sequence(x, lengths, batch_first=True)` raises an error about sorted lengths. Which fix needs no manual sorting?",
+   [
+    "Pass enforce_sorted=False",
+    "Pass batch_first=False",
+    "Pad with -100 instead of 0",
+    "Convert lengths to float"
+   ],
+   "enforce_sorted defaults to True, which requires lengths in decreasing order. enforce_sorted=False sorts internally (True is only needed for ONNX export)."
+  ],
+  [
+   "tabular",
+   "Why clip gradients when training an LSTM?",
+   [
+    "RNNs are prone to exploding gradients",
+    "Clipping makes the hidden state smaller",
+    "LSTMs can't use an optimizer otherwise",
+    "Clipping is required for packed sequences"
+   ],
+   "Backpropagation through many time steps multiplies Jacobians, which can blow gradients up. `clip_grad_norm_` caps the update size."
+  ],
+  [
+   "tabular",
+   "Why do many forecasters predict all H future steps at once instead of one step at a time fed back in?",
+   [
+    "Errors don't compound through fed-back predictions",
+    "One-step models can't be trained with an MSE loss",
+    "Predicting one step at a time needs a large GPU",
+    "Direct models need no input window at all"
+   ],
+   "Recursive forecasting feeds its own (imperfect) predictions back as inputs, so errors accumulate. Direct multi-output models avoid that."
+  ],
+  [
+   "tabular",
+   "Where should you compute the mean and std used to normalize a time series for training?",
+   [
+    "On the training period only",
+    "On the whole series, train and test",
+    "On the test period only",
+    "On each window separately, at test time only"
+   ],
+   "Same rule as for tables: statistics from the past (train) only, then apply them to val and test."
+  ],
+  [
+   "tabular",
+   "Your training windows come only from the training period. Is it a problem to shuffle them inside the DataLoader?",
+   [
+    "No: shuffling inside the training period is fine",
+    "Yes: windows must always stay in time order",
+    "Yes: shuffling leaks test values into training",
+    "No, but only if the model is an LSTM"
+   ],
+   "The time split is what prevents leakage. Within training, shuffled mini-batches are fine and usually help."
+  ],
+  [
+   "tabular",
+   "Which two are reasons to prefer a neural net over gradient-boosted trees for a table? (Choose two)",
+   [
+    "Inputs mix the table with text or images",
+    "You want embeddings to reuse elsewhere",
+    "The table has 5,000 rows and 20 columns",
+    "Some columns have missing values",
+    "You need a model with no tuning at all"
+   ],
+   "Neural nets shine with multimodal inputs, very large data and reusable embeddings. Small tables and missing values are where trees are strongest.",
+   2
+  ],
+  [
+   "evaluation",
+   "With 5% positives, a model predicts 'negative' for every sample. What accuracy and recall does it get?",
+   [
+    "95% accuracy, 0% recall",
+    "50% accuracy, 50% recall",
+    "5% accuracy, 100% recall",
+    "95% accuracy, 95% recall"
+   ],
+   "Accuracy rewards the majority class; recall counts found positives, and it finds none. That's why accuracy misleads on imbalance."
+  ],
+  [
+   "evaluation",
+   "Which is each split's job?",
+   [
+    "Train fits, validation chooses, test reports once",
+    "Train fits, test chooses, validation reports",
+    "Train and test fit, validation reports at the end",
+    "All three are pooled and resampled each epoch"
+   ],
+   "Decisions (hyperparameters, threshold, early stopping) use validation. Every decision taken on test makes its score optimistic."
+  ],
+  [
+   "evaluation",
+   "You pick the decision threshold that maximizes F1 on the test set and report that F1. What's the problem?",
+   [
+    "The F1 is optimistic: the threshold was tuned on test",
+    "Nothing: thresholds aren't hyperparameters at all",
+    "F1 can't be computed at thresholds other than 0.5",
+    "The threshold should maximize accuracy instead of F1"
+   ],
+   "A threshold is a choice like any hyperparameter: pick it on validation, then evaluate it once on test."
+  ],
+  [
+   "evaluation",
+   "For a fraud model with 0.5% positives, which threshold-free metric is most informative?",
+   [
+    "PR-AUC (average precision)",
+    "ROC-AUC (area under ROC)",
+    "Accuracy at a 0.5 threshold",
+    "Mean squared error of scores"
+   ],
+   "PR-AUC focuses on the positives and its baseline is the positive rate. ROC-AUC can look high when negatives vastly outnumber positives; accuracy isn't threshold-free."
+  ],
+  [
+   "evaluation",
+   "What is the PR-AUC (average precision) of a random classifier on data with 2% positives?",
+   [
+    "About 0.02",
+    "About 0.5",
+    "About 0.98",
+    "Exactly 0"
+   ],
+   "Random scores give precision equal to the positive rate at every recall, so AP ≈ 0.02. ROC-AUC's random baseline is 0.5."
+  ],
+  [
+   "evaluation",
+   "You compute F1 on each validation batch and average the results. What's wrong?",
+   [
+    "Per-batch F1s don't average to the set's F1",
+    "F1 can only be computed on the training set",
+    "Nothing: F1 is linear, so averaging is exact",
+    "Batches must be shuffled before computing F1"
+   ],
+   "F1, AUC and precision aren't averages of per-sample values. Accumulate predictions over the set, then compute (torchmetrics does this, also across DDP ranks)."
+  ],
+  [
+   "evaluation",
+   "A medical dataset has several scans per patient. Which cross-validation keeps one patient's scans in a single fold?",
+   [
+    "GroupKFold",
+    "StratifiedKFold",
+    "KFold with shuffle=True",
+    "TimeSeriesSplit"
+   ],
+   "Rows of the same group are not independent; GroupKFold keeps each group on one side, so the model isn't evaluated on patients it trained on."
+  ],
+  [
+   "evaluation",
+   "Why refit the scaler inside each fold of cross-validation?",
+   [
+    "So the held-out fold can't shape preprocessing",
+    "So every fold gets exactly the same scaler values",
+    "Because a fitted scaler can't be reused across folds",
+    "To make the folds run faster when run in parallel"
+   ],
+   "Fitting preprocessing once on all data before CV leaks each held-out fold into its own training. A pipeline fit per fold avoids it."
+  ],
+  [
+   "evaluation",
+   "Which metric is the macro-average of recall over classes, and avoids inflated scores on imbalanced data?",
+   [
+    "Balanced accuracy",
+    "Micro-averaged precision",
+    "Plain accuracy",
+    "Log-loss"
+   ],
+   "Balanced accuracy averages per-class recall, so the always-majority classifier scores 1/C instead of the majority share."
+  ],
+  [
+   "evaluation",
+   "You train with `BCEWithLogitsLoss(pos_weight=19)` on 5% positives. Recall at 0.5 rises. What happens to the predicted probabilities?",
+   [
+    "They are inflated above the true positive rate",
+    "They become perfectly calibrated as a side effect",
+    "They are unchanged; only the recall at 0.5 moves",
+    "They collapse to exactly 0 or 1 for every sample"
+   ],
+   "Weighting positives pushes their scores up, so the probabilities no longer match frequencies. Often a plain model with a tuned threshold gets similar recall without that."
+  ],
+  [
+   "evaluation",
+   "What does temperature scaling change?",
+   [
+    "The probabilities, not the predicted classes",
+    "The predicted classes, not the probabilities",
+    "Both the classes and the accuracy",
+    "The model's weights in the last layer"
+   ],
+   "softmax(z / T) with one T > 0 keeps the argmax, so accuracy is unchanged while confidence is softened (T > 1) or sharpened (T < 1)."
+  ],
+  [
+   "evaluation",
+   "On which data should the temperature T be fitted?",
+   [
+    "Validation logits, by minimizing NLL",
+    "Training logits, by maximizing accuracy",
+    "Test logits, by minimizing ECE",
+    "Any data: T has no effect on metrics"
+   ],
+   "The model is most overconfident on its own training data, and test must stay untouched. Fit T on validation by NLL."
+  ],
+  [
+   "evaluation",
+   "An overfit classifier has mean confidence 0.97 and accuracy 0.82. After temperature scaling, what do you expect?",
+   [
+    "T > 1, lower confidence, same accuracy",
+    "T < 1, higher confidence, same accuracy",
+    "T > 1, lower confidence, higher accuracy",
+    "T = 1, because accuracy can't change"
+   ],
+   "Overconfidence means probabilities need softening, which needs T > 1. The argmax doesn't move, so accuracy stays at 0.82."
+  ],
+  [
+   "evaluation",
+   "Logits are computed under `torch.inference_mode()`, then used to fit a temperature with LBFGS. Backward fails with 'Inference tensors cannot be saved for backward'. Fix?",
+   [
+    "Compute the logits under torch.no_grad() instead",
+    "Call `.requires_grad_()` on the logits before fitting",
+    "Use SGD instead of LBFGS for fitting the temperature",
+    "Move the logits to the CPU before fitting the temperature"
+   ],
+   "Inference-mode tensors can't be used in later autograd computations. no_grad tensors can, and no graph back into the model is built either way."
+  ],
+  [
+   "evaluation",
+   "What does ECE (expected calibration error) measure?",
+   [
+    "Gap between confidence and accuracy per bin",
+    "Share of samples that are misclassified",
+    "Average distance between logits and labels",
+    "Difference between train and test accuracy"
+   ],
+   "Predictions are binned by confidence; ECE averages |confidence − accuracy| over bins, weighted by bin size."
+  ],
+  [
+   "evaluation",
+   "A regression target is daily sales, sometimes 0. Why is MAPE a poor choice?",
+   [
+    "It divides by the target, so it explodes near 0",
+    "It ignores the sign of each error, so it's biased",
+    "It can only be used for classification problems",
+    "It is always smaller than MAE, so it looks too good"
+   ],
+   "MAPE is |error| / |target|: near-zero targets make it huge or undefined. MAE or RMSE in the target's units are safer."
+  ],
+  [
+   "evaluation",
+   "Two configs differ by 0.3 points of validation accuracy, from one seed each. What should you do before picking one?",
+   [
+    "Rerun over seeds or folds and compare the spread",
+    "Pick the higher one; 0.3 points is significant",
+    "Evaluate both on the test set and pick the best",
+    "Report the average of both as the final result"
+   ],
+   "Run-to-run noise is often larger than 0.3 points. Compare means over a few seeds or folds; never choose using the test set."
+  ],
+  [
+   "evaluation",
+   "Which two practices make a reported test metric trustworthy? (Choose two)",
+   [
+    "The test set is used once, after all choices",
+    "A naive baseline is reported alongside it",
+    "The threshold is tuned on the test set",
+    "The best of several test runs is reported",
+    "Preprocessing is fit on train + test together"
+   ],
+   "Touch test once, and show what a trivial model scores. Tuning or selecting on test, or fitting preprocessing on it, inflates the number.",
+   2
+  ],
+  [
+   "recipes",
+   "Training accuracy is 99% and validation accuracy 80%. What's the diagnosis and the first kind of fix?",
+   [
+    "Overfitting: more data or regularization",
+    "Underfitting: a bigger model and more epochs",
+    "A bug: the loss function must be wrong here",
+    "Nothing: a gap is normal and can't be reduced"
+   ],
+   "A large train/val gap is overfitting. Regularize or add data; making the model bigger usually widens the gap."
+  ],
+  [
+   "recipes",
+   "Training and validation accuracy are both stuck at 60% on a task where 90% is achievable. What do you try first?",
+   [
+    "Rule out a bug, then add capacity or fix the LR",
+    "Add dropout and a stronger weight decay",
+    "Stop training earlier, at the best epoch",
+    "Use more and stronger data augmentation"
+   ],
+   "Both bad is underfitting (or a bug). Regularization makes underfitting worse; first confirm the model can fit, then add capacity or fix the LR."
+  ],
+  [
+   "recipes",
+   "In a 20-layer ReLU MLP, weights are drawn from N(0, 1). What happens to the activations through depth?",
+   [
+    "They explode layer after layer",
+    "They stay close to unit scale",
+    "They vanish to zero quickly",
+    "They become exactly binary"
+   ],
+   "With std 1 and fan-in 512, each layer multiplies the scale by about √(512/2) ≈ 16. Kaiming init uses std √(2/fan_in) to keep it near 1 through ReLU."
+  ],
+  [
+   "recipes",
+   "Which init is designed for ReLU networks?",
+   [
+    "nn.init.kaiming_normal_(w, nonlinearity=\"relu\")",
+    "nn.init.xavier_uniform_(w), designed for ReLU",
+    "nn.init.zeros_(w) for every weight",
+    "nn.init.normal_(w, 0, 1.0) for every weight"
+   ],
+   "Kaiming (He) init accounts for ReLU zeroing half the inputs (std √(2/fan_in)). Xavier targets tanh/sigmoid; zero init makes all units identical."
+  ],
+  [
+   "recipes",
+   "How does PyTorch initialize `nn.Linear(in_features, out)` weights by default?",
+   [
+    "Uniform in ±√k with k = 1/in_features",
+    "All zeros, to start from a neutral model",
+    "Normal with std 1, independent of size",
+    "Copies of the identity matrix"
+   ],
+   "The docs: weights are initialized from U(−√k, √k), k = 1/in_features. Fine for shallow nets; deep plain stacks shrink the signal."
+  ],
+  [
+   "recipes",
+   "Why can a deep ResNet or transformer train well even with ordinary initialization?",
+   [
+    "Norm layers and residuals keep the scale stable",
+    "They use a much larger learning rate than MLPs",
+    "Their activations are linear, so scale can't drift",
+    "They are always trained in fp64 for stability"
+   ],
+   "Norm layers rescale activations at every block and residuals give an identity path, so init matters much less."
+  ],
+  [
+   "recipes",
+   "A detection model trains with batch size 2 per GPU. Which normalization layer suits its CNN backbone?",
+   [
+    "GroupNorm",
+    "BatchNorm",
+    "No normalization at all",
+    "Dropout"
+   ],
+   "BatchNorm's statistics from 2 samples are noise, and its running estimates are poor. GroupNorm normalizes per sample over channel groups, independent of batch size."
+  ],
+  [
+   "recipes",
+   "Which statement about BatchNorm and LayerNorm in train vs eval is true?",
+   [
+    "BatchNorm switches to running estimates in eval; LayerNorm doesn't",
+    "Both switch to running estimates of mean and variance in eval",
+    "LayerNorm switches to running estimates in eval; BatchNorm doesn't",
+    "Neither changes behaviour between training and evaluation"
+   ],
+   "BatchNorm keeps running mean/variance during training (momentum 0.1 by default) for use in eval. LayerNorm and GroupNorm use the input's own statistics in both modes."
+  ],
+  [
+   "recipes",
+   "`nn.GroupNorm(8, 30)` raises an error. Why?",
+   [
+    "30 channels aren't divisible into 8 groups",
+    "GroupNorm needs at least 32 groups",
+    "The first argument must be the channel count",
+    "GroupNorm only works with batch size ≥ 16"
+   ],
+   "num_channels must be divisible by num_groups; each group holds num_channels / num_groups channels."
+  ],
+  [
+   "recipes",
+   "What is the difference between `AdamW(weight_decay=0.01)` and `Adam(weight_decay=0.01)`?",
+   [
+    "AdamW decouples the decay; Adam adds L2 to the gradient",
+    "They are identical; AdamW is just the newer name for it",
+    "Adam decouples the decay; AdamW adds L2 to the gradient",
+    "AdamW applies weight decay only to biases and norm weights"
+   ],
+   "Adam's weight_decay is an L2 penalty folded into the gradient, which gets rescaled by Adam's per-parameter statistics. AdamW applies decay directly to the weights (Adam with decoupled_weight_decay=True is equivalent)."
+  ],
+  [
+   "recipes",
+   "What does `nn.CrossEntropyLoss(label_smoothing=0.1)` do?",
+   [
+    "Mixes the one-hot target with a uniform one",
+    "Ignores 10% of the labels at random each step",
+    "Adds 0.1 to every logit before the softmax",
+    "Lowers the learning rate for confident samples"
+   ],
+   "The target puts 1 − 0.1 on the true class (plus its share of the uniform part) and spreads the rest, which curbs overconfident logits."
+  ],
+  [
+   "recipes",
+   "On 1,000 training images, which change usually gives the biggest validation gain?",
+   [
+    "Training on more real data",
+    "Adding a third hidden layer",
+    "Removing dropout",
+    "Raising the epoch count 10×"
+   ],
+   "More data beats every regularizer. A bigger model or longer training mostly widens the gap on tiny data."
+  ],
+  [
+   "recipes",
+   "In an LR range test, the smoothed loss is lowest at lr = 3e-2 and blows up after 1e-1. Which LR do you start training with?",
+   [
+    "About 3e-3",
+    "About 3e-2",
+    "About 1e-1",
+    "About 3e-5"
+   ],
+   "At the minimum the loss is already on the edge of instability; ~10× lower is a robust start. 3e-5 is needlessly slow."
+  ],
+  [
+   "recipes",
+   "You double the batch size of an SGD-trained CNN. What do you do with the LR?",
+   [
+    "Raise it, roughly in proportion, and retune",
+    "Halve it to keep the noise level constant",
+    "Keep it: LR and batch size are independent",
+    "Set it to the LR range test's maximum"
+   ],
+   "With a bigger batch, gradients are less noisy and there are fewer steps per epoch; linear scaling (about 2×) is the usual starting point for SGD."
+  ],
+  [
+   "recipes",
+   "Why sample the LR as `10 ** uniform(-5, -2)` instead of `uniform(1e-5, 1e-2)`?",
+   [
+    "Uniform sampling almost never tries small LRs",
+    "Log sampling makes every trial run faster",
+    "Optimizers reject LRs that aren't powers of 10",
+    "Uniform sampling only works for weight decay"
+   ],
+   "uniform(1e-5, 1e-2) puts 90% of samples above 1e-3. A log scale covers each order of magnitude equally."
+  ],
+  [
+   "recipes",
+   "With a budget of 9 trials and 2 hyperparameters where only one matters, why does random search beat a 3×3 grid?",
+   [
+    "It tries 9 values of the parameter that matters",
+    "It always finds the global optimum in 9 trials",
+    "It needs no validation set to compare trials",
+    "Grids can't search more than one parameter at once"
+   ],
+   "A grid repeats the same 3 values of each parameter; random sampling gives 9 different values of the important one."
+  ],
+  [
+   "recipes",
+   "Which two features does Optuna add over a hand-written random search? (Choose two)",
+   [
+    "Model-based sampling (TPE) of promising regions",
+    "Pruning bad trials early",
+    "Automatic use of the test set for selection",
+    "Guaranteed deterministic results on GPU",
+    "Automatic data augmentation"
+   ],
+   "Optuna's samplers focus on promising regions and pruners stop unpromising trials early. Selection still belongs on validation.",
+   2
+  ],
+  [
+   "recipes",
+   "A binary classifier with 1% positives starts with a huge loss and spends its first epochs just learning the base rate. Which init fixes that?",
+   [
+    "Set the output bias to log(p / (1 − p))",
+    "Set the output bias to exactly zero",
+    "Initialize every weight to the value 1",
+    "Use Xavier init on all the embeddings"
+   ],
+   "With the bias at the log-odds of the base rate, the initial prediction is 1%, so training starts from a sensible loss."
+  ],
+  [
+   "recipes",
+   "You want to see the scale of every layer's activations during one forward pass. Which tool fits?",
+   [
+    "Forward hooks via register_forward_hook",
+    "torch.autograd.set_detect_anomaly(True)",
+    "torch.cuda.max_memory_allocated()",
+    "TORCH_LOGS=graph_breaks"
+   ],
+   "Forward hooks receive each module's output, so you can record its std or norm per layer; remove them afterwards."
+  ],
+  [
+   "tabular",
+   "A forecaster for a series with an upward trend scores well on validation but badly on the later test period, worse than seasonal naive. Which change fixes the usual cause?",
+   [
+    "Normalize each window by its own mean, then add it back",
+    "Shuffle the windows across train and test periods",
+    "Use the test period's mean and std for normalization",
+    "Train with a bigger batch so the trend averages out"
+   ],
+   "The test level lies outside what the model saw in training, and saturating models (LSTM) can't extrapolate it. Per-window normalization makes inputs level-free; using test statistics would be leakage."
+  ],
+  [
+   "tabular",
+   "Which statement about per-window normalization for forecasting is correct?",
+   [
+    "It subtracts the window mean from inputs and adds it to outputs",
+    "It uses one global mean computed on the full series, test included",
+    "It rescales the targets to [0, 1] using the test period's range",
+    "It removes the need for any time-based split"
+   ],
+   "Each window is centred on its own mean and the forecast is shifted back by the same amount, so no future information is used."
   ]
  ]
 }

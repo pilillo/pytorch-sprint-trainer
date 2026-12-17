@@ -1,21 +1,21 @@
 # PyTorch sprint trainer
 
-A free, single-page study tool for learning PyTorch, from tensors to LLM fine-tuning and serving, in short sessions. It follows the chapters of the PyTorch Starter pocket course.
+A free, single-page study tool for learning PyTorch, from tensors to tabular data, evaluation, LLM fine-tuning and serving, in short sessions. It follows the chapters of the PyTorch Starter pocket course.
 
 **Try it:** https://pilillo.github.io/pytorch-sprint-trainer/
 
 ## How it works
 
-- **Learn first.** 22 illustrated micro-lessons (3–5 minutes each), grouped into four domains: Foundations, Training, Transformers & LLMs, and Scale & deploy. Each has the key ideas, a table of what to remember, common traps and a recap, and ends with a quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them here on GitHub.
+- **Learn first.** 28 illustrated micro-lessons (3–5 minutes each), grouped into five domains: Foundations, Training, Tables/evaluation/tuning, Transformers & LLMs, and Scale & deploy. Each has the key ideas, a table of what to remember, common traps and a recap, and ends with a quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them here on GitHub.
 - **10-question sprints** with instant feedback: every answer comes with a short explanation of why it's right and why the tempting wrong one is wrong.
 - **Spaced repetition.** Questions you get right come back after a few days, then less and less often. Misses come back the same day.
-- **Topic drills and mastery.** 14 topics, one per chapter. Click a topic to drill only that topic.
+- **Topic drills and mastery.** 17 topics, one per chapter. Click a topic to drill only that topic.
 - **Cheat sheets.** One short card per topic.
-- **Mixed exam.** 30 questions in 40 minutes, weighted by domain (30 / 30 / 20 / 20), with no feedback until the end, then a score per domain and topic. Aim for 80%. It's a self-check, not a certification.
+- **Mixed exam.** 30 questions in 40 minutes, weighted by domain (25 / 25 / 20 / 15 / 15), with no feedback until the end, then a score per domain and topic. Aim for 80%. It's a self-check, not a certification.
 - **Exam-style questions.** Mostly situations, error messages and code to read, plus "choose two" questions. The right answer isn't given away by being the longest option.
 - Progress is saved in your browser only (localStorage). No accounts and no tracking.
 
-The bank has 211 original questions. [SYLLABUS.md](SYLLABUS.md) maps every chapter to its lessons, drill and concepts.
+The bank has 269 original questions. [SYLLABUS.md](SYLLABUS.md) maps every chapter to its lessons, drill and concepts.
 
 ## Going further
 
@@ -32,7 +32,7 @@ python3 -m http.server
 
 ## Facts are checked against the official docs
 
-Every checkable fact (defaults, API behaviour, flags) is listed in [`facts.json`](facts.json) with a quote from the official PyTorch, Hugging Face (transformers, datasets, PEFT, TRL, bitsandbytes, safetensors) or vLLM documentation, and the exact course wording that states it. The downloaded pages are kept in [`sources/`](sources/) as evidence. PyTorch pages are pinned to version 2.15.
+Every checkable fact (defaults, API behaviour, flags) is listed in [`facts.json`](facts.json) with a quote from the official PyTorch, Hugging Face (transformers, datasets, PEFT, TRL, bitsandbytes, safetensors) or vLLM documentation, or the scikit-learn docs, and the exact course wording that states it. The downloaded pages are kept in [`sources/`](sources/) as evidence. PyTorch pages are pinned to version 2.15.
 
 ```sh
 python3 tools/check_facts.py .            # check against the saved sources

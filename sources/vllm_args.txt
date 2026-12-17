@@ -1666,7 +1666,7 @@ Default: 128
 § --mm-shm-cache-buffer-name ¶
 Name of the shared memory buffer used by the multi-modal processor cache.
 Only effective when mm_processor_cache_type is "shm" .
-Default: <PydanticMagicMock name='pybase64.urlsafe_b64encode().decode().rstrip().__radd__()' id='128725589886496'>
+Default: <PydanticMagicMock name='pybase64.urlsafe_b64encode().decode().rstrip().__radd__()' id='127725617957488'>
 § --mm-encoder-only , --no-mm-encoder-only ¶
 When enabled, skips the language component of the model.
 This is usually only valid in disaggregated Encoder process.

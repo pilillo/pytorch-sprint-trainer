@@ -1,0 +1,799 @@
+# https://docs.pytorch.org/docs/2.15/generated/torch.nn.LSTM.html fetched 2026-12-17
+LSTM — PyTorch 2.15 documentation
+Skip to main content
+Back to top
+Ctrl + K
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Install PyTorch
+User Guide
+PyTorch Main Components
+torch.compiler
+torch.export
+Developer Notes
+Accelerator Integration
+Reference API
+torch
+torch.nn
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+Automatic Mixed Precision package - torch.amp
+Automatic differentiation package - torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+Understanding CUDA Memory Usage
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+Distributed communication package - torch.distributed
+torch.distributed.tensor
+Generic Join Context Manager
+Torch Distributed Elastic
+FullyShardedDataParallel
+torch.distributed.fsdp.fully_shard
+Tensor Parallelism - torch.distributed.tensor.parallel
+Distributed Optimizers
+Pipeline Parallelism
+PyTorch Symmetric Memory
+Distributed Checkpoint - torch.distributed.checkpoint
+Probability distributions - torch.distributions
+torch.compiler API reference
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.config
+torch.__future__
+torch._logging
+Torch Environment Variables
+Developer Notes
+Automatic Mixed Precision examples
+Autograd mechanics
+Broadcasting semantics
+CPU threading and TorchScript inference
+CUDA semantics
+PyTorch Custom Operators Landing Page
+Distributed Data Parallel
+Extending PyTorch
+Extending torch.func with autograd.Function
+Frequently Asked Questions
+Getting Started on Intel GPU
+Gradcheck mechanics
+HIP (ROCm) semantics
+Features for large-scale deployments
+LibTorch Stable ABI
+LocalTensor Tutorial: Single-Process SPMD Debugging
+MKLDNN backend
+Modules
+MPS backend
+Multiprocessing best practices
+Numerical accuracy
+Out Notes
+Reproducibility
+Serialization semantics
+TensorIterator (Python)
+Windows FAQ
+Community
+PyTorch Governance | Build + CI
+PyTorch Contribution Guide
+PyTorch Design Philosophy
+PyTorch Governance | Mechanics
+PyTorch Governance | Maintainer Guide
+PyTorch Governance | Maintainers
+viable/strict CI Jobs
+Tutorials
+Go to
+pytorch.org
+Ctrl + K
+X
+GitHub
+PyTorch Forum
+PyPi
+Section Navigation
+C++
+Python API
+torch
+Aliases in torch.nn
+torch.nn
+Buffer
+Parameter
+UninitializedParameter
+UninitializedBuffer
+Module
+Sequential
+ModuleList
+ModuleDict
+ParameterList
+ParameterDict
+torch.nn.modules.module.register_module_forward_pre_hook
+torch.nn.modules.module.register_module_forward_hook
+torch.nn.modules.module.register_module_backward_hook
+torch.nn.modules.module.register_module_full_backward_pre_hook
+torch.nn.modules.module.register_module_full_backward_hook
+torch.nn.modules.module.register_module_buffer_registration_hook
+torch.nn.modules.module.register_module_module_registration_hook
+torch.nn.modules.module.register_module_parameter_registration_hook
+Conv1d
+Conv2d
+Conv3d
+ConvTranspose1d
+ConvTranspose2d
+ConvTranspose3d
+LazyConv1d
+LazyConv2d
+LazyConv3d
+LazyConvTranspose1d
+LazyConvTranspose2d
+LazyConvTranspose3d
+Unfold
+Fold
+MaxPool1d
+MaxPool2d
+MaxPool3d
+MaxUnpool1d
+MaxUnpool2d
+MaxUnpool3d
+AvgPool1d
+AvgPool2d
+AvgPool3d
+FractionalMaxPool2d
+FractionalMaxPool3d
+LPPool1d
+LPPool2d
+LPPool3d
+AdaptiveMaxPool1d
+AdaptiveMaxPool2d
+AdaptiveMaxPool3d
+AdaptiveAvgPool1d
+AdaptiveAvgPool2d
+AdaptiveAvgPool3d
+ReflectionPad1d
+ReflectionPad2d
+ReflectionPad3d
+ReplicationPad1d
+ReplicationPad2d
+ReplicationPad3d
+ZeroPad1d
+ZeroPad2d
+ZeroPad3d
+ConstantPad1d
+ConstantPad2d
+ConstantPad3d
+CircularPad1d
+CircularPad2d
+CircularPad3d
+ELU
+Hardshrink
+Hardsigmoid
+Hardtanh
+Hardswish
+LeakyReLU
+LogSigmoid
+MultiheadAttention
+PReLU
+ReLU
+ReLU6
+RReLU
+SELU
+CELU
+GELU
+Sigmoid
+SiLU
+Mish
+Softplus
+Softshrink
+Softsign
+Tanh
+Tanhshrink
+Threshold
+GLU
+Softmin
+Softmax
+Softmax2d
+LogSoftmax
+AdaptiveLogSoftmaxWithLoss
+BatchNorm1d
+BatchNorm2d
+BatchNorm3d
+LazyBatchNorm1d
+LazyBatchNorm2d
+LazyBatchNorm3d
+GroupNorm
+SyncBatchNorm
+InstanceNorm1d
+InstanceNorm2d
+InstanceNorm3d
+LazyInstanceNorm1d
+LazyInstanceNorm2d
+LazyInstanceNorm3d
+LayerNorm
+LocalResponseNorm
+RMSNorm
+RNNBase
+RNN
+LSTM
+GRU
+RNNCell
+LSTMCell
+GRUCell
+Transformer
+TransformerEncoder
+TransformerDecoder
+TransformerEncoderLayer
+TransformerDecoderLayer
+Identity
+Linear
+Bilinear
+LazyLinear
+Dropout
+Dropout1d
+Dropout2d
+Dropout3d
+AlphaDropout
+FeatureAlphaDropout
+Embedding
+EmbeddingBag
+CosineSimilarity
+PairwiseDistance
+L1Loss
+MSELoss
+CrossEntropyLoss
+LinearCrossEntropyLoss
+LinearCrossEntropyOptions
+CTCLoss
+NLLLoss
+PoissonNLLLoss
+GaussianNLLLoss
+KLDivLoss
+BCELoss
+BCEWithLogitsLoss
+MarginRankingLoss
+HingeEmbeddingLoss
+MultiLabelMarginLoss
+HuberLoss
+SmoothL1Loss
+SoftMarginLoss
+MultiLabelSoftMarginLoss
+CosineEmbeddingLoss
+MultiMarginLoss
+TripletMarginLoss
+TripletMarginWithDistanceLoss
+PixelShuffle
+PixelUnshuffle
+Upsample
+UpsamplingNearest2d
+UpsamplingBilinear2d
+ChannelShuffle
+DataParallel
+DistributedDataParallel
+torch.nn.utils.clip_grad_norm_
+torch.nn.utils.clip_grad_norm
+torch.nn.utils.clip_grad_value_
+torch.nn.utils.get_total_norm
+torch.nn.utils.clip_grads_with_norm_
+torch.nn.utils.parameters_to_vector
+torch.nn.utils.vector_to_parameters
+torch.nn.utils.fuse_conv_bn_eval
+torch.nn.utils.fuse_conv_bn_weights
+torch.nn.utils.fuse_linear_bn_eval
+torch.nn.utils.fuse_linear_bn_weights
+torch.nn.utils.convert_conv2d_weight_memory_format
+torch.nn.utils.convert_conv3d_weight_memory_format
+torch.nn.utils.weight_norm
+torch.nn.utils.remove_weight_norm
+torch.nn.utils.spectral_norm
+torch.nn.utils.remove_spectral_norm
+torch.nn.utils.skip_init
+BasePruningMethod
+PruningContainer
+Identity
+RandomUnstructured
+L1Unstructured
+RandomStructured
+LnStructured
+CustomFromMask
+torch.nn.utils.prune.identity
+torch.nn.utils.prune.random_unstructured
+torch.nn.utils.prune.l1_unstructured
+torch.nn.utils.prune.random_structured
+torch.nn.utils.prune.ln_structured
+torch.nn.utils.prune.global_unstructured
+torch.nn.utils.prune.custom_from_mask
+torch.nn.utils.prune.remove
+torch.nn.utils.prune.is_pruned
+torch.nn.utils.parametrizations.orthogonal
+torch.nn.utils.parametrizations.weight_norm
+torch.nn.utils.parametrizations.spectral_norm
+torch.nn.utils.parametrize.register_parametrization
+torch.nn.utils.parametrize.remove_parametrizations
+torch.nn.utils.parametrize.cached
+torch.nn.utils.parametrize.is_parametrized
+torch.nn.utils.parametrize.transfer_parametrizations_and_params
+torch.nn.utils.parametrize.type_before_parametrizations
+ParametrizationList
+torch.nn.utils.stateless.functional_call
+PackedSequence
+torch.nn.utils.rnn.pack_padded_sequence
+torch.nn.utils.rnn.pad_packed_sequence
+torch.nn.utils.rnn.pad_sequence
+torch.nn.utils.rnn.pack_sequence
+torch.nn.utils.rnn.unpack_sequence
+torch.nn.utils.rnn.unpad_sequence
+torch.nn.utils.rnn.invert_permutation
+torch.nn.parameter.is_lazy
+torch.nn.factory_kwargs
+Flatten
+Unflatten
+LazyModuleMixin
+torch.nn.functional
+torch.Tensor
+Tensor Attributes
+Tensor Views
+torch.amp
+torch.autograd
+torch.library
+torch.accelerator
+torch.cpu
+torch.cuda
+torch.cuda.memory
+torch.mps
+torch.xpu
+torch.mtia
+torch.mtia.memory
+torch.mtia.mtia_graph
+Meta device
+torch.backends
+torch.export
+torch.distributed
+torch.distributed.tensor
+torch.distributed.algorithms.join
+torch.distributed.elastic
+torch.distributed.fsdp
+torch.distributed.fsdp.fully_shard
+torch.distributed.tensor.parallel
+torch.distributed.optim
+torch.distributed.pipelining
+torch.distributed._symmetric_memory
+torch.distributed.checkpoint
+torch.distributions
+torch.compiler
+torch.fft
+torch.foreach
+torch.func
+torch.futures
+torch.fx
+torch.fx.experimental
+torch.hub
+torch.linalg
+torch.monitor
+torch.signal
+torch.special
+torch.overrides
+torch.nativert
+torch.package
+torch.profiler
+torch.nn.init
+torch.nn.attention
+torch.onnx
+torch.optim
+Complex Numbers
+DDP Communication Hooks
+Quantization
+Distributed RPC Framework
+torch.random
+torch.masked
+torch.nested
+torch.Size
+torch.sparse
+torch.Storage
+torch.testing
+torch.utils
+Benchmark Utils - torch.utils.benchmark
+torch.utils.checkpoint
+torch.utils.cpp_extension
+torch.utils.data
+torch.utils.deterministic
+JIT Utils - torch.utils.jit
+torch.utils.dlpack
+torch.utils.mobile_optimizer
+torch.utils.model_zoo
+torch.utils.tensorboard
+torch.utils.module_tracker
+Type Info
+torch.__config__
+torch.__future__
+torch._logging
+Torch Environment Variables
+Reference API
+torch.nn
+LSTM
+Rate this Page
+★
+★
+★
+★
+★
+§ LSTM #
+§
+class torch.nn. LSTM ( input_size , hidden_size , num_layers = 1 , bias = True , batch_first = False , dropout = 0.0 , bidirectional = False , proj_size = 0 , device = None , dtype = None ) [source] #
+Apply a multi-layer long short-term memory (LSTM) RNN to an input sequence.
+For each element in the input sequence, each layer computes the following
+function:
+i t = σ ( W i i x t + b i i + W h i h t − 1 + b h i ) f t = σ ( W i f x t + b i f + W h f h t − 1 + b h f ) g t = tanh ⁡ ( W i g x t + b i g + W h g h t − 1 + b h g ) o t = σ ( W i o x t + b i o + W h o h t − 1 + b h o ) c t = f t ⊙ c t − 1 + i t ⊙ g t h t = o t ⊙ tanh ⁡ ( c t ) \begin{array}{ll} \\
+i_t = \sigma(W_{ii} x_t + b_{ii} + W_{hi} h_{t-1} + b_{hi}) \\
+f_t = \sigma(W_{if} x_t + b_{if} + W_{hf} h_{t-1} + b_{hf}) \\
+g_t = \tanh(W_{ig} x_t + b_{ig} + W_{hg} h_{t-1} + b_{hg}) \\
+o_t = \sigma(W_{io} x_t + b_{io} + W_{ho} h_{t-1} + b_{ho}) \\
+c_t = f_t \odot c_{t-1} + i_t \odot g_t \\
+h_t = o_t \odot \tanh(c_t) \\
+\end{array}
+i t ​ = σ ( W ii ​ x t ​ + b ii ​ + W hi ​ h t − 1 ​ + b hi ​ ) f t ​ = σ ( W i f ​ x t ​ + b i f ​ + W h f ​ h t − 1 ​ + b h f ​ ) g t ​ = tanh ( W i g ​ x t ​ + b i g ​ + W h g ​ h t − 1 ​ + b h g ​ ) o t ​ = σ ( W i o ​ x t ​ + b i o ​ + W h o ​ h t − 1 ​ + b h o ​ ) c t ​ = f t ​ ⊙ c t − 1 ​ + i t ​ ⊙ g t ​ h t ​ = o t ​ ⊙ tanh ( c t ​ ) ​ where h t h_t h t ​ is the hidden state at time t , c t c_t c t ​ is the cell
+state at time t , x t x_t x t ​ is the input at time t , h t − 1 h_{t-1} h t − 1 ​
+is the hidden state of the layer at time t-1 or the initial hidden
+state at time 0 , and i t i_t i t ​ , f t f_t f t ​ , g t g_t g t ​ ,
+o t o_t o t ​ are the input, forget, cell, and output gates, respectively.
+σ \sigma σ is the sigmoid function, and ⊙ \odot ⊙ is the Hadamard product.
+In a multilayer LSTM, the input x t ( l ) x^{(l)}_t x t ( l ) ​ of the l l l -th layer
+( l ≥ 2 l \ge 2 l ≥ 2 ) is the hidden state h t ( l − 1 ) h^{(l-1)}_t h t ( l − 1 ) ​ of the previous layer multiplied by
+dropout δ t ( l − 1 ) \delta^{(l-1)}_t δ t ( l − 1 ) ​ where each δ t ( l − 1 ) \delta^{(l-1)}_t δ t ( l − 1 ) ​ is a Bernoulli random
+variable which is 0 0 0 with probability dropout .
+If proj_size > 0 is specified, LSTM with projections will be used. This changes
+the LSTM cell in the following way. First, the dimension of h t h_t h t ​ will be changed from
+hidden_size to proj_size (dimensions of W h i W_{hi} W hi ​ will be changed accordingly).
+Second, the output hidden state of each layer will be multiplied by a learnable projection
+matrix: h t = W h r h t h_t = W_{hr}h_t h t ​ = W h r ​ h t ​ . Note that as a consequence of this, the output
+of LSTM network will be of different shape as well. See Inputs/Outputs sections below for exact
+dimensions of all variables. You can find more details in https://arxiv.org/abs/1402.1128 .
+§ Parameters :
+input_size – The number of expected features in the input x
+hidden_size – The number of features in the hidden state h
+num_layers – Number of recurrent layers. E.g., setting num_layers=2
+would mean stacking two LSTMs together to form a stacked LSTM ,
+with the second LSTM taking in outputs of the first LSTM and
+computing the final results. Default: 1
+bias – If False , then the layer does not use bias weights b_ih and b_hh .
+Default: True
+batch_first – If True , then the input and output tensors are provided
+as (batch, seq, feature) instead of (seq, batch, feature) .
+Note that this does not apply to hidden or cell states. See the
+Inputs/Outputs sections below for details. Default: False
+dropout – If non-zero, introduces a Dropout layer on the outputs of each
+LSTM layer except the last layer, with dropout probability equal to
+dropout . Default: 0
+bidirectional – If True , becomes a bidirectional LSTM. Default: False
+proj_size – If > 0 , will use LSTM with projections of corresponding size. Default: 0
+§ Inputs: input, (h_0, c_0)
+input : tensor of shape ( L , H i n ) (L, H_{in}) ( L , H in ​ ) for unbatched input,
+( L , N , H i n ) (L, N, H_{in}) ( L , N , H in ​ ) when batch_first=False or
+( N , L , H i n ) (N, L, H_{in}) ( N , L , H in ​ ) when batch_first=True containing the features of
+the input sequence. The input can also be a packed variable length sequence.
+See torch.nn.utils.rnn.pack_padded_sequence() or
+torch.nn.utils.rnn.pack_sequence() for details.
+h_0 : tensor of shape ( D ∗ num_layers , H o u t ) (D * \text{num\_layers}, H_{out}) ( D ∗ num_layers , H o u t ​ ) for unbatched input or
+( D ∗ num_layers , N , H o u t ) (D * \text{num\_layers}, N, H_{out}) ( D ∗ num_layers , N , H o u t ​ ) containing the
+initial hidden state for each element in the input sequence.
+Defaults to zeros if (h_0, c_0) is not provided.
+c_0 : tensor of shape ( D ∗ num_layers , H c e l l ) (D * \text{num\_layers}, H_{cell}) ( D ∗ num_layers , H ce ll ​ ) for unbatched input or
+( D ∗ num_layers , N , H c e l l ) (D * \text{num\_layers}, N, H_{cell}) ( D ∗ num_layers , N , H ce ll ​ ) containing the
+initial cell state for each element in the input sequence.
+Defaults to zeros if (h_0, c_0) is not provided.
+where:
+N = batch size L = sequence length D = 2 if bidirectional=True otherwise 1 H i n = input_size H c e l l = hidden_size H o u t = proj_size if proj_size > 0 otherwise hidden_size \begin{aligned}
+N ={} & \text{batch size} \\
+L ={} & \text{sequence length} \\
+D ={} & 2 \text{ if bidirectional=True otherwise } 1 \\
+H_{in} ={} & \text{input\_size} \\
+H_{cell} ={} & \text{hidden\_size} \\
+H_{out} ={} & \text{proj\_size if } \text{proj\_size}>0 \text{ otherwise hidden\_size} \\
+\end{aligned}
+N = L = D = H in ​ = H ce ll ​ = H o u t ​ = ​ batch size sequence length 2 if bidirectional=True otherwise 1 input_size hidden_size proj_size if proj_size > 0 otherwise hidden_size ​
+§ Outputs: output, (h_n, c_n)
+output : tensor of shape ( L , D ∗ H o u t ) (L, D * H_{out}) ( L , D ∗ H o u t ​ ) for unbatched input,
+( L , N , D ∗ H o u t ) (L, N, D * H_{out}) ( L , N , D ∗ H o u t ​ ) when batch_first=False or
+( N , L , D ∗ H o u t ) (N, L, D * H_{out}) ( N , L , D ∗ H o u t ​ ) when batch_first=True containing the output features
+(h_t) from the last layer of the LSTM, for each t . If a
+torch.nn.utils.rnn.PackedSequence has been given as the input, the output
+will also be a packed sequence. When bidirectional=True , output will contain
+a concatenation of the forward and reverse hidden states at each time step in the sequence.
+h_n : tensor of shape ( D ∗ num_layers , H o u t ) (D * \text{num\_layers}, H_{out}) ( D ∗ num_layers , H o u t ​ ) for unbatched input or
+( D ∗ num_layers , N , H o u t ) (D * \text{num\_layers}, N, H_{out}) ( D ∗ num_layers , N , H o u t ​ ) containing the
+final hidden state for each element in the sequence. When bidirectional=True ,
+h_n will contain a concatenation of the final forward and reverse hidden states, respectively.
+c_n : tensor of shape ( D ∗ num_layers , H c e l l ) (D * \text{num\_layers}, H_{cell}) ( D ∗ num_layers , H ce ll ​ ) for unbatched input or
+( D ∗ num_layers , N , H c e l l ) (D * \text{num\_layers}, N, H_{cell}) ( D ∗ num_layers , N , H ce ll ​ ) containing the
+final cell state for each element in the sequence. When bidirectional=True ,
+c_n will contain a concatenation of the final forward and reverse cell states, respectively.
+§ Variables :
+weight_ih_l[k] – the learnable input-hidden weights of the k t h \text{k}^{th} k t h layer
+(W_ii|W_if|W_ig|W_io) , of shape (4*hidden_size, input_size) for k = 0 .
+Otherwise, the shape is (4*hidden_size, num_directions * hidden_size) . If
+proj_size > 0 was specified, the shape will be
+(4*hidden_size, num_directions * proj_size) for k > 0
+weight_hh_l[k] – the learnable hidden-hidden weights of the k t h \text{k}^{th} k t h layer
+(W_hi|W_hf|W_hg|W_ho) , of shape (4*hidden_size, hidden_size) . If proj_size > 0
+was specified, the shape will be (4*hidden_size, proj_size) .
+bias_ih_l[k] – the learnable input-hidden bias of the k t h \text{k}^{th} k t h layer
+(b_ii|b_if|b_ig|b_io) , of shape (4*hidden_size)
+bias_hh_l[k] – the learnable hidden-hidden bias of the k t h \text{k}^{th} k t h layer
+(b_hi|b_hf|b_hg|b_ho) , of shape (4*hidden_size)
+weight_hr_l[k] – the learnable projection weights of the k t h \text{k}^{th} k t h layer
+of shape (proj_size, hidden_size) . Only present when proj_size > 0 was
+specified.
+weight_ih_l[k]_reverse – Analogous to weight_ih_l[k] for the reverse direction.
+Only present when bidirectional=True .
+weight_hh_l[k]_reverse – Analogous to weight_hh_l[k] for the reverse direction.
+Only present when bidirectional=True .
+bias_ih_l[k]_reverse – Analogous to bias_ih_l[k] for the reverse direction.
+Only present when bidirectional=True .
+bias_hh_l[k]_reverse – Analogous to bias_hh_l[k] for the reverse direction.
+Only present when bidirectional=True .
+weight_hr_l[k]_reverse – Analogous to weight_hr_l[k] for the reverse direction.
+Only present when bidirectional=True and proj_size > 0 was specified.
+Note
+All the weights and biases are initialized from U ( − k , k ) \mathcal{U}(-\sqrt{k}, \sqrt{k}) U ( − k ​ , k ​ )
+where k = 1 hidden_size k = \frac{1}{\text{hidden\_size}} k = hidden_size 1 ​
+Note
+For bidirectional LSTMs, forward and backward are directions 0 and 1 respectively.
+Example of splitting the output layers when batch_first=False :
+output.view(seq_len, batch, num_directions, hidden_size) .
+Note
+For bidirectional LSTMs, h_n is not equivalent to the last element of output ; the
+former contains the final forward and reverse hidden states, while the latter contains the
+final forward hidden state and the initial reverse hidden state.
+Note
+batch_first argument is ignored for unbatched inputs.
+Note
+proj_size should be smaller than hidden_size .
+Warning
+There are known non-determinism issues for RNN functions on some versions of cuDNN and CUDA.
+You can enforce deterministic behavior by setting the following environment variables:
+Set environment variable
+(note the leading colon symbol)
+CUBLAS_WORKSPACE_CONFIG=:16:8
+or
+CUBLAS_WORKSPACE_CONFIG=:4096:2
+See the cuDNN 8 Release Notes for more information.
+Note
+If the following conditions are satisfied:
+1) cudnn is enabled,
+2) input data is on the GPU
+3) input data has dtype torch.float16
+4) V100 GPU is used,
+5) input data is not in PackedSequence format
+persistent algorithm can be selected to improve performance.
+Examples:
+>>> rnn = nn . LSTM ( 10 , 20 , 2 )
+>>> input = torch . randn ( 5 , 3 , 10 )
+>>> h0 = torch . randn ( 2 , 3 , 20 )
+>>> c0 = torch . randn ( 2 , 3 , 20 )
+>>> output , ( hn , cn ) = rnn ( input , ( h0 , c0 ))
+Rate this Page
+★
+★
+★
+★
+★
+Send Feedback
+previous
+RNN
+next
+GRU
+Built with the PyData Sphinx Theme 0.15.4.
+previous
+RNN
+next
+GRU
+On this page
+LSTM
+Show Source
+PyTorch Libraries
+ExecuTorch
+Helion
+torchao
+kineto
+torchtitan
+TorchRL
+torchvision
+torchaudio
+tensordict
+PyTorch on XLA Devices
+so the DOM is not blocked -->
+§ Docs
+Access comprehensive developer documentation for PyTorch
+View Docs
+§ Tutorials
+Get in-depth tutorials for beginners and advanced developers
+View Tutorials
+§ Resources
+Find development resources and get your questions answered
+View Resources
+Stay in touch for updates, event info, and
+the latest news
+By submitting this form, I consent to receive marketing emails from the LF and its
+projects regarding their events, training, research, developments, and related announcements. I understand that
+I can unsubscribe at any time using the links in the footers of the emails I receive. Privacy Policy .
+© PyTorch. Copyright © The Linux Foundation®. All rights reserved. The Linux Foundation has registered
+trademarks and uses trademarks. For more information, including terms of use, privacy policy, and trademark
+usage, please see our Policies page. Trademark Usage . Privacy Policy .
+To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. As the current maintainers of this site, Facebook’s Cookies Policy applies. Learn more, including about available controls: Cookies Policy .
+© Copyright PyTorch Contributors.
+Created using Sphinx 7.2.6.
+Built with the PyData Sphinx Theme 0.15.4.

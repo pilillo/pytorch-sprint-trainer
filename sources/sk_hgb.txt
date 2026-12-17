@@ -1,0 +1,1127 @@
+# https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html fetched 2026-12-17
+HistGradientBoostingClassifier — scikit-learn 1.10.0 documentation
+Skip to main content
+Back to top
+Ctrl + K
+Install
+User Guide
+API
+Examples
+Community
+More
+Getting Started
+Release History
+Glossary
+Development
+FAQ
+Support
+Related Projects
+Roadmap
+Governance
+Institutional support
+About us
+System Settings
+Light
+Dark
+GitHub
+Choose version
+Install
+User Guide
+API
+Examples
+Community
+Getting Started
+Release History
+Glossary
+Development
+FAQ
+Support
+Related Projects
+Roadmap
+Governance
+Institutional support
+About us
+System Settings
+Light
+Dark
+GitHub
+Choose version
+Collapse Sidebar
+Expand Sidebar
+Section Navigation
+sklearn
+config_context
+get_config
+set_config
+show_versions
+sklearn.base
+BaseEstimator
+BiclusterMixin
+ClassNamePrefixFeaturesOutMixin
+ClassifierMixin
+ClusterMixin
+DensityMixin
+MetaEstimatorMixin
+OneToOneFeatureMixin
+OutlierMixin
+RegressorMixin
+TransformerMixin
+clone
+is_classifier
+is_clusterer
+is_regressor
+is_outlier_detector
+sklearn.calibration
+CalibratedClassifierCV
+calibration_curve
+CalibrationDisplay
+sklearn.callback
+AutoPropagatedCallbackMixin
+CallbackContext
+CallbackSupportMixin
+FitCallback
+ProgressBar
+ScoringMonitor
+ScoringMonitorLog
+with_callbacks
+sklearn.cluster
+AffinityPropagation
+AgglomerativeClustering
+Birch
+BisectingKMeans
+DBSCAN
+FeatureAgglomeration
+HDBSCAN
+KMeans
+MeanShift
+MiniBatchKMeans
+OPTICS
+SpectralBiclustering
+SpectralClustering
+SpectralCoclustering
+affinity_propagation
+cluster_optics_dbscan
+cluster_optics_xi
+compute_optics_graph
+dbscan
+estimate_bandwidth
+k_means
+kmeans_plusplus
+mean_shift
+spectral_clustering
+ward_tree
+sklearn.compose
+ColumnTransformer
+TransformedTargetRegressor
+make_column_selector
+make_column_transformer
+sklearn.covariance
+EllipticEnvelope
+EmpiricalCovariance
+GraphicalLasso
+GraphicalLassoCV
+LedoitWolf
+MinCovDet
+OAS
+ShrunkCovariance
+empirical_covariance
+graphical_lasso
+ledoit_wolf
+ledoit_wolf_shrinkage
+oas
+shrunk_covariance
+sklearn.cross_decomposition
+CCA
+PLSCanonical
+PLSRegression
+PLSSVD
+sklearn.datasets
+clear_data_home
+dump_svmlight_file
+fetch_20newsgroups
+fetch_20newsgroups_vectorized
+fetch_california_housing
+fetch_covtype
+fetch_file
+fetch_kddcup99
+fetch_lfw_pairs
+fetch_lfw_people
+fetch_olivetti_faces
+fetch_openml
+fetch_rcv1
+fetch_species_distributions
+get_data_home
+load_breast_cancer
+load_diabetes
+load_digits
+load_files
+load_iris
+load_linnerud
+load_sample_image
+load_sample_images
+load_svmlight_file
+load_svmlight_files
+load_wine
+make_biclusters
+make_blobs
+make_checkerboard
+make_circles
+make_classification
+make_friedman1
+make_friedman2
+make_friedman3
+make_gaussian_quantiles
+make_hastie_10_2
+make_low_rank_matrix
+make_moons
+make_multilabel_classification
+make_regression
+make_s_curve
+make_sparse_coded_signal
+make_sparse_spd_matrix
+make_sparse_uncorrelated
+make_spd_matrix
+make_swiss_roll
+sklearn.decomposition
+DictionaryLearning
+FactorAnalysis
+FastICA
+IncrementalPCA
+KernelPCA
+LatentDirichletAllocation
+MiniBatchDictionaryLearning
+MiniBatchNMF
+MiniBatchSparsePCA
+NMF
+PCA
+SparseCoder
+SparsePCA
+TruncatedSVD
+dict_learning
+dict_learning_online
+fastica
+non_negative_factorization
+sparse_encode
+sklearn.discriminant_analysis
+LinearDiscriminantAnalysis
+QuadraticDiscriminantAnalysis
+sklearn.dummy
+DummyClassifier
+DummyRegressor
+sklearn.ensemble
+AdaBoostClassifier
+AdaBoostRegressor
+BaggingClassifier
+BaggingRegressor
+ExtraTreesClassifier
+ExtraTreesRegressor
+GradientBoostingClassifier
+GradientBoostingRegressor
+HistGradientBoostingClassifier
+HistGradientBoostingRegressor
+IsolationForest
+RandomForestClassifier
+RandomForestRegressor
+RandomTreesEmbedding
+StackingClassifier
+StackingRegressor
+VotingClassifier
+VotingRegressor
+sklearn.exceptions
+ConvergenceWarning
+DataConversionWarning
+DataDimensionalityWarning
+EfficiencyWarning
+FitFailedWarning
+InconsistentVersionWarning
+NotFittedError
+UndefinedMetricWarning
+EstimatorCheckFailedWarning
+sklearn.experimental
+enable_halving_search_cv
+sklearn.feature_extraction
+DictVectorizer
+FeatureHasher
+PatchExtractor
+extract_patches_2d
+grid_to_graph
+img_to_graph
+reconstruct_from_patches_2d
+CountVectorizer
+HashingVectorizer
+TfidfTransformer
+TfidfVectorizer
+sklearn.feature_selection
+GenericUnivariateSelect
+RFE
+RFECV
+SelectFdr
+SelectFpr
+SelectFromModel
+SelectFwe
+SelectKBest
+SelectPercentile
+SelectorMixin
+SequentialFeatureSelector
+VarianceThreshold
+chi2
+f_classif
+f_regression
+mutual_info_classif
+mutual_info_regression
+r_regression
+sklearn.frozen
+FrozenEstimator
+sklearn.gaussian_process
+GaussianProcessClassifier
+GaussianProcessRegressor
+CompoundKernel
+ConstantKernel
+DotProduct
+ExpSineSquared
+Exponentiation
+Hyperparameter
+Kernel
+Matern
+PairwiseKernel
+Product
+RBF
+RationalQuadratic
+Sum
+WhiteKernel
+sklearn.impute
+IterativeImputer
+KNNImputer
+MissingIndicator
+SimpleImputer
+sklearn.inspection
+partial_dependence
+permutation_importance
+DecisionBoundaryDisplay
+PartialDependenceDisplay
+sklearn.isotonic
+IsotonicRegression
+check_increasing
+isotonic_regression
+sklearn.kernel_approximation
+AdditiveChi2Sampler
+Nystroem
+PolynomialCountSketch
+RBFSampler
+SkewedChi2Sampler
+sklearn.kernel_ridge
+KernelRidge
+sklearn.linear_model
+LogisticRegression
+LogisticRegressionCV
+Perceptron
+RidgeClassifier
+RidgeClassifierCV
+SGDClassifier
+SGDOneClassSVM
+LinearRegression
+Ridge
+RidgeCV
+SGDRegressor
+ElasticNet
+ElasticNetCV
+Lars
+LarsCV
+Lasso
+LassoCV
+LassoLars
+LassoLarsCV
+LassoLarsIC
+OrthogonalMatchingPursuit
+OrthogonalMatchingPursuitCV
+ARDRegression
+BayesianRidge
+MultiTaskElasticNet
+MultiTaskElasticNetCV
+MultiTaskLasso
+MultiTaskLassoCV
+HuberRegressor
+QuantileRegressor
+RANSACRegressor
+TheilSenRegressor
+GammaRegressor
+PoissonRegressor
+TweedieRegressor
+enet_path
+lars_path
+lars_path_gram
+lasso_path
+orthogonal_mp
+orthogonal_mp_gram
+ridge_regression
+sklearn.manifold
+ClassicalMDS
+Isomap
+LocallyLinearEmbedding
+MDS
+SpectralEmbedding
+TSNE
+locally_linear_embedding
+smacof
+spectral_embedding
+trustworthiness
+sklearn.metrics
+check_scoring
+get_scorer
+get_scorer_names
+make_scorer
+accuracy_score
+auc
+average_precision_score
+balanced_accuracy_score
+brier_score_loss
+class_likelihood_ratios
+classification_report
+cohen_kappa_score
+confusion_matrix
+confusion_matrix_at_thresholds
+d2_brier_score
+d2_log_loss_score
+dcg_score
+det_curve
+f1_score
+fbeta_score
+hamming_loss
+hinge_loss
+jaccard_score
+log_loss
+matthews_corrcoef
+metric_at_thresholds
+multilabel_confusion_matrix
+ndcg_score
+precision_recall_curve
+precision_recall_fscore_support
+precision_score
+recall_score
+roc_auc_score
+roc_curve
+top_k_accuracy_score
+zero_one_loss
+d2_absolute_error_score
+d2_pinball_score
+d2_tweedie_score
+explained_variance_score
+max_error
+mean_absolute_error
+mean_absolute_percentage_error
+mean_gamma_deviance
+mean_pinball_loss
+mean_poisson_deviance
+mean_squared_error
+mean_squared_log_error
+mean_tweedie_deviance
+median_absolute_error
+r2_score
+root_mean_squared_error
+root_mean_squared_log_error
+coverage_error
+label_ranking_average_precision_score
+label_ranking_loss
+adjusted_mutual_info_score
+adjusted_rand_score
+calinski_harabasz_score
+contingency_matrix
+pair_confusion_matrix
+completeness_score
+davies_bouldin_score
+fowlkes_mallows_score
+homogeneity_completeness_v_measure
+homogeneity_score
+mutual_info_score
+normalized_mutual_info_score
+rand_score
+silhouette_samples
+silhouette_score
+v_measure_score
+consensus_score
+DistanceMetric
+additive_chi2_kernel
+chi2_kernel
+cosine_distances
+cosine_similarity
+distance_metrics
+euclidean_distances
+haversine_distances
+kernel_metrics
+laplacian_kernel
+linear_kernel
+manhattan_distances
+nan_euclidean_distances
+paired_cosine_distances
+paired_distances
+paired_euclidean_distances
+paired_manhattan_distances
+pairwise_kernels
+polynomial_kernel
+rbf_kernel
+sigmoid_kernel
+pairwise_distances
+pairwise_distances_argmin
+pairwise_distances_argmin_min
+pairwise_distances_chunked
+ConfusionMatrixDisplay
+DetCurveDisplay
+PrecisionRecallDisplay
+PredictionErrorDisplay
+RocCurveDisplay
+sklearn.mixture
+BayesianGaussianMixture
+GaussianMixture
+sklearn.model_selection
+GroupKFold
+GroupShuffleSplit
+KFold
+LeaveOneGroupOut
+LeaveOneOut
+LeavePGroupsOut
+LeavePOut
+PredefinedSplit
+RepeatedKFold
+RepeatedStratifiedKFold
+ShuffleSplit
+StratifiedGroupKFold
+StratifiedKFold
+StratifiedShuffleSplit
+TimeSeriesSplit
+check_cv
+train_test_split
+GridSearchCV
+HalvingGridSearchCV
+HalvingRandomSearchCV
+ParameterGrid
+ParameterSampler
+RandomizedSearchCV
+FixedThresholdClassifier
+TunedThresholdClassifierCV
+cross_val_predict
+cross_val_score
+cross_validate
+learning_curve
+permutation_test_score
+validation_curve
+LearningCurveDisplay
+ValidationCurveDisplay
+sklearn.multiclass
+OneVsOneClassifier
+OneVsRestClassifier
+OutputCodeClassifier
+sklearn.multioutput
+ClassifierChain
+MultiOutputClassifier
+MultiOutputRegressor
+RegressorChain
+sklearn.naive_bayes
+BernoulliNB
+CategoricalNB
+ComplementNB
+GaussianNB
+MultinomialNB
+sklearn.neighbors
+BallTree
+KDTree
+KNeighborsClassifier
+KNeighborsRegressor
+KNeighborsTransformer
+KernelDensity
+LocalOutlierFactor
+NearestCentroid
+NearestNeighbors
+NeighborhoodComponentsAnalysis
+RadiusNeighborsClassifier
+RadiusNeighborsRegressor
+RadiusNeighborsTransformer
+kneighbors_graph
+radius_neighbors_graph
+sort_graph_by_row_values
+sklearn.neural_network
+BernoulliRBM
+MLPClassifier
+MLPRegressor
+sklearn.pipeline
+FeatureUnion
+Pipeline
+make_pipeline
+make_union
+sklearn.preprocessing
+Binarizer
+FunctionTransformer
+KBinsDiscretizer
+KernelCenterer
+LabelBinarizer
+LabelEncoder
+MaxAbsScaler
+MinMaxScaler
+MultiLabelBinarizer
+Normalizer
+OneHotEncoder
+OrdinalEncoder
+PolynomialFeatures
+PowerTransformer
+QuantileTransformer
+RobustScaler
+SplineTransformer
+StandardScaler
+TargetEncoder
+add_dummy_feature
+binarize
+label_binarize
+maxabs_scale
+minmax_scale
+normalize
+power_transform
+quantile_transform
+robust_scale
+scale
+sklearn.random_projection
+GaussianRandomProjection
+SparseRandomProjection
+johnson_lindenstrauss_min_dim
+sklearn.semi_supervised
+LabelPropagation
+LabelSpreading
+SelfTrainingClassifier
+sklearn.svm
+LinearSVC
+LinearSVR
+NuSVC
+NuSVR
+OneClassSVM
+SVC
+SVR
+l1_min_c
+sklearn.tree
+DecisionTreeClassifier
+DecisionTreeRegressor
+ExtraTreeClassifier
+ExtraTreeRegressor
+export_graphviz
+export_text
+plot_tree
+sklearn.utils
+Bunch
+_safe_indexing
+as_float_array
+assert_all_finite
+deprecated
+estimator_html_repr
+gen_batches
+gen_even_slices
+indexable
+murmurhash3_32
+resample
+safe_mask
+safe_sqr
+shuffle
+Tags
+InputTags
+TargetTags
+ClassifierTags
+RegressorTags
+TransformerTags
+get_tags
+check_X_y
+check_array
+check_consistent_length
+check_random_state
+check_scalar
+check_is_fitted
+check_memory
+check_symmetric
+column_or_1d
+has_fit_parameter
+validate_data
+available_if
+compute_class_weight
+compute_sample_weight
+is_multilabel
+type_of_target
+unique_labels
+density
+fast_logdet
+randomized_range_finder
+randomized_svd
+safe_sparse_dot
+weighted_mode
+incr_mean_variance_axis
+inplace_column_scale
+inplace_csr_column_scale
+inplace_row_scale
+inplace_swap_column
+inplace_swap_row
+mean_variance_axis
+inplace_csr_row_normalize_l1
+inplace_csr_row_normalize_l2
+single_source_shortest_path_length
+sample_without_replacement
+min_pos
+MetadataRequest
+MetadataRouter
+MethodMapping
+get_routing_for_object
+process_routing
+all_displays
+all_estimators
+all_functions
+check_estimator
+parametrize_with_checks
+estimator_checks_generator
+Parallel
+delayed
+API Reference
+sklearn.ensemble
+HistGradientBoostingClassifier
+§ HistGradientBoostingClassifier #
+§
+class sklearn.ensemble. HistGradientBoostingClassifier ( loss = 'log_loss' , * , learning_rate = 0.1 , max_iter = 100 , max_leaf_nodes = 31 , max_depth = None , min_samples_leaf = 20 , l2_regularization = 0.0 , max_features = 1.0 , max_bins = 255 , categorical_features = 'from_dtype' , monotonic_cst = None , interaction_cst = None , warm_start = False , early_stopping = 'auto' , scoring = 'loss' , validation_fraction = 0.1 , n_iter_no_change = 10 , tol = 1e-07 , verbose = 0 , random_state = None , class_weight = None ) [source] #
+Histogram-based Gradient Boosting Classification Tree.
+This estimator is much faster than
+GradientBoostingClassifier
+for big datasets (n_samples >= 10 000).
+This estimator has native support for missing values (NaNs). During
+training, the tree grower learns at each split point whether samples
+with missing values should go to the left or right child, based on the
+potential gain. When predicting, samples with missing values are
+assigned to the left or right child consequently. If no missing values
+were encountered for a given feature during training, then samples with
+missing values are mapped to whichever child has the most samples.
+This implementation is inspired by
+LightGBM .
+Read more in the User Guide .
+§ Parameters :
+§ loss {‘log_loss’}, default=’log_loss’
+The loss function to use in the boosting process.
+For binary classification problems, ‘log_loss’ is also known as logistic loss,
+binomial deviance or binary crossentropy. Internally, the model fits one tree
+per boosting iteration and uses the logistic sigmoid function (expit) as
+inverse link function to compute the predicted positive class probability.
+For multiclass classification problems, ‘log_loss’ is also known as multinomial
+deviance or categorical crossentropy. Internally, the model fits one tree per
+boosting iteration and per class and uses the softmax function as inverse link
+function to compute the predicted probabilities of the classes.
+§ learning_rate float, default=0.1
+The learning rate, also known as shrinkage . This is used as a
+multiplicative factor for the leaves values. Use 1 for no
+shrinkage.
+§ max_iter int, default=100
+The maximum number of iterations of the boosting process, i.e. the
+maximum number of trees for binary classification. For multiclass
+classification, n_classes trees per iteration are built.
+§ max_leaf_nodes int or None, default=31
+The maximum number of leaves for each tree. Must be strictly greater
+than 1. If None, there is no maximum limit.
+§ max_depth int or None, default=None
+The maximum depth of each tree. The depth of a tree is the number of
+edges to go from the root to the deepest leaf.
+Depth isn’t constrained by default.
+§ min_samples_leaf int, default=20
+The minimum number of samples per leaf. For small datasets with less
+than a few hundred samples, it is recommended to lower this value
+since only very shallow trees would be built.
+This constraint is applied to the sample count (number of data rows),
+not the sum of sample weights.
+§ l2_regularization float, default=0
+The L2 regularization parameter penalizing leaves with small hessians.
+Use 0 for no regularization (default).
+§ max_features float, default=1.0
+Proportion of randomly chosen features in each and every node split.
+This is a form of regularization, smaller values make the trees weaker
+learners and might prevent overfitting.
+If interaction constraints from interaction_cst are present, only allowed
+features are taken into account for the subsampling.
+Added in version 1.4.
+§ max_bins int, default=255
+The maximum number of bins to use for non-missing values. Before
+training, each feature of the input array X is binned into
+integer-valued bins, which allows for a much faster training stage.
+Features with a small number of unique values may use less than
+max_bins bins. In addition to the max_bins bins, one more bin
+is always reserved for missing values. Must be no larger than 255.
+§ categorical_features array-like of {bool, int, str} of shape (n_features) or shape (n_categorical_features,), default=’from_dtype’
+Indicates the categorical features.
+None : no feature will be considered categorical.
+boolean array-like : boolean mask indicating categorical features.
+integer array-like : integer indices indicating categorical
+features.
+str array-like: names of categorical features (assuming the training
+data has feature names).
+"from_dtype" : dataframe columns with dtype “Categorical” and “Enum” are
+considered to be categorical features. The input must be a dataframe
+supported by narwhals, meaning narwhals.from_native must work.
+This is the case, for instance, for pandas and polars DataFrames.
+For each categorical feature, there must be at most max_bins unique
+categories. Missing values for categorical features should be
+represented by np.nan ; unknown categories at prediction time are
+also treated as missing values.
+Read more in the User Guide .
+Changed in version 1.2: Added support for feature names.
+Changed in version 1.4: Added "from_dtype" option.
+Changed in version 1.6: The default value changed from None to "from_dtype" .
+§ monotonic_cst array-like of int of shape (n_features) or dict, default=None
+Monotonic constraint to enforce on each feature are specified using the
+following integer values:
+1: monotonic increase
+0: no constraint
+-1: monotonic decrease
+If a dict with str keys, map feature to monotonic constraints by name.
+If an array, the features are mapped to constraints by position. See
+Using feature names to specify monotonic constraints for a usage example.
+The constraints are only valid for binary classifications and hold
+over the probability of the positive class.
+Read more in the User Guide .
+Changed in version 1.2: Accept dict of constraints with feature names as keys.
+§ interaction_cst {“pairwise”, “no_interactions”} or sequence of lists/tuples/sets of int, default=None
+Specify interaction constraints, the sets of features which can
+interact with each other in child node splits.
+Each item specifies the set of feature indices that are allowed
+to interact with each other. If there are more features than
+specified in these constraints, they are treated as if they were
+specified as an additional set.
+The strings “pairwise” and “no_interactions” are shorthands for
+allowing only pairwise or no interactions, respectively.
+For instance, with 5 features in total, interaction_cst=[{0, 1}]
+is equivalent to interaction_cst=[{0, 1}, {2, 3, 4}] ,
+and specifies that each branch of a tree will either only split
+on features 0 and 1 or only split on features 2, 3 and 4.
+See this example on how to use interaction_cst .
+Added in version 1.2.
+§ warm_start bool, default=False
+When set to True , reuse the solution of the previous call to fit
+and add more estimators to the ensemble. For results to be valid, the
+estimator should be re-trained on the same data only.
+See the Glossary .
+§ early_stopping ‘auto’ or bool, default=’auto’
+If ‘auto’, early stopping is enabled if the sample size is larger than
+10000 or if X_val and y_val are passed to fit . If True, early stopping
+is enabled, otherwise early stopping is disabled.
+§ scoring str or callable or None, default=’loss’
+Scoring method to use for early stopping. Only used if early_stopping
+is enabled. Options:
+str: see String name scorers for options.
+callable: a scorer callable object (e.g., function) with signature
+scorer(estimator, X, y) . See Callable scorers for details.
+None : accuracy is used.
+‘loss’: early stopping is checked w.r.t the loss value.
+§ validation_fraction int or float or None, default=0.1
+Proportion (or absolute size) of training data to set aside as
+validation data for early stopping. If None, early stopping is done on
+the training data.
+The value is ignored if either early stopping is not performed, e.g.
+early_stopping=False , or if X_val and y_val are passed to fit.
+§ n_iter_no_change int, default=10
+Used to determine when to “early stop”. The fitting process is
+stopped when none of the last n_iter_no_change scores are better
+than the n_iter_no_change - 1 -th-to-last one, up to some
+tolerance. Only used if early stopping is performed.
+§ tol float, default=1e-7
+The absolute tolerance to use when comparing scores. The higher the
+tolerance, the more likely we are to early stop: higher tolerance
+means that it will be harder for subsequent iterations to be
+considered an improvement upon the reference score.
+§ verbose int, default=0
+The verbosity level. If not zero, print some information about the
+fitting process. 1 prints only summary info, 2 prints info per
+iteration.
+§ random_state int, RandomState instance or None, default=None
+Pseudo-random number generator to control the subsampling in the
+binning process, and the train/validation data split if early stopping
+is enabled.
+Pass an int for reproducible output across multiple function calls.
+See Glossary .
+§ class_weight dict or ‘balanced’, default=None
+Weights associated with classes in the form {class_label: weight} .
+If not given, all classes are supposed to have weight one.
+The “balanced” mode uses the values of y to automatically adjust
+weights inversely proportional to class frequencies in the input data
+as n_samples / (n_classes * np.bincount(y)) .
+Note that these weights will be multiplied with sample_weight (passed
+through the fit method) if sample_weight is specified.
+Added in version 1.2.
+§ Attributes :
+§ classes_ array, shape = (n_classes,)
+Class labels.
+§ do_early_stopping_ bool
+Indicates whether early stopping is used during training.
+§ n_iter_ int
+Number of iterations of the boosting process.
+§ n_trees_per_iteration_ int
+The number of tree that are built at each iteration. This is equal to 1
+for binary classification, and to n_classes for multiclass
+classification.
+§ train_score_ ndarray, shape (n_iter_+1,)
+The scores at each iteration on the training data. The first entry
+is the score of the ensemble before the first iteration. Scores are
+computed according to the scoring parameter. If scoring is
+not ‘loss’, scores are computed on a subset of at most 10 000
+samples. Empty if no early stopping.
+§ validation_score_ ndarray, shape (n_iter_+1,)
+The scores at each iteration on the held-out validation data. The
+first entry is the score of the ensemble before the first iteration.
+Scores are computed according to the scoring parameter. Empty if
+no early stopping or if validation_fraction is None.
+§ is_categorical_ ndarray, shape (n_features, ) or None
+Boolean mask for the categorical features. None if there are no
+categorical features.
+§ n_features_in_ int
+Number of features seen during fit .
+§ feature_names_in_ ndarray of shape ( n_features_in_ ,)
+Names of features seen during fit . Defined only when X
+has feature names that are all strings.
+Added in version 1.0.
+See also
+§ GradientBoostingClassifier
+Exact gradient boosting method that does not scale as good on datasets with a large number of samples.
+§ sklearn.tree.DecisionTreeClassifier
+A decision tree classifier.
+§ RandomForestClassifier
+A meta-estimator that fits a number of decision tree classifiers on various sub-samples of the dataset and uses averaging to improve the predictive accuracy and control over-fitting.
+§ AdaBoostClassifier
+A meta-estimator that begins by fitting a classifier on the original dataset and then fits additional copies of the classifier on the same dataset where the weights of incorrectly classified instances are adjusted such that subsequent classifiers focus more on difficult cases.
+Examples
+>>> from sklearn.ensemble import HistGradientBoostingClassifier
+>>> from sklearn.datasets import load_iris
+>>> X , y = load_iris ( return_X_y = True )
+>>> clf = HistGradientBoostingClassifier () . fit ( X , y )
+>>> clf . score ( X , y )
+1.0
+§
+decision_function ( X ) [source] #
+Compute the decision function of X .
+§ Parameters :
+§ X array-like, shape (n_samples, n_features)
+The input samples.
+§ Returns :
+§ decision ndarray, shape (n_samples,) or (n_samples, n_trees_per_iteration)
+The raw predicted values (i.e. the sum of the trees leaves) for
+each sample. n_trees_per_iteration is equal to the number of
+classes in multiclass classification.
+§
+fit ( X , y , sample_weight = None , * , X_val = None , y_val = None , sample_weight_val = None ) [source] #
+Fit the gradient boosting model.
+§ Parameters :
+§ X array-like of shape (n_samples, n_features)
+The input samples.
+§ y array-like of shape (n_samples,)
+Target values.
+§ sample_weight array-like of shape (n_samples,) default=None
+Weights of training data.
+§ X_val array-like of shape (n_val, n_features)
+Additional sample of features for validation used in early stopping.
+To pass X_val through a Pipeline , enable metadata
+routing. The pipeline then transforms X_val like X by default (see
+transform_input ). Enable auto-requests as well if you want X_val ,
+y_val and sample_weight_val requested without set_fit_request . See
+Auto-requested metadata and
+Routing a validation set through a Pipeline to HistGradientBoostingRegressor .
+Added in version 1.7.
+§ y_val array-like of shape (n_samples,)
+Additional sample of target values for validation used in early stopping.
+Added in version 1.7.
+§ sample_weight_val array-like of shape (n_samples,) default=None
+Additional weights for validation used in early stopping.
+Added in version 1.7.
+§ Returns :
+§ self object
+Fitted estimator.
+§
+get_metadata_routing ( ) [source] #
+Get metadata routing of this object.
+Please check User Guide on how the routing mechanism
+works.
+§ Returns :
+§ routing MetadataRequest
+A MetadataRequest encapsulating
+routing information.
+§
+get_params ( deep = True ) [source] #
+Get parameters for this estimator.
+§ Parameters :
+§ deep bool, default=True
+If True, will return the parameters for this estimator and
+contained subobjects that are estimators.
+§ Returns :
+§ params dict
+Parameter names mapped to their values.
+§
+predict ( X ) [source] #
+Predict classes for X.
+§ Parameters :
+§ X array-like, shape (n_samples, n_features)
+The input samples.
+§ Returns :
+§ y ndarray, shape (n_samples,)
+The predicted classes.
+§
+predict_proba ( X ) [source] #
+Predict class probabilities for X.
+§ Parameters :
+§ X array-like, shape (n_samples, n_features)
+The input samples.
+§ Returns :
+§ p ndarray, shape (n_samples, n_classes)
+The class probabilities of the input samples.
+§
+score ( X , y , sample_weight = None ) [source] #
+Return accuracy on provided data and labels.
+In multi-label classification, this is the subset accuracy
+which is a harsh metric since you require for each sample that
+each label set be correctly predicted.
+§ Parameters :
+§ X array-like of shape (n_samples, n_features)
+Test samples.
+§ y array-like of shape (n_samples,) or (n_samples, n_outputs)
+True labels for X .
+§ sample_weight array-like of shape (n_samples,), default=None
+Sample weights.
+§ Returns :
+§ score float
+Mean accuracy of self.predict(X) w.r.t. y .
+§
+set_fit_request ( * , X_val : bool | None | str = '$UNCHANGED$' , sample_weight : bool | None | str = '$UNCHANGED$' , sample_weight_val : bool | None | str = '$UNCHANGED$' , y_val : bool | None | str = '$UNCHANGED$' ) → HistGradientBoostingClassifier [source] #
+Configure whether metadata should be requested to be passed to the fit method.
+Note that this method is only relevant when this estimator is used as a
+sub-estimator within a meta-estimator and metadata routing is enabled
+with enable_metadata_routing=True (see sklearn.set_config ).
+Please check the User Guide on how the routing
+mechanism works.
+The options for each parameter are:
+True : metadata is requested, and passed to fit if provided. The request is ignored if metadata is not provided.
+False : metadata is not requested and the meta-estimator will not pass it to fit .
+None : metadata is not requested, and the meta-estimator will raise an error if the user provides it.
+str : metadata should be passed to the meta-estimator with this given alias instead of the original name.
+The default ( sklearn.utils.metadata_routing.UNCHANGED ) retains the
+existing request. This allows you to change the request for some
+parameters and not others.
+Added in version 1.3.
+§ Parameters :
+§ X_val str, True, False, or None, default=sklearn.utils.metadata_routing.UNCHANGED
+Metadata routing for X_val parameter in fit .
+§ sample_weight str, True, False, or None, default=sklearn.utils.metadata_routing.UNCHANGED
+Metadata routing for sample_weight parameter in fit .
+§ sample_weight_val str, True, False, or None, default=sklearn.utils.metadata_routing.UNCHANGED
+Metadata routing for sample_weight_val parameter in fit .
+§ y_val str, True, False, or None, default=sklearn.utils.metadata_routing.UNCHANGED
+Metadata routing for y_val parameter in fit .
+§ Returns :
+§ self object
+The updated object.
+§
+set_params ( ** params ) [source] #
+Set the parameters of this estimator.
+The method works on simple estimators as well as on nested objects
+(such as Pipeline ). The latter have
+parameters of the form <component>__<parameter> so that it’s
+possible to update each component of a nested object.
+§ Parameters :
+§ **params dict
+Estimator parameters.
+§ Returns :
+§ self estimator instance
+Estimator instance.
+§
+set_score_request ( * , sample_weight : bool | None | str = '$UNCHANGED$' ) → HistGradientBoostingClassifier [source] #
+Configure whether metadata should be requested to be passed to the score method.
+Note that this method is only relevant when this estimator is used as a
+sub-estimator within a meta-estimator and metadata routing is enabled
+with enable_metadata_routing=True (see sklearn.set_config ).
+Please check the User Guide on how the routing
+mechanism works.
+The options for each parameter are:
+True : metadata is requested, and passed to score if provided. The request is ignored if metadata is not provided.
+False : metadata is not requested and the meta-estimator will not pass it to score .
+None : metadata is not requested, and the meta-estimator will raise an error if the user provides it.
+str : metadata should be passed to the meta-estimator with this given alias instead of the original name.
+The default ( sklearn.utils.metadata_routing.UNCHANGED ) retains the
+existing request. This allows you to change the request for some
+parameters and not others.
+Added in version 1.3.
+§ Parameters :
+§ sample_weight str, True, False, or None, default=sklearn.utils.metadata_routing.UNCHANGED
+Metadata routing for sample_weight parameter in score .
+§ Returns :
+§ self object
+The updated object.
+§
+staged_decision_function ( X ) [source] #
+Compute decision function of X for each iteration.
+This method allows monitoring (i.e. determine error on testing set)
+after each stage.
+§ Parameters :
+§ X array-like of shape (n_samples, n_features)
+The input samples.
+§ Yields :
+§ decision generator of ndarray of shape (n_samples,) or (n_samples, n_trees_per_iteration)
+The decision function of the input samples, which corresponds to
+the raw values predicted from the trees of the ensemble . The
+classes corresponds to that in the attribute classes_ .
+§
+staged_predict ( X ) [source] #
+Predict classes at each iteration.
+This method allows monitoring (i.e. determine error on testing set)
+after each stage.
+§ Parameters :
+§ X array-like of shape (n_samples, n_features)
+The input samples.
+§ Yields :
+§ y generator of ndarray of shape (n_samples,)
+The predicted classes of the input samples, for each iteration.
+§
+staged_predict_proba ( X ) [source] #
+Predict class probabilities at each iteration.
+This method allows monitoring (i.e. determine error on testing set)
+after each stage.
+§ Parameters :
+§ X array-like of shape (n_samples, n_features)
+The input samples.
+§ Yields :
+§ y generator of ndarray of shape (n_samples,)
+The predicted class probabilities of the input samples,
+for each iteration.
+§ Gallery examples #
+Plot classification probability
+Plot classification probability
+Feature transformations with ensembles of trees
+Feature transformations with ensembles of trees
+Comparing Random Forests and Histogram Gradient Boosting models
+Comparing Random Forests and Histogram Gradient Boosting models
+Post-tuning the decision threshold for cost-sensitive learning
+Post-tuning the decision threshold for cost-sensitive learning
+Release Highlights for scikit-learn 0.22
+Release Highlights for scikit-learn 0.22
+Release Highlights for scikit-learn 0.23
+Release Highlights for scikit-learn 0.23
+Release Highlights for scikit-learn 0.24
+Release Highlights for scikit-learn 0.24
+Release Highlights for scikit-learn 1.4
+Release Highlights for scikit-learn 1.4
+Release Highlights for scikit-learn 1.7
+Release Highlights for scikit-learn 1.7
+previous
+GradientBoostingRegressor
+next
+HistGradientBoostingRegressor
+On this page
+HistGradientBoostingClassifier
+decision_function
+fit
+get_metadata_routing
+get_params
+predict
+predict_proba
+score
+set_fit_request
+set_params
+set_score_request
+staged_decision_function
+staged_predict
+staged_predict_proba
+Gallery examples
+scikit-learn is financially supported by Probabl and other
+institutions.
+The Tabular AI company by the creators of scikit-learn
+so the DOM is not blocked -->
+© Copyright 2007 - 2026, scikit-learn developers (BSD License).
